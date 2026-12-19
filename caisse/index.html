@@ -76,7 +76,9 @@ h2{font-size:15px;font-weight:700;margin:22px 2px 8px;color:var(--mu)}
 .item .tx{flex:1}
 .item .t1{font-weight:600;line-height:1.25}
 .item .t2{font-size:13px;color:var(--mu);line-height:1.3}
-.item .amt{font-weight:700;text-align:end;white-space:nowrap}
+.item .amt{font-weight:700;text-align:end;white-space:nowrap;display:flex;flex-direction:column;align-items:flex-end}
+.item .amt .al{display:block;font-size:11px;font-weight:600;color:var(--mu)}
+.stats[hidden]{display:none}
 .empty{padding:18px 14px;color:var(--mu);font-size:15px}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
 .chip{flex:none;border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:600;min-height:36px}
@@ -120,6 +122,7 @@ h2{font-size:15px;font-weight:700;margin:22px 2px 8px;color:var(--mu)}
   <section class="view" id="v-voitures" hidden>
     <div class="bar"><button class="btn btn-y" type="button" id="addCar" data-i="addCar">+ Nouvelle voiture</button></div>
     <div class="chips" id="carChips" role="group" aria-label="Filtre voitures" style="margin-bottom:10px"></div>
+    <div class="stats" id="carSum" hidden></div>
     <div class="list" id="carList"></div>
   </section>
 
@@ -286,6 +289,7 @@ fr:{appName:'Caisse',appTitle:'Caisse AUTO M.A.T 31',unitA:'Unité',uM:'M',uDA:'
  costTotal:'Coût total',sold:'Vendue',ask:'Prix affiché',profit:'Bénéfice',margin:'Marge prévue',rents:'Locations',addFrais:'+ Frais',addLoc:'+ Location',addAchat:'+ Achat',sell:'Vendre',addVente:'+ Vente',editCard:'Modifier la fiche',noCarMoves:'Aucun mouvement pour cette voiture.',km:'km',
  balance:'Solde',givenOwes:'Donné / il doit',gotOwe:'Reçu / je dois',iGave:'J’ai donné',iGot:'J’ai reçu',heOwes:'Il me doit',iOwe:'Je lui dois',noPerMoves:n=>'Aucun mouvement avec '+n+'.',
  cantSave:'Impossible d’enregistrer ici',readOnly:'Vous pouvez seulement consulter ces comptes.',full:'Base pleine : supprimez de vieux mouvements',errSave:'Erreur : non enregistré',errDel:'Erreur : non supprimé',
+ inDays:'en ',since:'depuis ',days:n=>iso(n)+' jour'+(n>1?'s':''),profitW:'bénéfice',marginW:'marge prévue',totProfit:'Bénéfice total',avgProfit:'Bénéfice moyen',avgDur:'Durée moyenne',durSold:'Durée (achat → vente)',durStock:'En stock depuis',noBuyDate:'date d’achat manquante',totRent:'Total avec locations',profitPlusRent:'bénéfice + locations',marginPlusRent:'marge + locations',
  upToDate:n=>'Sur ce téléphone · '+n+' mouvements',backupH:'Sauvegarde',bkExp:'Exporter',bkImp:'Importer',bkNever:'Vos comptes sont gardés dans ce téléphone. Exportez une sauvegarde chaque semaine (WhatsApp, Drive…) pour ne rien perdre.',bkLast:d=>'Dernière sauvegarde : '+d+'. Pensez à en refaire une chaque semaine.',bkDone:'Sauvegarde créée',bkBad:'Fichier de sauvegarde invalide',bkImported:n=>n+' éléments importés',loading:'Chargement…',offline:'Hors ligne',slow:'Les comptes ne répondent pas encore. Vérifiez votre connexion ; ils s’afficheront dès qu’ils arrivent.',signIn:'Ouvrez cette page connecté à votre compte Claude pour voir et enregistrer vos comptes.',lost:'Connexion aux comptes perdue. Rechargez plus tard.',langA:'العربية',themeA:'Mode clair / sombre',loc:'fr-FR'},
 ar:{appName:'الصندوق',appTitle:'صندوق AUTO M.A.T 31',unitA:'الوحدة',uM:'مليون',uDA:'دج',cashL:'الصندوق (نقداً)',inCars:'في السيارات',owedL:'لي عند الناس',debtL:'عليّ للناس',worthL:'رأس المال الإجمالي',worthS:'الصندوق + السيارات + الديون',netL:'الربح الصافي',soldL:'سيارات مباعة',rentL:'الكراء',expL:'مصاريف عامة',expS:'فليكسي، إشهار، متفرقات…',recentH:'آخر العمليات',addCar:'+ سيارة جديدة',addPer:'+ شخص جديد',searchP:'بحث (فليكسي، i10، تاج…)',navHome:'الرئيسية',navCars:'السيارات',navPeople:'الأشخاص',navJournal:'السجل',amountL:'المبلغ',carL:'السيارة',perL:'الشخص',dateL:'التاريخ',detailL:'التفاصيل',detailP:'فليكسي، إشهار، فينيات…',save:'حفظ',del:'حذف',yearL:'السنة',kmL:'الكيلومترات',askL:'السعر المعروض (مليون)',buyL:'سعر الشراء (مليون)',buyDL:'تاريخ الشراء',rentQ:'للكراء أيضاً؟',no:'لا',yes:'نعم',noteL:'ملاحظة',carNoteP:'البطاقة الرمادية، العيوب، من عند من…',nameL:'الاسم',perNoteP:'شريك، زبون، ميكانيكي…',editName:'تعديل الاسم',close:'إغلاق',fabA:'إضافة عملية',
  t_achat:'شراء سيارة',t_frais:'مصاريف سيارة',t_vente:'بيع سيارة',t_location:'كراء',t_depense:'مصروف',t_gain:'ربح / مدخول',t_donne:'أعطيت لـ…',t_recu:'استلمت من…',t_doit:'يدين لي',t_dois:'أدين له',t_depart:'الرصيد الأولي',t_histo:'ربح سابق',
@@ -297,6 +301,7 @@ ar:{appName:'الصندوق',appTitle:'صندوق AUTO M.A.T 31',unitA:'الوح
  costTotal:'التكلفة الإجمالية',sold:'بيعت بـ',ask:'السعر المعروض',profit:'الربح',margin:'الهامش المتوقع',rents:'الكراء',addFrais:'+ مصاريف',addLoc:'+ كراء',addAchat:'+ شراء',sell:'بيع',addVente:'+ بيع',editCard:'تعديل البطاقة',noCarMoves:'لا توجد عمليات لهذه السيارة.',km:'كم',
  balance:'الرصيد',givenOwes:'أعطيت / يدين',gotOwe:'استلمت / أدين',iGave:'أعطيت',iGot:'استلمت',heOwes:'يدين لي',iOwe:'أدين له',noPerMoves:n=>'لا توجد عمليات مع '+n+'.',
  cantSave:'لا يمكن الحفظ هنا',readOnly:'يمكنك فقط الاطلاع على هذه الحسابات.',full:'قاعدة البيانات ممتلئة: احذف عمليات قديمة',errSave:'خطأ: لم يتم الحفظ',errDel:'خطأ: لم يتم الحذف',
+ inDays:'في ',since:'منذ ',days:n=>iso(n)+' يوم',profitW:'الربح',marginW:'الهامش المتوقع',totProfit:'إجمالي الربح',avgProfit:'متوسط الربح',avgDur:'متوسط المدة',durSold:'المدة (شراء ← بيع)',durStock:'في المخزون منذ',noBuyDate:'تاريخ الشراء ناقص',totRent:'الإجمالي مع الكراء',profitPlusRent:'الربح + الكراء',marginPlusRent:'الهامش + الكراء',
  upToDate:n=>'في هذا الهاتف · '+n+' عملية',backupH:'النسخ الاحتياطي',bkExp:'تصدير',bkImp:'استيراد',bkNever:'حساباتك محفوظة في هذا الهاتف. صدّر نسخة احتياطية كل أسبوع (واتساب، درايف…) حتى لا تضيع.',bkLast:d=>'آخر نسخة احتياطية: '+d+'. أعد نسخة كل أسبوع.',bkDone:'تم إنشاء النسخة',bkBad:'ملف نسخة غير صالح',bkImported:n=>'تم استيراد '+n+' عنصر',loading:'جارٍ التحميل…',offline:'غير متصل',slow:'الحسابات لا تستجيب بعد. تحقق من الاتصال؛ ستظهر فور وصولها.',signIn:'افتح هذه الصفحة وأنت متصل بحسابك في Claude لرؤية حساباتك وحفظها.',lost:'انقطع الاتصال بالحسابات. أعد التحميل لاحقاً.',langA:'Français',themeA:'الوضع الفاتح / الداكن',loc:'ar-DZ-u-nu-latn'}
 };
 const tr=(k,...a)=>{let v=I18N[S.lang][k]; if(v===undefined) v=I18N.fr[k]; return typeof v==='function'?v(...a):v};
@@ -328,15 +333,19 @@ const parseNum=v=>{v=String(v||'').replace(/\s/g,'').replace(',','.'); const n=p
 /* ---------- calculs ---------- */
 function movesOf(f){return [...S.moves.values()].filter(f)}
 function carStats(id){
-  let cost=0,sale=0,rent=0,saleDate='';
+  let cost=0,sale=0,rent=0,saleDate='',buyDate='';
   for(const m of S.moves.values()) if(m.car===id && m.cur!=='EUR'){
+    if(m.type==='achat'&&m.date&&(!buyDate||m.date<buyDate)) buyDate=m.date;
     if(m.type==='achat'||m.type==='frais') cost+=m.amt;
     else if(m.type==='vente'){sale+=m.amt; if(m.date>saleDate) saleDate=m.date}
     else if(m.type==='location') rent+=m.amt;
   }
   const sold=sale>0;
-  return {cost,sale,rent,sold,saleDate,profit:sold?sale-cost:null};
+  const end=sold?saleDate:today();
+  const days=buyDate&&end?Math.max(0,Math.round((pdate(end)-pdate(buyDate))/864e5)):null;
+  return {cost,sale,rent,sold,saleDate,buyDate,days,profit:sold?sale-cost:null};
 }
+const pdate=k=>{const [y,m,d]=k.split('-').map(Number); return new Date(y,m-1,d)};
 function perBal(id){let b=0; for(const m of S.moves.values()) if(m.per===id){ if(m.type==='donne'||m.type==='doit') b+=m.amt; else if(m.type==='recu'||m.type==='dois') b-=m.amt; } return b;}
 function cash(cur){let c=0; for(const m of S.moves.values()){ const t=T[m.type]; if(!t||!t.d) continue; if((m.cur==='EUR')!==(cur==='EUR')) continue; c+=t.d*m.amt;} return c;}
 function inPer(date){
@@ -389,11 +398,16 @@ function renderCars(){
   const cars=[...S.cars.values()].map(c=>({c,st:carStats(c.id)})).filter(({st})=>S.carF==='all'||(S.carF==='sold'?st.sold:!st.sold))
     .sort((a,b)=>(a.st.sold-b.st.sold)||String(b.st.saleDate||b.c.created||'').localeCompare(String(a.st.saleDate||a.c.created||'')));
   $('#carList').innerHTML=cars.length?cars.map(({c,st})=>{
-    const sub=st.sold?tr('soldOn')+fd(st.saleDate)+' · '+fm(st.sale):tr('cost')+fm(st.cost)+(c.ask?' · '+tr('shownAt')+fm(c.ask):'');
+    const dur=st.days===null?'':' · '+(st.sold?tr('inDays'):tr('since'))+tr('days',st.days);
+    const sub=(st.sold?tr('soldOn')+fd(st.saleDate)+' · '+fm(st.sale):tr('cost')+fm(st.cost)+(c.ask?' · '+tr('shownAt')+fm(c.ask):''))+dur;
     const right=st.sold?sgn(st.profit):(c.ask&&st.cost?sgn(c.ask-st.cost):'');
     const cls=st.sold?(st.profit>=0?'pos':'neg'):(c.ask&&st.cost?(c.ask-st.cost>=0?'pos':'neg'):'');
-    return '<button type="button" class="item" data-car="'+esc(c.id)+'"><span class="ic">'+esc((c.name||'?').slice(0,2).toUpperCase())+'</span><span class="tx"><span class="t1">'+esc(c.name)+(c.year?' '+esc(c.year):'')+(c.rent&&!st.sold?'<span class="tag y">'+tr('tagRent')+'</span>':'')+(st.sold?'<span class="tag">'+tr('tagSold')+'</span>':'')+'</span><span class="t2" style="display:block">'+esc(sub)+'</span></span><span class="amt num '+cls+'">'+esc(right)+'</span></button>';
+    return '<button type="button" class="item" data-car="'+esc(c.id)+'"><span class="ic">'+esc((c.name||'?').slice(0,2).toUpperCase())+'</span><span class="tx"><span class="t1">'+esc(c.name)+(c.year?' '+esc(c.year):'')+(c.rent&&!st.sold?'<span class="tag y">'+tr('tagRent')+'</span>':'')+(st.sold?'<span class="tag">'+tr('tagSold')+'</span>':'')+'</span><span class="t2" style="display:block">'+esc(sub)+'</span></span><span class="amt num '+cls+'">'+esc(right)+(right?'<small class="al">'+esc(st.sold?tr('profitW'):tr('marginW'))+'</small>':'')+'</span></button>';
   }).join(''):'<div class="empty">'+tr('noCars')+'</div>';
+  const sold=[...S.cars.values()].map(c=>carStats(c.id)).filter(st=>st.sold);
+  if(S.carF!=='stock'&&sold.length){ const tot=sold.reduce((a,st)=>a+st.profit,0), ds=sold.filter(st=>st.days!==null), avg=ds.length?Math.round(ds.reduce((a,st)=>a+st.days,0)/ds.length):null;
+    $('#carSum').innerHTML='<div><small>'+esc(tr('soldL'))+'</small><b class="num">'+sold.length+'</b></div><div><small>'+esc(tr('totProfit'))+'</small><b class="num '+(tot>=0?'pos':'neg')+'">'+esc(sgn(tot))+'</b></div><div><small>'+esc(tr('avgProfit'))+'</small><b class="num">'+esc(sgn(Math.round(tot/sold.length)))+'</b></div><div><small>'+esc(tr('avgDur'))+'</small><b class="num">'+(avg===null?'—':esc(tr('days',avg)))+'</b></div>'; $('#carSum').hidden=false; }
+  else $('#carSum').hidden=true;
 }
 function renderPeople(){
   const ps=[...S.people.values()].map(p=>({p,b:perBal(p.id)})).sort((a,b)=>Math.abs(b.b)-Math.abs(a.b)||a.p.name.localeCompare(b.p.name));
@@ -523,8 +537,10 @@ function openCarView(id,refresh){
     [tr('costTotal'),fm(st.cost),''],
     st.sold?[tr('sold'),fm(st.sale),'']:[tr('ask'),c.ask?fm(c.ask):'—',''],
     st.sold?[tr('profit'),sgn(st.profit),st.profit>=0?'pos':'neg']:[tr('margin'),marge===null?'—':sgn(marge),marge===null?'':marge>=0?'pos':'neg'],
-    [tr('rents'),fm(st.rent),st.rent?'pos':'']
-  ].map(([l,v,c])=>'<div><small>'+esc(l)+'</small><b class="num '+c+'">'+esc(v)+'</b></div>').join('');
+    [tr('rents'),fm(st.rent),st.rent?'pos':''],
+    [st.sold?tr('durSold'):tr('durStock'),st.days===null?'—':tr('days',st.days),'',st.buyDate?fd(st.buyDate)+(st.sold?(S.lang==='ar'?' ← ':' → ')+fd(st.saleDate):''):tr('noBuyDate')],
+    [tr('totRent'),st.sold?sgn(st.profit+st.rent):(marge===null?'—':sgn(marge+st.rent)),(st.sold?st.profit+st.rent:(marge??0)+st.rent)>=0?'pos':'neg',st.sold?tr('profitPlusRent'):tr('marginPlusRent')]
+  ].map(([l,v,c,sub])=>'<div><small>'+esc(l)+'</small><b class="num '+c+'">'+esc(v)+'</b>'+(sub?'<small style="display:block">'+esc(sub)+'</small>':'')+'</div>').join('');
   $('#cvActs').innerHTML=[['frais',tr('addFrais')],['location',tr('addLoc')],['achat',tr('addAchat')],['vente',st.sold?tr('addVente'):tr('sell')]].map(([t,l])=>'<button type="button" class="btn'+(t==='vente'&&!st.sold?' btn-y':'')+'" data-cvadd="'+t+'">'+l+'</button>').join('')+'<button type="button" class="btn" data-cvedit style="grid-column:1/-1">'+esc(tr('editCard'))+'</button>';
   const ms=movesOf(m=>m.car===id).sort(byDate);
   $('#cvMoves').innerHTML=ms.length?ms.map(moveRow).join(''):'<div class="empty">'+tr('noCarMoves')+'</div>';
