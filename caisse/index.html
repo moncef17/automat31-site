@@ -220,6 +220,12 @@ nav.tabs .fab span{width:56px;height:56px;border-radius:18px;background:var(--y)
     <label class="f" id="cBuyF"><span data-i="buyL">Prix d'achat (M)</span><input id="cBuy" inputmode="decimal" placeholder="200"></label>
   </div>
   <label class="f" id="cBuyDF"><span data-i="buyDL">Date d'achat</span><input type="date" id="cBuyD"></label>
+  <label class="f"><span data-i="sharedQ">Investissement avec des associés ?</span><select id="cShared"><option value="0" data-i="no">Non</option><option value="1" data-i="yesShared">Oui, à plusieurs</option></select></label>
+  <div class="two" id="cShareF" hidden>
+    <label class="f"><span data-i="totalL">Prix total (M)</span><input id="cTotal" inputmode="decimal" placeholder="170"></label>
+    <label class="f"><span data-i="partsL">Gains partagés en</span><input id="cParts" inputmode="numeric" placeholder="3"></label>
+  </div>
+  <label class="f" id="cPartnersF" hidden><span data-i="partnersL">Associés</span><input id="cPartners" autocomplete="off" placeholder="cousin, oncle (il travaille avec)" data-ip="partnersP"></label>
   <label class="f"><span data-i="rentQ">En location aussi ?</span><select id="cRent"><option value="0" data-i="no">Non</option><option value="1" data-i="yes">Oui</option></select></label>
   <label class="f"><span data-i="noteL">Note</span><textarea id="cNote" placeholder="Carte grise, défauts, de qui…" data-ip="carNoteP"></textarea></label>
   <div class="acts"><button class="btn btn-d" type="button" id="cDel" hidden>Supprimer</button><button class="btn btn-y" type="submit" data-i="save">Enregistrer</button></div>
@@ -265,6 +271,7 @@ const T={
   frais:{l:'Frais voiture',d:-1,car:1,ic:'F'},
   vente:{l:'Vente voiture',d:1,car:1,ic:'V'},
   location:{l:'Location',d:1,car:1,ic:'L'},
+  part:{l:'Ma part du gain',d:1,car:1,ic:'%'},
   depense:{l:'Dépense',d:-1,ic:'D'},
   gain:{l:'Gain / entrée',d:1,ic:'+'},
   donne:{l:'Donné à…',d:-1,per:1,ic:'→'},
@@ -274,7 +281,7 @@ const T={
   depart:{l:'Solde de départ',d:1,ic:'='},
   histo:{l:'Bénéfice passé',d:0,ic:'★'}
 };
-const FORM_TYPES=['achat','frais','vente','location','depense','gain','donne','recu','doit','dois','depart','histo'];
+const FORM_TYPES=['achat','frais','vente','location','part','depense','gain','donne','recu','doit','dois','depart','histo'];
 
 /* ---------- état ---------- */
 const S={cars:new Map(),moves:new Map(),people:new Map(),unit:'M',per:'month',carF:'stock',jF:'all',q:'',view:'home',open:null,lang:'fr',theme:''};
@@ -292,6 +299,7 @@ fr:{appName:'Caisse',appTitle:'Caisse AUTO M.A.T 31',unitA:'Unité',uM:'M',uDA:'
  cantSave:'Impossible d’enregistrer ici',readOnly:'Vous pouvez seulement consulter ces comptes.',full:'Base pleine : supprimez de vieux mouvements',errSave:'Erreur : non enregistré',errDel:'Erreur : non supprimé',
  inDays:'en ',since:'depuis ',days:n=>iso(n)+' jour'+(n>1?'s':''),profitW:'bénéfice',marginW:'marge prévue',totProfit:'Bénéfice total',avgProfit:'Bénéfice moyen',avgDur:'Durée moyenne',durSold:'Durée (achat → vente)',durStock:'En stock depuis',noBuyDate:'date d’achat manquante',totRent:'Total avec locations',profitPlusRent:'bénéfice + locations',marginPlusRent:'marge + locations',
  settled:'Soldé ✓ il ne doit plus rien',lent:'Total prêté',repaid:'Total rendu',
+ t_part:'Ma part du gain',sharedQ:'Investissement avec des associés ?',yesShared:'Oui, à plusieurs',totalL:'Prix total (M)',partsL:'Gains partagés en',partnersL:'Associés',partnersP:'cousin, oncle (il travaille avec)',myShareL:'Ma part investie (M)',ofTotal:(t,p)=>'sur '+t+(p?' · '+p:''),partsGot:'Mes gains reçus',splitIn:n=>'gain partagé en '+n,perMonth:'Gain moyen / mois',roiTxt:r=>r+' de ma mise déjà récupérés',saleShare:'Ma part de la vente',resaleShare:'Ma part si on vend',ifSold:t=>'si vendu '+t,setAsk:'mettez un prix affiché',finalRes:'Résultat final',finalSub:'gains + vente − mise',recovered:'Déjà récupéré',recoveredSub:r=>'reste '+r+' pour rentrer dans mes frais',addPart:'+ Ma part du gain',sellShare:'Vendre (ma part)',gainsW:'mes gains',tagShared:'à plusieurs',myShareW:'Ma part ',hintSale:p=>'Entrez seulement votre part ('+p+' du prix de vente).',hintPart:n=>'Votre part = gain du transport ÷ '+n+'.',
  upToDate:n=>'Sur ce téléphone · '+n+' mouvements',backupH:'Sauvegarde',bkExp:'Exporter',bkImp:'Importer',bkNever:'Vos comptes sont gardés dans ce téléphone. Exportez une sauvegarde chaque semaine (WhatsApp, Drive…) pour ne rien perdre.',bkLast:d=>'Dernière sauvegarde : '+d+'. Pensez à en refaire une chaque semaine.',bkDone:'Sauvegarde créée',bkBad:'Fichier de sauvegarde invalide',bkImported:n=>n+' éléments importés',loading:'Chargement…',offline:'Hors ligne',slow:'Les comptes ne répondent pas encore. Vérifiez votre connexion ; ils s’afficheront dès qu’ils arrivent.',signIn:'Ouvrez cette page connecté à votre compte Claude pour voir et enregistrer vos comptes.',lost:'Connexion aux comptes perdue. Rechargez plus tard.',langA:'العربية',themeA:'Mode clair / sombre',loc:'fr-FR'},
 ar:{appName:'الصندوق',appTitle:'صندوق AUTO M.A.T 31',unitA:'الوحدة',uM:'مليون',uDA:'دج',cashL:'الصندوق (نقداً)',inCars:'في السيارات',owedL:'لي عند الناس',debtL:'عليّ للناس',worthL:'رأس المال الإجمالي',worthS:'الصندوق + السيارات + الديون',netL:'الربح الصافي',soldL:'سيارات مباعة',rentL:'الكراء',expL:'مصاريف عامة',expS:'فليكسي، إشهار، متفرقات…',recentH:'آخر العمليات',addCar:'+ سيارة جديدة',addPer:'+ شخص جديد',searchP:'بحث (فليكسي، i10، تاج…)',navHome:'الرئيسية',navCars:'السيارات',navPeople:'الأشخاص',navJournal:'السجل',amountL:'المبلغ',carL:'السيارة',perL:'الشخص',dateL:'التاريخ',detailL:'التفاصيل',detailP:'فليكسي، إشهار، فينيات…',save:'حفظ',del:'حذف',yearL:'السنة',kmL:'الكيلومترات',askL:'السعر المعروض (مليون)',buyL:'سعر الشراء (مليون)',buyDL:'تاريخ الشراء',rentQ:'للكراء أيضاً؟',no:'لا',yes:'نعم',noteL:'ملاحظة',carNoteP:'البطاقة الرمادية، العيوب، من عند من…',nameL:'الاسم',perNoteP:'شريك، زبون، ميكانيكي…',editName:'تعديل الاسم',close:'إغلاق',fabA:'إضافة عملية',
  t_achat:'شراء سيارة',t_frais:'مصاريف سيارة',t_vente:'بيع سيارة',t_location:'كراء',t_depense:'مصروف',t_gain:'ربح / مدخول',t_donne:'أقرضت / أعطيت لـ…',t_recu:'أرجع لي / استلمت من…',t_doit:'يدين لي (بدون نقود)',t_dois:'أدين له (بدون نقود)',t_depart:'الرصيد الأولي',t_histo:'ربح سابق',
@@ -305,6 +313,7 @@ ar:{appName:'الصندوق',appTitle:'صندوق AUTO M.A.T 31',unitA:'الوح
  cantSave:'لا يمكن الحفظ هنا',readOnly:'يمكنك فقط الاطلاع على هذه الحسابات.',full:'قاعدة البيانات ممتلئة: احذف عمليات قديمة',errSave:'خطأ: لم يتم الحفظ',errDel:'خطأ: لم يتم الحذف',
  inDays:'في ',since:'منذ ',days:n=>iso(n)+' يوم',profitW:'الربح',marginW:'الهامش المتوقع',totProfit:'إجمالي الربح',avgProfit:'متوسط الربح',avgDur:'متوسط المدة',durSold:'المدة (شراء ← بيع)',durStock:'في المخزون منذ',noBuyDate:'تاريخ الشراء ناقص',totRent:'الإجمالي مع الكراء',profitPlusRent:'الربح + الكراء',marginPlusRent:'الهامش + الكراء',
  settled:'تمت التسوية ✓ لا يدين بشيء',lent:'مجموع ما أعطيت',repaid:'مجموع ما أرجع',
+ t_part:'حصتي من الربح',sharedQ:'استثمار مع شركاء؟',yesShared:'نعم، مع شركاء',totalL:'السعر الإجمالي (مليون)',partsL:'الربح يقسم على',partnersL:'الشركاء',partnersP:'ابن العم، العم (يعمل بها)',myShareL:'حصتي المستثمرة (مليون)',ofTotal:(t,p)=>'من '+t+(p?' · '+p:''),partsGot:'أرباحي المستلمة',splitIn:n=>'الربح يقسم على '+n,perMonth:'متوسط الربح / شهر',roiTxt:r=>'استرجعت '+r+' من مساهمتي',saleShare:'حصتي من البيع',resaleShare:'حصتي إذا بعنا',ifSold:t=>'إذا بيعت بـ '+t,setAsk:'أدخل سعراً معروضاً',finalRes:'النتيجة النهائية',finalSub:'الأرباح + البيع − المساهمة',recovered:'ما استرجعته',recoveredSub:r=>'باقي '+r+' لاسترجاع رأس مالي',addPart:'+ حصتي من الربح',sellShare:'بيع (حصتي)',gainsW:'أرباحي',tagShared:'شراكة',myShareW:'حصتي ',hintSale:p=>'أدخل حصتك فقط ('+p+' من سعر البيع).',hintPart:n=>'حصتك = ربح النقل ÷ '+n+'.',
  upToDate:n=>'في هذا الهاتف · '+n+' عملية',backupH:'النسخ الاحتياطي',bkExp:'تصدير',bkImp:'استيراد',bkNever:'حساباتك محفوظة في هذا الهاتف. صدّر نسخة احتياطية كل أسبوع (واتساب، درايف…) حتى لا تضيع.',bkLast:d=>'آخر نسخة احتياطية: '+d+'. أعد نسخة كل أسبوع.',bkDone:'تم إنشاء النسخة',bkBad:'ملف نسخة غير صالح',bkImported:n=>'تم استيراد '+n+' عنصر',loading:'جارٍ التحميل…',offline:'غير متصل',slow:'الحسابات لا تستجيب بعد. تحقق من الاتصال؛ ستظهر فور وصولها.',signIn:'افتح هذه الصفحة وأنت متصل بحسابك في Claude لرؤية حساباتك وحفظها.',lost:'انقطع الاتصال بالحسابات. أعد التحميل لاحقاً.',langA:'Français',themeA:'الوضع الفاتح / الداكن',loc:'ar-DZ-u-nu-latn'}
 };
 const tr=(k,...a)=>{let v=I18N[S.lang][k]; if(v===undefined) v=I18N.fr[k]; return typeof v==='function'?v(...a):v};
@@ -336,17 +345,19 @@ const parseNum=v=>{v=String(v||'').replace(/\s/g,'').replace(',','.'); const n=p
 /* ---------- calculs ---------- */
 function movesOf(f){return [...S.moves.values()].filter(f)}
 function carStats(id){
-  let cost=0,sale=0,rent=0,saleDate='',buyDate='';
+  let cost=0,sale=0,rent=0,part=0,invest=0,saleDate='',buyDate='';
   for(const m of S.moves.values()) if(m.car===id && m.cur!=='EUR'){
     if(m.type==='achat'&&m.date&&(!buyDate||m.date<buyDate)) buyDate=m.date;
+    if(m.type==='achat') invest+=m.amt;
     if(m.type==='achat'||m.type==='frais') cost+=m.amt;
     else if(m.type==='vente'){sale+=m.amt; if(m.date>saleDate) saleDate=m.date}
     else if(m.type==='location') rent+=m.amt;
+    else if(m.type==='part') part+=m.amt;
   }
   const sold=sale>0;
   const end=sold?saleDate:today();
   const days=buyDate&&end?Math.max(0,Math.round((pdate(end)-pdate(buyDate))/864e5)):null;
-  return {cost,sale,rent,sold,saleDate,buyDate,days,profit:sold?sale-cost:null};
+  return {cost,sale,rent,part,invest,sold,saleDate,buyDate,days,profit:sold?sale-cost:null};
 }
 const pdate=k=>{const [y,m,d]=k.split('-').map(Number); return new Date(y,m-1,d)};
 function perBal(id){let b=0; for(const m of S.moves.values()) if(m.per===id){ if(m.type==='donne'||m.type==='doit') b+=m.amt; else if(m.type==='recu'||m.type==='dois') b-=m.amt; } return b;}
@@ -375,7 +386,7 @@ function renderHome(){
   let sold=0,soldN=0; for(const c of S.cars.values()){const st=carStats(c.id); if(st.sold&&inPer(st.saleDate)){sold+=st.profit;soldN++}}
   let rent=0,rentN=0,exp=0,gain=0;
   for(const m of S.moves.values()){ if(m.cur==='EUR'||!inPer(m.date)) continue;
-    if(m.type==='location'){rent+=m.amt;rentN++} else if(m.type==='depense') exp+=m.amt; else if(m.type==='gain'||m.type==='histo') gain+=m.amt; }
+    if(m.type==='location'){rent+=m.amt;rentN++} else if(m.type==='depense') exp+=m.amt; else if(m.type==='gain'||m.type==='histo'||m.type==='part') gain+=m.amt; }
   const net=sold+rent+gain-exp;
   $('#pNet').textContent=sgn(net); $('#pNet').className='val num '+(net>=0?'pos':'neg');
   $('#pNetSub').textContent=gain?tr('ofGains')+fm(gain):tr('netS');
@@ -402,10 +413,11 @@ function renderCars(){
     .sort((a,b)=>(a.st.sold-b.st.sold)||String(b.st.saleDate||b.c.created||'').localeCompare(String(a.st.saleDate||a.c.created||'')));
   $('#carList').innerHTML=cars.length?cars.map(({c,st})=>{
     const dur=st.days===null?'':' · '+(st.sold?tr('inDays'):tr('since'))+tr('days',st.days);
-    const sub=(st.sold?tr('soldOn')+fd(st.saleDate)+' · '+fm(st.sale):tr('cost')+fm(st.cost)+(c.ask?' · '+tr('shownAt')+fm(c.ask):''))+dur;
-    const right=st.sold?sgn(st.profit):(c.ask&&st.cost?sgn(c.ask-st.cost):'');
-    const cls=st.sold?(st.profit>=0?'pos':'neg'):(c.ask&&st.cost?(c.ask-st.cost>=0?'pos':'neg'):'');
-    return '<button type="button" class="item" data-car="'+esc(c.id)+'"><span class="ic">'+esc((c.name||'?').slice(0,2).toUpperCase())+'</span><span class="tx"><span class="t1">'+esc(c.name)+(c.year?' '+esc(c.year):'')+(c.rent&&!st.sold?'<span class="tag y">'+tr('tagRent')+'</span>':'')+(st.sold?'<span class="tag">'+tr('tagSold')+'</span>':'')+'</span><span class="t2" style="display:block">'+esc(sub)+'</span></span><span class="amt num '+cls+'">'+esc(right)+(right?'<small class="al">'+esc(st.sold?tr('profitW'):tr('marginW'))+'</small>':'')+'</span></button>';
+    const sub=(st.sold?tr('soldOn')+fd(st.saleDate)+' · '+fm(st.sale):c.shared?tr('myShareW')+fm(st.invest)+(c.total?' / '+fm(c.total):''):tr('cost')+fm(st.cost)+(c.ask?' · '+tr('shownAt')+fm(c.ask):''))+dur;
+    let right=st.sold?sgn(st.profit):(c.ask&&st.cost?sgn(c.ask-st.cost):'');
+    let cls=st.sold?(st.profit>=0?'pos':'neg'):(c.ask&&st.cost?(c.ask-st.cost>=0?'pos':'neg'):'');
+    if(c.shared&&!st.sold){ right=st.part?sgn(st.part):''; cls=st.part?'pos':''; }
+    return '<button type="button" class="item" data-car="'+esc(c.id)+'"><span class="ic">'+esc((c.name||'?').slice(0,2).toUpperCase())+'</span><span class="tx"><span class="t1">'+esc(c.name)+(c.year?' '+esc(c.year):'')+(c.shared?'<span class="tag y">'+tr('tagShared')+'</span>':'')+(c.rent&&!st.sold?'<span class="tag y">'+tr('tagRent')+'</span>':'')+(st.sold?'<span class="tag">'+tr('tagSold')+'</span>':'')+'</span><span class="t2" style="display:block">'+esc(sub)+'</span></span><span class="amt num '+cls+'">'+esc(right)+(right?'<small class="al">'+esc(st.sold?tr('profitW'):c.shared?tr('gainsW'):tr('marginW'))+'</small>':'')+'</span></button>';
   }).join(''):'<div class="empty">'+tr('noCars')+'</div>';
   const sold=[...S.cars.values()].map(c=>carStats(c.id)).filter(st=>st.sold);
   if(S.carF!=='stock'&&sold.length){ const tot=sold.reduce((a,st)=>a+st.profit,0), ds=sold.filter(st=>st.days!==null), avg=ds.length?Math.round(ds.reduce((a,st)=>a+st.days,0)/ds.length):null;
@@ -419,7 +431,7 @@ function renderPeople(){
 const JF=[['all','jAll'],['voiture','jCars'],['location','jRent'],['depense','jExp'],['personne','jPeople'],['histo','jHisto']];
 function jMatch(m){
   if(S.jF==='voiture'&&!['achat','frais','vente'].includes(m.type)) return false;
-  if(S.jF==='location'&&m.type!=='location') return false;
+  if(S.jF==='location'&&m.type!=='location'&&m.type!=='part') return false;
   if(S.jF==='depense'&&m.type!=='depense') return false;
   if(S.jF==='personne'&&!T[m.type]?.per) return false;
   if(S.jF==='histo'&&m.type!=='histo') return false;
@@ -471,11 +483,15 @@ function fillSelects(){
 }
 function setType(t){MV.type=t; $$('#mTypes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t)); $('#mCarF').hidden=!T[t].car; $('#mPerF').hidden=!T[t].per; conv()}
 function setUnit(u){MV.unit=u; $$('#mUnit button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===u)); conv()}
-function conv(){const n=parseNum($('#mAmt').value); if(!isFinite(n)||MV.unit==='EUR'){$('#mConv').textContent=MV.unit==='EUR'?tr('eurNote'):''; return}
-  const da=MV.unit==='M'?n*M:n; $('#mConv').textContent='= '+iso(grp(da))+' '+tr('da')+' = '+iso((Math.round(da/M*100)/100).toLocaleString('fr-FR'))+' '+tr('mil');}
+function shareHint(){ const c=S.cars.get($('#mCar').value); if(!c||!c.shared) return ''; const st=carStats(c.id); if(!c.total||!st.invest) return ''; const p=st.invest/c.total;
+  if(MV.type==='vente') return tr('hintSale',iso((Math.round(p*1000)/10).toLocaleString('fr-FR'))+' %');
+  if(MV.type==='part'&&c.parts) return tr('hintPart',c.parts); return ''; }
+function conv(){const n=parseNum($('#mAmt').value); const hint=shareHint(); if(!isFinite(n)||MV.unit==='EUR'){$('#mConv').textContent=MV.unit==='EUR'?tr('eurNote'):hint; return}
+  const da=MV.unit==='M'?n*M:n; $('#mConv').textContent=(hint?hint+' ':'')+'= '+iso(grp(da))+' '+tr('da')+' = '+iso((Math.round(da/M*100)/100).toLocaleString('fr-FR'))+' '+tr('mil');}
 $('#mTypes').onclick=e=>{const b=e.target.closest('button'); if(b) setType(b.dataset.t)};
 $('#mUnit').onclick=e=>{const b=e.target.closest('button'); if(b) setUnit(b.dataset.u)};
 $('#mAmt').addEventListener('input',conv);
+$('#mCar').addEventListener('change',conv);
 function openMove(opts={}){
   fillSelects();
   const m=opts.id?S.moves.get(opts.id):null;
@@ -515,15 +531,20 @@ function openCar(id){
   $('#cAsk').value=c?.ask?String(c.ask/M).replace('.',','):''; $('#cBuy').value=''; $('#cBuyD').value=today();
   $('#cBuyF').hidden=!!c; $('#cBuyDF').hidden=!!c;
   $('#cRent').value=c?.rent?'1':'0'; $('#cNote').value=c?.note||'';
+  $('#cShared').value=c?.shared?'1':'0'; $('#cTotal').value=c?.total?String(c.total/M).replace('.',','):''; $('#cParts').value=c?.parts||''; $('#cPartners').value=c?.partners||'';
+  shareUI();
   $('#cDel').hidden=!c; $('#cDel').textContent=tr('del'); $('#cDel').dataset.arm='';
   openSheet('sCar'); setTimeout(()=>{try{$('#cName').focus({preventScroll:true})}catch(e){}},80);
 }
+function shareUI(){const on=$('#cShared').value==='1'; $('#cShareF').hidden=!on; $('#cPartnersF').hidden=!on; $('#cBuyF').querySelector('span').textContent=on?tr('myShareL'):tr('buyL');}
+$('#cShared').addEventListener('change',shareUI);
 $('#addCar').onclick=()=>openCar();
 $('#sCar').onsubmit=async e=>{e.preventDefault();
   const name=$('#cName').value.trim(); if(!name){toast(tr('carName'));return}
   const ask=parseNum($('#cAsk').value), buy=parseNum($('#cBuy').value);
   const old=CV?S.cars.get(CV):null;
   const doc={name,year:$('#cYear').value.trim(),km:$('#cKm').value.trim(),ask:isFinite(ask)?Math.round(ask*M):0,rent:$('#cRent').value==='1',note:$('#cNote').value.trim(),created:old?.created||Date.now()};
+  if($('#cShared').value==='1'){ const tot=parseNum($('#cTotal').value), pp=parseInt($('#cParts').value,10); doc.shared=true; doc.total=isFinite(tot)?Math.round(tot*M):0; doc.parts=isFinite(pp)&&pp>1?pp:0; doc.partners=$('#cPartners').value.trim(); }
   const id=CV||('c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
   const isNew=!CV; closeSheets();
   if(await save('cars',id,doc,isNew?tr('carAdded'):tr('saved')) && isNew && isFinite(buy) && buy>0)
@@ -536,6 +557,28 @@ function openCarView(id,refresh){
   S.open='car'; S.openId=id; const st=carStats(id);
   $('#cvTitle').textContent=c.name+(c.year?' '+c.year:'');
   const marge=c.ask&&st.cost?c.ask-st.cost:null;
+  const pct=c.shared&&c.total&&st.invest?st.invest/c.total:null;
+  const pctTxt=pct===null?'':iso((Math.round(pct*1000)/10).toLocaleString('fr-FR'))+' %';
+  if(c.shared){
+    const back=st.part+(st.sold?st.sale:0), net=back-st.cost;
+    const roi=st.cost?Math.round(st.part/st.cost*1000)/10:null;
+    const months=st.days?st.days/30.4:0, perMonth=months>=1?st.part/months:null;
+    const resale=c.ask&&pct!==null?Math.round(c.ask*pct):null;
+    $('#cvStats').innerHTML=[
+      [tr('myShareL'),fm(st.invest),'',c.total?tr('ofTotal',fm(c.total),pctTxt):''],
+      [tr('partsGot'),sgn(st.part),st.part?'pos':'',c.parts?tr('splitIn',c.parts):''],
+      [tr('perMonth'),perMonth===null?'—':fm(perMonth),'',roi===null?'':tr('roiTxt',iso(roi.toLocaleString('fr-FR'))+' %')],
+      [st.sold?tr('durSold'):tr('durStock'),st.days===null?'—':tr('days',st.days),'',st.buyDate?fd(st.buyDate):tr('noBuyDate')],
+      st.sold?[tr('saleShare'),fm(st.sale),'']:[tr('resaleShare'),resale===null?'—':fm(resale),'',c.ask?tr('ifSold',fm(c.ask)):tr('setAsk')],
+      [st.sold?tr('finalRes'):tr('recovered'),st.sold?sgn(net):fm(st.part),st.sold?(net>=0?'pos':'neg'):'',st.sold?tr('finalSub'):tr('recoveredSub',fm(Math.max(0,st.cost-st.part)))]
+    ].map(([l,v,c,sub])=>'<div><small>'+esc(l)+'</small><b class="num '+c+'">'+esc(v)+'</b>'+(sub?'<small style="display:block">'+esc(sub)+'</small>':'')+'</div>').join('');
+    $('#cvActs').innerHTML='<button type="button" class="btn btn-y" data-cvadd="part" style="grid-column:1/-1">'+esc(tr('addPart'))+'</button>'+[['frais',tr('addFrais')],['vente',st.sold?tr('addVente'):tr('sellShare')]].map(([t,l])=>'<button type="button" class="btn" data-cvadd="'+t+'">'+esc(l)+'</button>').join('')+'<button type="button" class="btn" data-cvedit style="grid-column:1/-1">'+esc(tr('editCard'))+'</button>';
+    const ms=movesOf(m=>m.car===id).sort(byDate);
+    $('#cvMoves').innerHTML=ms.length?ms.map(moveRow).join(''):'<div class="empty">'+tr('noCarMoves')+'</div>';
+    $('#cvNote').textContent=[c.partners?tr('partnersL')+' : '+c.partners:'',c.km?iso(grp(+c.km||0))+' '+tr('km'):'',c.note].filter(Boolean).join(' · ');
+    if(!refresh) openSheet('sCarView');
+    return;
+  }
   $('#cvStats').innerHTML=[
     [tr('costTotal'),fm(st.cost),''],
     st.sold?[tr('sold'),fm(st.sale),'']:[tr('ask'),c.ask?fm(c.ask):'—',''],
