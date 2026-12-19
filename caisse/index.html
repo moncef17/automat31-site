@@ -529,7 +529,10 @@ function openCar(id){
   $('#cTitle').textContent=c?tr('editCar'):tr('newCar');
   $('#cName').value=c?.name||''; $('#cYear').value=c?.year||''; $('#cKm').value=c?.km||'';
   $('#cAsk').value=c?.ask?String(c.ask/M).replace('.',','):''; $('#cBuy').value=''; $('#cBuyD').value=today();
-  $('#cBuyF').hidden=!!c; $('#cBuyDF').hidden=!!c;
+  if(c){ const ach=movesOf(m=>m.car===c.id&&m.type==='achat'); const tot=ach.reduce((a,m)=>a+m.amt,0);
+    if(tot) $('#cBuy').value=String(Math.round(tot/M*100)/100).replace('.',',');
+    const d=ach.map(m=>m.date).filter(Boolean).sort()[0]; if(d) $('#cBuyD').value=d; }
+  $('#cBuyF').hidden=false; $('#cBuyDF').hidden=false;
   $('#cRent').value=c?.rent?'1':'0'; $('#cNote').value=c?.note||'';
   $('#cShared').value=c?.shared?'1':'0'; $('#cTotal').value=c?.total?String(c.total/M).replace('.',','):''; $('#cParts').value=c?.parts||''; $('#cPartners').value=c?.partners||'';
   shareUI();
@@ -547,8 +550,12 @@ $('#sCar').onsubmit=async e=>{e.preventDefault();
   if($('#cShared').value==='1'){ const tot=parseNum($('#cTotal').value), pp=parseInt($('#cParts').value,10); doc.shared=true; doc.total=isFinite(tot)?Math.round(tot*M):0; doc.parts=isFinite(pp)&&pp>1?pp:0; doc.partners=$('#cPartners').value.trim(); }
   const id=CV||('c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
   const isNew=!CV; closeSheets();
-  if(await save('cars',id,doc,isNew?tr('carAdded'):tr('saved')) && isNew && isFinite(buy) && buy>0)
-    await save('moves','m'+Date.now().toString(36)+'a',{type:'achat',amt:Math.round(buy*M),cur:'DA',date:$('#cBuyD').value||today(),note:'',car:id,per:'',created:Date.now()});
+  const bd=$('#cBuyD').value||today();
+  if(await save('cars',id,doc,isNew?tr('carAdded'):tr('saved')) && isFinite(buy) && buy>0){
+    const amt=Math.round(buy*M), ach=isNew?[]:movesOf(m=>m.car===id&&m.type==='achat');
+    if(!ach.length) await save('moves','m'+Date.now().toString(36)+'a',{type:'achat',amt,cur:'DA',date:bd,note:'',car:id,per:'',created:Date.now()});
+    else if(ach.length===1&&(ach[0].amt!==amt||ach[0].date!==bd)){ const {id:mid,...rest}=ach[0]; await save('moves',mid,{...rest,amt,date:bd}); }
+  }
 };
 $('#cDel').onclick=async()=>{const b=$('#cDel'); if(!b.dataset.arm){b.dataset.arm='1'; b.textContent=tr('confirmAll'); return}
   const id=CV; closeSheets(); for(const m of movesOf(m=>m.car===id)) await del('moves',m.id,true); await del('cars',id)};
