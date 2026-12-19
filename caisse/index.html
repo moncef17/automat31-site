@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caisse AUTO M.A.T 31</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0D0D0F">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F3F3F0,#0D0D0F);--card:light-dark(#FFFFFF,#18181C);--card2:light-dark(#EDEDE8,#222227);--ink:light-dark(#121214,#F3F3F1);--mu:light-dark(#6B6B70,#9A9AA2);--bd:light-dark(#E2E2DC,#2A2A30);--y:#FFC21A;--yk:#121214;--gr:light-dark(#16803C,#3DDC84);--rd:light-dark(#C62828,#FF6B6B)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.pos{color:var(--gr)}.neg{color:var(--rd)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--bd)}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--y);color:var(--yk);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+header h1{margin:0;font-size:17px;font-weight:700;flex:1;line-height:1.1}
+header h1 small{display:block;font-size:12px;font-weight:500;color:var(--mu)}
+.hb{flex:none;width:38px;height:38px;border-radius:10px;border:0;background:var(--card2);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:17px}
+.hb svg{width:19px;height:19px}
+:root .moon,:root[data-theme=dark] .sun{display:none}:root[data-theme=dark] .moon{display:block}
+.seg{display:inline-flex;background:var(--card2);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;padding:6px 10px;border-radius:8px;font-weight:700;font-size:14px;color:var(--mu);min-height:34px}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.note{margin:10px 16px 0;padding:10px 12px;border-radius:12px;background:var(--card2);font-size:14px;color:var(--mu)}
+.note[hidden]{display:none}
+</style>
+<header>
+  <div class="logo">31</div>
+  <h1><span data-i="appName">Caisse</span><small id="sync">Chargement…</small></h1>
+  <div class="seg" role="group" aria-label="Unité" data-ia="unitA"><button type="button" data-unit="M" aria-pressed="true" data-i="uM">M</button><button type="button" data-unit="DA" aria-pressed="false" data-i="uDA">DA</button></div>
+  <button type="button" class="hb" id="langBtn" aria-label="Langue">ع</button>
+  <button type="button" class="hb" id="themeBtn" aria-label="Thème"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<p class="note" id="banner" hidden></p>
+
+<style>
+main{max-width:720px;margin:0 auto;padding:14px 16px}
+.view[hidden]{display:none}
+.hero{background:var(--y);color:var(--yk);border-radius:20px;padding:18px 18px 16px}
+.hero .lbl{font-size:14px;font-weight:600;opacity:.75}
+.hero .big{font-size:44px;font-weight:800;line-height:1.05;letter-spacing:-.5px}
+.hero .row{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-weight:600;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.tile{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px 14px}
+.tile .lbl{font-size:13px;color:var(--mu);font-weight:600}
+.tile .val{font-size:24px;font-weight:800;line-height:1.15;margin-top:2px}
+.tile .sub{font-size:12px;color:var(--mu)}
+.bk p{margin:0 0 10px;font-size:14px;color:var(--mu)}
+.bk label.btn{display:grid;place-items:center;text-align:center}
+[dir=rtl] .tile .val{font-size:20px}
+[dir=rtl] .hero .big{font-size:38px}
+h2{font-size:15px;font-weight:700;margin:22px 2px 8px;color:var(--mu)}
+.per{margin-top:14px}
+.list{background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden}
+.item{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;background:none;text-align:start;border-top:1px solid var(--bd);min-height:56px}
+.item:first-child{border-top:0}
+.item .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;font-weight:800;font-size:13px;background:var(--card2)}
+.item .tx{flex:1}
+.item .t1{font-weight:600;line-height:1.25}
+.item .t2{font-size:13px;color:var(--mu);line-height:1.3}
+.item .amt{font-weight:700;text-align:end;white-space:nowrap}
+.empty{padding:18px 14px;color:var(--mu);font-size:15px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:600;min-height:36px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{width:100%;border:1px solid var(--bd);background:var(--card);border-radius:12px;padding:11px 12px;margin-bottom:10px;font-size:16px}
+.bar{display:flex;gap:8px;margin-bottom:10px}
+.bar .btn{flex:1}
+.month{font-size:13px;font-weight:700;color:var(--mu);margin:16px 2px 6px;text-transform:capitalize}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--card2);color:var(--mu);margin-inline-start:4px;vertical-align:1px}
+.tag.y{background:var(--y);color:var(--yk)}
+</style>
+<main>
+  <section class="view" id="v-home">
+    <div class="hero">
+      <div class="lbl" data-i="cashL">Caisse (argent liquide)</div>
+      <div class="big num" id="hCash">—</div>
+      <div class="row"><span id="hEur">—</span><span id="hOut">—</span></div>
+    </div>
+    <div class="grid">
+      <div class="tile"><div class="lbl" data-i="inCars">Dans les voitures</div><div class="val num" id="tCars">—</div><div class="sub" id="tCarsN"></div></div>
+      <div class="tile"><div class="lbl" data-i="owedL">On me doit</div><div class="val num pos" id="tOwed">—</div><div class="sub" id="tOwedN"></div></div>
+      <div class="tile"><div class="lbl" data-i="debtL">Je dois</div><div class="val num neg" id="tDebt">—</div><div class="sub" id="tDebtN"></div></div>
+      <div class="tile"><div class="lbl" data-i="worthL">Patrimoine total</div><div class="val num" id="tWorth">—</div><div class="sub" data-i="worthS">caisse + voitures + dettes</div></div>
+    </div>
+    <div class="per chips" id="perChips" role="group" aria-label="Période"></div>
+    <div class="grid">
+      <div class="tile"><div class="lbl" data-i="netL">Bénéfice net</div><div class="val num" id="pNet">—</div><div class="sub" id="pNetSub"></div></div>
+      <div class="tile"><div class="lbl" data-i="soldL">Voitures vendues</div><div class="val num" id="pSold">—</div><div class="sub" id="pSoldN"></div></div>
+      <div class="tile"><div class="lbl" data-i="rentL">Locations</div><div class="val num" id="pRent">—</div><div class="sub" id="pRentN"></div></div>
+      <div class="tile"><div class="lbl" data-i="expL">Dépenses générales</div><div class="val num neg" id="pExp">—</div><div class="sub" data-i="expS">flexy, pub, divers…</div></div>
+    </div>
+    <h2 data-i="recentH">Derniers mouvements</h2>
+    <div class="list" id="recent"></div>
+    <h2 data-i="backupH">Sauvegarde</h2>
+    <div class="tile bk"><p id="bkInfo"></p>
+      <div class="acts"><button class="btn btn-y" type="button" id="bkExp" data-i="bkExp">Exporter</button><label class="btn" for="bkFile" id="bkImpL" data-i="bkImp">Importer</label></div>
+      <input type="file" id="bkFile" accept="application/json,.json" hidden>
+    </div>
+  </section>
+
+  <section class="view" id="v-voitures" hidden>
+    <div class="bar"><button class="btn btn-y" type="button" id="addCar" data-i="addCar">+ Nouvelle voiture</button></div>
+    <div class="chips" id="carChips" role="group" aria-label="Filtre voitures" style="margin-bottom:10px"></div>
+    <div class="list" id="carList"></div>
+  </section>
+
+  <section class="view" id="v-personnes" hidden>
+    <div class="bar"><button class="btn btn-y" type="button" id="addPerson" data-i="addPer">+ Nouvelle personne</button></div>
+    <div class="list" id="peopleList"></div>
+  </section>
+
+  <section class="view" id="v-journal" hidden>
+    <input class="search" type="search" id="q" placeholder="Chercher (flexy, i10, Taj…)" aria-label="Chercher" data-ip="searchP">
+    <div class="chips" id="jChips" role="group" aria-label="Filtre type"></div>
+    <div id="journal"></div>
+  </section>
+</main>
+
+<style>
+nav.tabs{position:fixed;inset-inline:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav.tabs a,nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--mu);font-size:12px;font-weight:600;padding:6px 0;border:0;background:none;min-height:48px}
+nav.tabs a[aria-current=page]{color:var(--ink)}
+nav.tabs svg{width:22px;height:22px}
+nav.tabs .fab{position:relative;top:-18px}
+nav.tabs .fab span{width:56px;height:56px;border-radius:18px;background:var(--y);color:var(--yk);display:grid;place-items:center;font-size:32px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:700;min-height:48px;background:var(--card2)}
+.btn-y{background:var(--y);color:var(--yk)}
+.btn-d{background:transparent;color:var(--rd);border:1px solid currentColor}
+</style>
+<nav class="tabs" aria-label="Sections">
+  <a href="#accueil" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span data-i="navHome">Accueil</span></a>
+  <a href="#voitures" data-v="voitures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/><path d="M5 12h14"/></svg><span data-i="navCars">Voitures</span></a>
+  <button type="button" class="fab" id="fab" aria-label="Ajouter un mouvement" data-ia="fabA"><span>+</span></button>
+  <a href="#personnes" data-v="personnes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.5c2.4.2 4 1.8 4.5 4.5"/></svg><span data-i="navPeople">Personnes</span></a>
+  <a href="#journal" data-v="journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg><span data-i="navJournal">Journal</span></a>
+</nav>
+
+<style>
+.scrim{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.5)}
+.sheet{position:fixed;inset-inline:0;bottom:0;z-index:21;max-height:92vh;overflow-y:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:8px 16px calc(18px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.scrim[hidden],.sheet[hidden]{display:none}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--bd);margin:0 auto 10px}
+.sheet h3{margin:0 0 12px;font-size:21px;font-weight:800;display:flex;align-items:center;gap:8px}
+.sheet h3 .x{margin-inline-start:auto;border:0;background:var(--card2);width:40px;height:40px;border-radius:12px;font-size:20px}
+.f{display:block;margin-bottom:12px}
+.f>span{display:block;font-size:13px;font-weight:700;color:var(--mu);margin-bottom:5px}
+.f input,.f select,.f textarea{width:100%;border:1px solid var(--bd);background:var(--card);border-radius:12px;padding:12px;font-size:16px;min-height:48px}
+.f textarea{min-height:70px;resize:vertical}
+.amt{display:flex;gap:8px}
+.amt input{flex:1;font-size:24px;font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.f[hidden]{display:none}
+.hint{font-size:13px;color:var(--mu);margin:-6px 2px 12px}
+.acts{display:flex;gap:8px;margin-top:6px}
+.acts .btn{flex:1}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.types button{border:1px solid var(--bd);background:var(--card);border-radius:12px;padding:8px 4px;font-size:13px;font-weight:700;min-height:52px;line-height:1.15}
+.types button[aria-pressed=true]{background:var(--y);color:var(--yk);border-color:var(--y)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.stats div{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px}
+.stats b{display:block;font-size:20px}
+.stats small{font-size:12px;color:var(--mu);font-weight:600}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:30;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;max-width:90vw}
+.toast[hidden]{display:none}
+</style>
+<div class="scrim" id="scrim" hidden></div>
+
+<form class="sheet" id="sMove" hidden>
+  <div class="grab"></div>
+  <h3><span id="mTitle">Nouveau mouvement</span><button class="x" type="button" data-close aria-label="Fermer" data-ia="close">×</button></h3>
+  <div class="types" id="mTypes" role="group" aria-label="Type"></div>
+  <label class="f"><span data-i="amountL">Montant</span>
+    <div class="amt"><input id="mAmt" inputmode="decimal" autocomplete="off" placeholder="0" required><div class="seg" role="group" aria-label="Unité du montant" id="mUnit"><button type="button" data-u="M" aria-pressed="true" data-i="uM">M</button><button type="button" data-u="DA" aria-pressed="false" data-i="uDA">DA</button><button type="button" data-u="EUR" aria-pressed="false">€</button></div></div>
+  </label>
+  <p class="hint" id="mConv"></p>
+  <label class="f" id="mCarF"><span data-i="carL">Voiture</span><select id="mCar"></select></label>
+  <label class="f" id="mPerF"><span data-i="perL">Personne</span><select id="mPer"></select></label>
+  <div class="two">
+    <label class="f"><span data-i="dateL">Date</span><input type="date" id="mDate"></label>
+    <label class="f"><span data-i="detailL">Détail</span><input id="mNote" placeholder="flexy, pub, vignette…" autocomplete="off" data-ip="detailP"></label>
+  </div>
+  <div class="acts"><button class="btn btn-d" type="button" id="mDel" hidden data-i="del">Supprimer</button><button class="btn btn-y" type="submit" id="mSave" data-i="save">Enregistrer</button></div>
+</form>
+
+<form class="sheet" id="sCar" hidden>
+  <div class="grab"></div>
+  <h3><span id="cTitle">Nouvelle voiture</span><button class="x" type="button" data-close aria-label="Fermer" data-ia="close">×</button></h3>
+  <label class="f"><span data-i="carL">Voiture</span><input id="cName" placeholder="Kia Picanto" required autocomplete="off"></label>
+  <div class="two">
+    <label class="f"><span data-i="yearL">Année</span><input id="cYear" inputmode="numeric" placeholder="2013"></label>
+    <label class="f"><span data-i="kmL">Kilométrage</span><input id="cKm" inputmode="numeric" placeholder="375000"></label>
+  </div>
+  <div class="two">
+    <label class="f"><span data-i="askL">Prix affiché (M)</span><input id="cAsk" inputmode="decimal" placeholder="210"></label>
+    <label class="f" id="cBuyF"><span data-i="buyL">Prix d'achat (M)</span><input id="cBuy" inputmode="decimal" placeholder="200"></label>
+  </div>
+  <label class="f" id="cBuyDF"><span data-i="buyDL">Date d'achat</span><input type="date" id="cBuyD"></label>
+  <label class="f"><span data-i="rentQ">En location aussi ?</span><select id="cRent"><option value="0" data-i="no">Non</option><option value="1" data-i="yes">Oui</option></select></label>
+  <label class="f"><span data-i="noteL">Note</span><textarea id="cNote" placeholder="Carte grise, défauts, de qui…" data-ip="carNoteP"></textarea></label>
+  <div class="acts"><button class="btn btn-d" type="button" id="cDel" hidden>Supprimer</button><button class="btn btn-y" type="submit" data-i="save">Enregistrer</button></div>
+</form>
+
+<form class="sheet" id="sPer" hidden>
+  <div class="grab"></div>
+  <h3><span id="pTitle">Nouvelle personne</span><button class="x" type="button" data-close aria-label="Fermer" data-ia="close">×</button></h3>
+  <label class="f"><span data-i="nameL">Nom</span><input id="pName" required autocomplete="off" placeholder="Taj"></label>
+  <label class="f"><span data-i="noteL">Note</span><input id="pNote" autocomplete="off" placeholder="associé, client, garagiste…" data-ip="perNoteP"></label>
+  <div class="acts"><button class="btn btn-d" type="button" id="pDel" hidden>Supprimer</button><button class="btn btn-y" type="submit" data-i="save">Enregistrer</button></div>
+</form>
+
+<div class="sheet" id="sCarView" hidden role="dialog" aria-labelledby="cvTitle">
+  <div class="grab"></div>
+  <h3><span id="cvTitle"></span><button class="x" type="button" data-close aria-label="Fermer" data-ia="close">×</button></h3>
+  <div class="stats" id="cvStats"></div>
+  <div class="qa" id="cvActs"></div>
+  <div class="list" id="cvMoves"></div>
+  <p class="hint" id="cvNote" style="margin-top:12px"></p>
+</div>
+
+<div class="sheet" id="sPerView" hidden role="dialog" aria-labelledby="pvTitle">
+  <div class="grab"></div>
+  <h3><span id="pvTitle"></span><button class="x" type="button" data-close aria-label="Fermer" data-ia="close">×</button></h3>
+  <div class="stats" id="pvStats"></div>
+  <div class="qa" id="pvActs"></div>
+  <div class="list" id="pvMoves"></div>
+  <div class="acts" style="margin-top:12px"><button class="btn" type="button" id="pvEdit" data-i="editName">Modifier le nom</button></div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const M=10000; // 1 million (centimes) = 10 000 DA
+
+/* ---------- types de mouvements ---------- */
+const T={
+  achat:{l:'Achat voiture',d:-1,car:1,ic:'A'},
+  frais:{l:'Frais voiture',d:-1,car:1,ic:'F'},
+  vente:{l:'Vente voiture',d:1,car:1,ic:'V'},
+  location:{l:'Location',d:1,car:1,ic:'L'},
+  depense:{l:'Dépense',d:-1,ic:'D'},
+  gain:{l:'Gain / entrée',d:1,ic:'+'},
+  donne:{l:'Donné à…',d:-1,per:1,ic:'→'},
+  recu:{l:'Reçu de…',d:1,per:1,ic:'←'},
+  doit:{l:'Il me doit',d:0,per:1,ic:'+'},
+  dois:{l:'Je lui dois',d:0,per:1,ic:'−'},
+  depart:{l:'Solde de départ',d:1,ic:'='},
+  histo:{l:'Bénéfice passé',d:0,ic:'★'}
+};
+const FORM_TYPES=['achat','frais','vente','location','depense','gain','donne','recu','doit','dois','depart','histo'];
+
+/* ---------- état ---------- */
+const S={cars:new Map(),moves:new Map(),people:new Map(),unit:'M',per:'month',carF:'stock',jF:'all',q:'',view:'home',open:null,lang:'fr',theme:''};
+try{const u=localStorage.getItem('am31w-unit'); if(u==='DA'||u==='M') S.unit=u; const l=localStorage.getItem('am31w-lang'); if(l==='ar'||l==='fr') S.lang=l; const th=localStorage.getItem('am31w-theme'); if(th==='light'||th==='dark') S.theme=th;}catch(e){}
+const I18N={
+fr:{appName:'Caisse',appTitle:'Caisse AUTO M.A.T 31',unitA:'Unité',uM:'M',uDA:'DA',cashL:'Caisse (argent liquide)',inCars:'Dans les voitures',owedL:'On me doit',debtL:'Je dois',worthL:'Patrimoine total',worthS:'caisse + voitures + dettes',netL:'Bénéfice net',soldL:'Voitures vendues',rentL:'Locations',expL:'Dépenses générales',expS:'flexy, pub, divers…',recentH:'Derniers mouvements',addCar:'+ Nouvelle voiture',addPer:'+ Nouvelle personne',searchP:'Chercher (flexy, i10, Taj…)',navHome:'Accueil',navCars:'Voitures',navPeople:'Personnes',navJournal:'Journal',amountL:'Montant',carL:'Voiture',perL:'Personne',dateL:'Date',detailL:'Détail',detailP:'flexy, pub, vignette…',save:'Enregistrer',del:'Supprimer',yearL:'Année',kmL:'Kilométrage',askL:'Prix affiché (M)',buyL:'Prix d’achat (M)',buyDL:'Date d’achat',rentQ:'En location aussi ?',no:'Non',yes:'Oui',noteL:'Note',carNoteP:'Carte grise, défauts, de qui…',nameL:'Nom',perNoteP:'associé, client, garagiste…',editName:'Modifier le nom',close:'Fermer',fabA:'Ajouter un mouvement',
+ t_achat:'Achat voiture',t_frais:'Frais voiture',t_vente:'Vente voiture',t_location:'Location',t_depense:'Dépense',t_gain:'Gain / entrée',t_donne:'Donné à…',t_recu:'Reçu de…',t_doit:'Il me doit',t_dois:'Je lui dois',t_depart:'Solde de départ',t_histo:'Bénéfice passé',
+ mil:'M',da:'DA',dateQ:'date ?',noDate:'Sans date',euros:'Euros',outside:'Argent dehors',carsStock:n=>n+' voiture'+(n>1?'s':'')+' en stock',persons:n=>n+' personne'+(n>1?'s':''),pMonth:'Ce mois',pYear:'Cette année',pAll:'Tout',ofGains:'dont gains ',netS:'ventes + locations − dépenses',soldN:n=>n+' vendue'+(n>1?'s':''),rentN:n=>n+' location'+(n>1?'s':''),
+ emptyHome:'Aucun mouvement. Touchez <b>+</b> pour commencer, par exemple avec votre <b>solde de départ</b>.',fStock:'En stock',fSold:'Vendues',fAll:'Toutes',soldOn:'Vendue le ',cost:'Coût ',shownAt:'affichée ',tagRent:'location',tagSold:'vendue',noCars:'Aucune voiture ici.',owesYou:'Vous doit',youOwe:'Vous lui devez',nothing:'Rien en cours',noPeople:'Ajoutez les personnes avec qui vous avez des comptes (Taj, clients, garagiste…).',
+ jAll:'Tout',jCars:'Voitures',jRent:'Locations',jExp:'Dépenses',jPeople:'Personnes',jHisto:'Bénéfices passés',nothingShow:'Rien à afficher.',
+ toastBad:'Montant invalide',chooseCar:'Choisissez la voiture',choosePer:'Choisissez la personne',saved:'Enregistré',deleted:'Supprimé',carAdded:'Voiture ajoutée',carName:'Nom de la voiture ?',confirm:'Confirmer ?',confirmAll:'Supprimer + ses mouvements ?',choose:'— choisir —',soldTag:' (vendue)',eurNote:'Compté dans votre caisse en euros.',
+ newMove:'Nouveau mouvement',edit:'Modifier',newCar:'Nouvelle voiture',editCar:'Modifier la voiture',newPer:'Nouvelle personne',
+ costTotal:'Coût total',sold:'Vendue',ask:'Prix affiché',profit:'Bénéfice',margin:'Marge prévue',rents:'Locations',addFrais:'+ Frais',addLoc:'+ Location',addAchat:'+ Achat',sell:'Vendre',addVente:'+ Vente',editCard:'Modifier la fiche',noCarMoves:'Aucun mouvement pour cette voiture.',km:'km',
+ balance:'Solde',givenOwes:'Donné / il doit',gotOwe:'Reçu / je dois',iGave:'J’ai donné',iGot:'J’ai reçu',heOwes:'Il me doit',iOwe:'Je lui dois',noPerMoves:n=>'Aucun mouvement avec '+n+'.',
+ cantSave:'Impossible d’enregistrer ici',readOnly:'Vous pouvez seulement consulter ces comptes.',full:'Base pleine : supprimez de vieux mouvements',errSave:'Erreur : non enregistré',errDel:'Erreur : non supprimé',
+ upToDate:n=>'Sur ce téléphone · '+n+' mouvements',backupH:'Sauvegarde',bkExp:'Exporter',bkImp:'Importer',bkNever:'Vos comptes sont gardés dans ce téléphone. Exportez une sauvegarde chaque semaine (WhatsApp, Drive…) pour ne rien perdre.',bkLast:d=>'Dernière sauvegarde : '+d+'. Pensez à en refaire une chaque semaine.',bkDone:'Sauvegarde créée',bkBad:'Fichier de sauvegarde invalide',bkImported:n=>n+' éléments importés',loading:'Chargement…',offline:'Hors ligne',slow:'Les comptes ne répondent pas encore. Vérifiez votre connexion ; ils s’afficheront dès qu’ils arrivent.',signIn:'Ouvrez cette page connecté à votre compte Claude pour voir et enregistrer vos comptes.',lost:'Connexion aux comptes perdue. Rechargez plus tard.',langA:'العربية',themeA:'Mode clair / sombre',loc:'fr-FR'},
+ar:{appName:'الصندوق',appTitle:'صندوق AUTO M.A.T 31',unitA:'الوحدة',uM:'مليون',uDA:'دج',cashL:'الصندوق (نقداً)',inCars:'في السيارات',owedL:'لي عند الناس',debtL:'عليّ للناس',worthL:'رأس المال الإجمالي',worthS:'الصندوق + السيارات + الديون',netL:'الربح الصافي',soldL:'سيارات مباعة',rentL:'الكراء',expL:'مصاريف عامة',expS:'فليكسي، إشهار، متفرقات…',recentH:'آخر العمليات',addCar:'+ سيارة جديدة',addPer:'+ شخص جديد',searchP:'بحث (فليكسي، i10، تاج…)',navHome:'الرئيسية',navCars:'السيارات',navPeople:'الأشخاص',navJournal:'السجل',amountL:'المبلغ',carL:'السيارة',perL:'الشخص',dateL:'التاريخ',detailL:'التفاصيل',detailP:'فليكسي، إشهار، فينيات…',save:'حفظ',del:'حذف',yearL:'السنة',kmL:'الكيلومترات',askL:'السعر المعروض (مليون)',buyL:'سعر الشراء (مليون)',buyDL:'تاريخ الشراء',rentQ:'للكراء أيضاً؟',no:'لا',yes:'نعم',noteL:'ملاحظة',carNoteP:'البطاقة الرمادية، العيوب، من عند من…',nameL:'الاسم',perNoteP:'شريك، زبون، ميكانيكي…',editName:'تعديل الاسم',close:'إغلاق',fabA:'إضافة عملية',
+ t_achat:'شراء سيارة',t_frais:'مصاريف سيارة',t_vente:'بيع سيارة',t_location:'كراء',t_depense:'مصروف',t_gain:'ربح / مدخول',t_donne:'أعطيت لـ…',t_recu:'استلمت من…',t_doit:'يدين لي',t_dois:'أدين له',t_depart:'الرصيد الأولي',t_histo:'ربح سابق',
+ mil:'مليون',da:'دج',dateQ:'بدون تاريخ',noDate:'بدون تاريخ',euros:'اليورو',outside:'أموال في الخارج',carsStock:n=>n+' سيارة في المخزون',persons:n=>n+' أشخاص',pMonth:'هذا الشهر',pYear:'هذه السنة',pAll:'الكل',ofGains:'منها أرباح ',netS:'مبيعات + كراء − مصاريف',soldN:n=>n+' مباعة',rentN:n=>n+' كراء',
+ emptyHome:'لا توجد عمليات. اضغط <b>+</b> للبدء، مثلاً بـ<b>الرصيد الأولي</b>.',fStock:'في المخزون',fSold:'مباعة',fAll:'الكل',soldOn:'بيعت في ',cost:'التكلفة ',shownAt:'المعروض ',tagRent:'كراء',tagSold:'مباعة',noCars:'لا توجد سيارات هنا.',owesYou:'يدين لك',youOwe:'تدين له',nothing:'لا شيء حالياً',noPeople:'أضف الأشخاص الذين لديك حسابات معهم (تاج، زبائن، ميكانيكي…).',
+ jAll:'الكل',jCars:'السيارات',jRent:'الكراء',jExp:'المصاريف',jPeople:'الأشخاص',jHisto:'أرباح سابقة',nothingShow:'لا شيء للعرض.',
+ toastBad:'مبلغ غير صحيح',chooseCar:'اختر السيارة',choosePer:'اختر الشخص',saved:'تم الحفظ',deleted:'تم الحذف',carAdded:'أضيفت السيارة',carName:'اسم السيارة؟',confirm:'تأكيد الحذف؟',confirmAll:'حذف مع كل عملياته؟',choose:'— اختر —',soldTag:' (مباعة)',eurNote:'يُحسب في صندوق اليورو.',
+ newMove:'عملية جديدة',edit:'تعديل',newCar:'سيارة جديدة',editCar:'تعديل السيارة',newPer:'شخص جديد',
+ costTotal:'التكلفة الإجمالية',sold:'بيعت بـ',ask:'السعر المعروض',profit:'الربح',margin:'الهامش المتوقع',rents:'الكراء',addFrais:'+ مصاريف',addLoc:'+ كراء',addAchat:'+ شراء',sell:'بيع',addVente:'+ بيع',editCard:'تعديل البطاقة',noCarMoves:'لا توجد عمليات لهذه السيارة.',km:'كم',
+ balance:'الرصيد',givenOwes:'أعطيت / يدين',gotOwe:'استلمت / أدين',iGave:'أعطيت',iGot:'استلمت',heOwes:'يدين لي',iOwe:'أدين له',noPerMoves:n=>'لا توجد عمليات مع '+n+'.',
+ cantSave:'لا يمكن الحفظ هنا',readOnly:'يمكنك فقط الاطلاع على هذه الحسابات.',full:'قاعدة البيانات ممتلئة: احذف عمليات قديمة',errSave:'خطأ: لم يتم الحفظ',errDel:'خطأ: لم يتم الحذف',
+ upToDate:n=>'في هذا الهاتف · '+n+' عملية',backupH:'النسخ الاحتياطي',bkExp:'تصدير',bkImp:'استيراد',bkNever:'حساباتك محفوظة في هذا الهاتف. صدّر نسخة احتياطية كل أسبوع (واتساب، درايف…) حتى لا تضيع.',bkLast:d=>'آخر نسخة احتياطية: '+d+'. أعد نسخة كل أسبوع.',bkDone:'تم إنشاء النسخة',bkBad:'ملف نسخة غير صالح',bkImported:n=>'تم استيراد '+n+' عنصر',loading:'جارٍ التحميل…',offline:'غير متصل',slow:'الحسابات لا تستجيب بعد. تحقق من الاتصال؛ ستظهر فور وصولها.',signIn:'افتح هذه الصفحة وأنت متصل بحسابك في Claude لرؤية حساباتك وحفظها.',lost:'انقطع الاتصال بالحسابات. أعد التحميل لاحقاً.',langA:'Français',themeA:'الوضع الفاتح / الداكن',loc:'ar-DZ-u-nu-latn'}
+};
+const tr=(k,...a)=>{let v=I18N[S.lang][k]; if(v===undefined) v=I18N.fr[k]; return typeof v==='function'?v(...a):v};
+const iso=x=>S.lang==='ar'?'\u2066'+x+'\u2069':x;
+var applyLang=function(){
+  const h=document.documentElement; h.lang=S.lang; h.dir=S.lang==='ar'?'rtl':'ltr';
+  $$('[data-i]').forEach(e=>e.textContent=tr(e.dataset.i));
+  $$('[data-ip]').forEach(e=>e.placeholder=tr(e.dataset.ip));
+  $$('[data-ia]').forEach(e=>e.setAttribute('aria-label',tr(e.dataset.ia)));
+  $('#langBtn').textContent=S.lang==='ar'?'FR':'ع'; $('#langBtn').setAttribute('aria-label',tr('langA')); $('#themeBtn').setAttribute('aria-label',tr('themeA'));
+  document.title=tr('appTitle');
+  $('#mTypes').innerHTML=FORM_TYPES.map(k=>'<button type="button" data-t="'+k+'" aria-pressed="'+(MV.type===k)+'">'+esc(tr('t_'+k))+'</button>').join('');
+};
+function applyTheme(){ if(S.theme) document.documentElement.dataset.theme=S.theme; }
+
+let db=null, writable=true;
+
+/* ---------- formats ---------- */
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const grp=n=>Math.round(n).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ');
+function numTxt(da,cur){ if(cur==='EUR'||S.unit==='DA') return grp(da); const r=Math.round(da/M*100)/100; return r.toLocaleString('fr-FR',{maximumFractionDigits:2}).replace(/\u202f|\u00a0/g,' '); }
+function unitTxt(cur){ return cur==='EUR'?'€':S.unit==='DA'?tr('da'):tr('mil'); }
+function fm(da,cur){ return iso(numTxt(da,cur))+' '+unitTxt(cur); }
+const sgn=(v,cur)=>iso((v>0?'+':v<0?'−':'')+numTxt(Math.abs(v),cur))+' '+unitTxt(cur);
+const fd=s=>{if(!s) return tr('dateQ'); const [y,m,d]=s.split('-'); return iso(d+'/'+m+'/'+y)};
+const monthName=s=>{if(!s) return tr('noDate'); const [y,m]=s.split('-').map(Number); return new Date(y,m-1,1).toLocaleDateString(tr('loc'),{month:'long',year:'numeric'})};
+const parseNum=v=>{v=String(v||'').replace(/\s/g,'').replace(',','.'); const n=parseFloat(v); return isFinite(n)?n:NaN};
+
+/* ---------- calculs ---------- */
+function movesOf(f){return [...S.moves.values()].filter(f)}
+function carStats(id){
+  let cost=0,sale=0,rent=0,saleDate='';
+  for(const m of S.moves.values()) if(m.car===id && m.cur!=='EUR'){
+    if(m.type==='achat'||m.type==='frais') cost+=m.amt;
+    else if(m.type==='vente'){sale+=m.amt; if(m.date>saleDate) saleDate=m.date}
+    else if(m.type==='location') rent+=m.amt;
+  }
+  const sold=sale>0;
+  return {cost,sale,rent,sold,saleDate,profit:sold?sale-cost:null};
+}
+function perBal(id){let b=0; for(const m of S.moves.values()) if(m.per===id){ if(m.type==='donne'||m.type==='doit') b+=m.amt; else if(m.type==='recu'||m.type==='dois') b-=m.amt; } return b;}
+function cash(cur){let c=0; for(const m of S.moves.values()){ const t=T[m.type]; if(!t||!t.d) continue; if((m.cur==='EUR')!==(cur==='EUR')) continue; c+=t.d*m.amt;} return c;}
+function inPer(date){
+  if(S.per==='all') return true; if(!date) return false;
+  const t=today();
+  if(S.per==='month') return date.slice(0,7)===t.slice(0,7);
+  if(S.per==='year') return date.slice(0,4)===t.slice(0,4);
+  return true;
+}
+
+/* ---------- rendu ---------- */
+const PER=[['month','pMonth'],['year','pYear'],['all','pAll']];
+function renderHome(){
+  $('#hCash').textContent=fm(cash('DA'));
+  const eur=cash('EUR'); $('#hEur').textContent=tr('euros')+' : '+fm(eur,'EUR');
+  let carsCost=0,carsN=0; for(const c of S.cars.values()){const st=carStats(c.id); if(!st.sold){carsCost+=st.cost;carsN++;}}
+  let owed=0,owedN=0,debt=0,debtN=0; for(const p of S.people.values()){const b=perBal(p.id); if(b>0){owed+=b;owedN++} else if(b<0){debt-=b;debtN++}}
+  $('#hOut').textContent=tr('outside')+' : '+fm(carsCost+owed);
+  $('#tCars').textContent=fm(carsCost); $('#tCarsN').textContent=tr('carsStock',carsN);
+  $('#tOwed').textContent=fm(owed); $('#tOwedN').textContent=tr('persons',owedN);
+  $('#tDebt').textContent=fm(debt); $('#tDebtN').textContent=tr('persons',debtN);
+  $('#tWorth').textContent=fm(cash('DA')+carsCost+owed-debt);
+  $('#perChips').innerHTML=PER.map(([k,l])=>'<button type="button" class="chip" data-per="'+k+'" aria-pressed="'+(S.per===k)+'">'+esc(tr(l))+'</button>').join('');
+  let sold=0,soldN=0; for(const c of S.cars.values()){const st=carStats(c.id); if(st.sold&&inPer(st.saleDate)){sold+=st.profit;soldN++}}
+  let rent=0,rentN=0,exp=0,gain=0;
+  for(const m of S.moves.values()){ if(m.cur==='EUR'||!inPer(m.date)) continue;
+    if(m.type==='location'){rent+=m.amt;rentN++} else if(m.type==='depense') exp+=m.amt; else if(m.type==='gain'||m.type==='histo') gain+=m.amt; }
+  const net=sold+rent+gain-exp;
+  $('#pNet').textContent=sgn(net); $('#pNet').className='val num '+(net>=0?'pos':'neg');
+  $('#pNetSub').textContent=gain?tr('ofGains')+fm(gain):tr('netS');
+  $('#pSold').textContent=sgn(sold); $('#pSoldN').textContent=tr('soldN',soldN);
+  $('#pRent').textContent=fm(rent); $('#pRentN').textContent=tr('rentN',rentN);
+  $('#pExp').textContent=fm(exp);
+  const rec=[...S.moves.values()].sort(byDate).slice(0,6);
+  $('#recent').innerHTML=rec.length?rec.map(moveRow).join(''):'<div class="empty">'+tr('emptyHome')+'</div>';
+}
+const byDate=(a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0);
+function moveRow(m){
+  const t=T[m.type]||{d:0,ic:'?'}; const tl=T[m.type]?tr('t_'+m.type):m.type;
+  const car=m.car&&S.cars.get(m.car), per=m.per&&S.people.get(m.per);
+  const who=[car&&car.name,per&&per.name,m.note].filter(Boolean).map(esc).join(' · ');
+  const v=t.d*m.amt;
+  const cls=t.d>0?'pos':t.d<0?'neg':'';
+  const shown=t.d?sgn(v,m.cur):fm(m.amt,m.cur);
+  return '<button type="button" class="item" data-move="'+esc(m.id)+'"><span class="ic">'+esc(t.ic)+'</span><span class="tx"><span class="t1">'+esc(tl)+'</span><span class="t2" style="display:block">'+(who||'—')+' · '+fd(m.date)+'</span></span><span class="amt num '+cls+'">'+esc(shown)+'</span></button>';
+}
+const CARF=[['stock','fStock'],['sold','fSold'],['all','fAll']];
+function renderCars(){
+  $('#carChips').innerHTML=CARF.map(([k,l])=>'<button type="button" class="chip" data-carf="'+k+'" aria-pressed="'+(S.carF===k)+'">'+esc(tr(l))+'</button>').join('');
+  const cars=[...S.cars.values()].map(c=>({c,st:carStats(c.id)})).filter(({st})=>S.carF==='all'||(S.carF==='sold'?st.sold:!st.sold))
+    .sort((a,b)=>(a.st.sold-b.st.sold)||String(b.st.saleDate||b.c.created||'').localeCompare(String(a.st.saleDate||a.c.created||'')));
+  $('#carList').innerHTML=cars.length?cars.map(({c,st})=>{
+    const sub=st.sold?tr('soldOn')+fd(st.saleDate)+' · '+fm(st.sale):tr('cost')+fm(st.cost)+(c.ask?' · '+tr('shownAt')+fm(c.ask):'');
+    const right=st.sold?sgn(st.profit):(c.ask&&st.cost?sgn(c.ask-st.cost):'');
+    const cls=st.sold?(st.profit>=0?'pos':'neg'):(c.ask&&st.cost?(c.ask-st.cost>=0?'pos':'neg'):'');
+    return '<button type="button" class="item" data-car="'+esc(c.id)+'"><span class="ic">'+esc((c.name||'?').slice(0,2).toUpperCase())+'</span><span class="tx"><span class="t1">'+esc(c.name)+(c.year?' '+esc(c.year):'')+(c.rent&&!st.sold?'<span class="tag y">'+tr('tagRent')+'</span>':'')+(st.sold?'<span class="tag">'+tr('tagSold')+'</span>':'')+'</span><span class="t2" style="display:block">'+esc(sub)+'</span></span><span class="amt num '+cls+'">'+esc(right)+'</span></button>';
+  }).join(''):'<div class="empty">'+tr('noCars')+'</div>';
+}
+function renderPeople(){
+  const ps=[...S.people.values()].map(p=>({p,b:perBal(p.id)})).sort((a,b)=>Math.abs(b.b)-Math.abs(a.b)||a.p.name.localeCompare(b.p.name));
+  $('#peopleList').innerHTML=ps.length?ps.map(({p,b})=>'<button type="button" class="item" data-per="'+esc(p.id)+'"><span class="ic">'+esc((p.name||'?').slice(0,1).toUpperCase())+'</span><span class="tx"><span class="t1">'+esc(p.name)+'</span><span class="t2" style="display:block">'+(b>0?tr('owesYou'):b<0?tr('youOwe'):tr('nothing'))+(p.note?' · '+esc(p.note):'')+'</span></span><span class="amt num '+(b>0?'pos':b<0?'neg':'')+'">'+(b?esc(fm(Math.abs(b))):'0')+'</span></button>').join(''):'<div class="empty">'+tr('noPeople')+'</div>';
+}
+const JF=[['all','jAll'],['voiture','jCars'],['location','jRent'],['depense','jExp'],['personne','jPeople'],['histo','jHisto']];
+function jMatch(m){
+  if(S.jF==='voiture'&&!['achat','frais','vente'].includes(m.type)) return false;
+  if(S.jF==='location'&&m.type!=='location') return false;
+  if(S.jF==='depense'&&m.type!=='depense') return false;
+  if(S.jF==='personne'&&!T[m.type]?.per) return false;
+  if(S.jF==='histo'&&m.type!=='histo') return false;
+  if(S.q){const car=m.car&&S.cars.get(m.car),per=m.per&&S.people.get(m.per);
+    const hay=[T[m.type]?tr('t_'+m.type):'',m.note,car&&car.name,per&&per.name].join(' ').toLowerCase(); if(!hay.includes(S.q)) return false;}
+  return true;
+}
+function renderJournal(){
+  $('#jChips').innerHTML=JF.map(([k,l])=>'<button type="button" class="chip" data-jf="'+k+'" aria-pressed="'+(S.jF===k)+'">'+esc(tr(l))+'</button>').join('');
+  const ms=[...S.moves.values()].filter(jMatch).sort(byDate);
+  if(!ms.length){$('#journal').innerHTML='<div class="list"><div class="empty">'+tr('nothingShow')+'</div></div>';return}
+  let out='',cur=null,buf=[];
+  const flush=()=>{if(buf.length) out+='<div class="month">'+esc(monthName(cur))+'</div><div class="list">'+buf.join('')+'</div>'; buf=[]};
+  for(const m of ms){const k=(m.date||'').slice(0,7); if(k!==cur){flush();cur=k} buf.push(moveRow(m))}
+  flush(); $('#journal').innerHTML=out;
+}
+function render(){
+  renderHome(); renderCars(); renderPeople(); renderJournal();
+  if(S.open==='car') openCarView(S.openId,true);
+  if(S.open==='per') openPerView(S.openId,true);
+  $$('[data-unit]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.unit===S.unit));
+}
+
+/* ---------- navigation ---------- */
+const VIEWS={accueil:'home',voitures:'voitures',personnes:'personnes',journal:'journal'};
+function route(){const v=VIEWS[location.hash.slice(1)]||'home'; S.view=v;
+  $$('.view').forEach(s=>s.hidden=s.id!=='v-'+v);
+  $$('nav.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===v)); $$('nav.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page')});
+  window.scrollTo(0,0);}
+addEventListener('hashchange',route);
+
+/* ---------- feuilles ---------- */
+let lastFocus=null;
+function openSheet(id){lastFocus=document.activeElement; $$('.sheet').forEach(s=>s.hidden=s.id!==id); $('#scrim').hidden=false; document.body.style.overflow='hidden'; const f=$('#'+id+' input:not([type=hidden]),#'+id+' button.x'); setTimeout(()=>{try{($('#'+id+' [data-first]')||f)?.focus({preventScroll:true})}catch(e){}},50)}
+function closeSheets(){$$('.sheet').forEach(s=>s.hidden=true); $('#scrim').hidden=true; document.body.style.overflow=''; S.open=null; if(lastFocus&&lastFocus.focus) try{lastFocus.focus({preventScroll:true})}catch(e){}}
+$('#scrim').onclick=closeSheets;
+document.addEventListener('click',e=>{if(e.target.closest('[data-close]')) closeSheets()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#scrim').hidden) closeSheets()});
+
+function toast(t){const el=$('#toast'); el.textContent=t; el.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(()=>el.hidden=true,2600)}
+
+/* ---- mouvement ---- */
+let MV={id:null,type:'depense',unit:'M'};
+function fillSelects(){
+  const cars=[...S.cars.values()].sort((a,b)=>carStats(a.id).sold-carStats(b.id).sold||a.name.localeCompare(b.name));
+  $('#mCar').innerHTML='<option value="">'+tr('choose')+'</option>'+cars.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name+(c.year?' '+c.year:'')+(carStats(c.id).sold?tr('soldTag'):''))+'</option>').join('');
+  const ps=[...S.people.values()].sort((a,b)=>a.name.localeCompare(b.name));
+  $('#mPer').innerHTML='<option value="">'+tr('choose')+'</option>'+ps.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');
+}
+function setType(t){MV.type=t; $$('#mTypes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t)); $('#mCarF').hidden=!T[t].car; $('#mPerF').hidden=!T[t].per; conv()}
+function setUnit(u){MV.unit=u; $$('#mUnit button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===u)); conv()}
+function conv(){const n=parseNum($('#mAmt').value); if(!isFinite(n)||MV.unit==='EUR'){$('#mConv').textContent=MV.unit==='EUR'?tr('eurNote'):''; return}
+  const da=MV.unit==='M'?n*M:n; $('#mConv').textContent='= '+iso(grp(da))+' '+tr('da')+' = '+iso((Math.round(da/M*100)/100).toLocaleString('fr-FR'))+' '+tr('mil');}
+$('#mTypes').onclick=e=>{const b=e.target.closest('button'); if(b) setType(b.dataset.t)};
+$('#mUnit').onclick=e=>{const b=e.target.closest('button'); if(b) setUnit(b.dataset.u)};
+$('#mAmt').addEventListener('input',conv);
+function openMove(opts={}){
+  fillSelects();
+  const m=opts.id?S.moves.get(opts.id):null;
+  MV.id=m?m.id:null;
+  $('#mTitle').textContent=m?tr('edit'):tr('newMove');
+  const unit=m?(m.cur==='EUR'?'EUR':S.unit):(opts.unit||S.unit);
+  setUnit(unit);
+  $('#mAmt').value=m?(unit==='EUR'?String(m.amt):unit==='M'?String(Math.round(m.amt/M*10000)/10000).replace('.',','):String(m.amt)):'';
+  $('#mCar').value=m?m.car||'':opts.car||''; $('#mPer').value=m?m.per||'':opts.per||'';
+  $('#mDate').value=m?m.date||'':today(); $('#mNote').value=m?m.note||'':'';
+  setType(m?m.type:(opts.type||'depense'));
+  $('#mDel').hidden=!m; $('#mDel').textContent=tr('del'); $('#mDel').dataset.arm='';
+  openSheet('sMove'); conv();
+  setTimeout(()=>{try{$('#mAmt').focus({preventScroll:true})}catch(e){}},80);
+}
+$('#fab').onclick=()=>openMove();
+$('#sMove').onsubmit=async e=>{e.preventDefault();
+  const n=parseNum($('#mAmt').value); if(!isFinite(n)||n<=0){toast(tr('toastBad'));return}
+  const t=T[MV.type];
+  if(t.car&&!$('#mCar').value){toast(tr('chooseCar'));return}
+  if(t.per&&!$('#mPer').value){toast(tr('choosePer'));return}
+  const cur=MV.unit==='EUR'?'EUR':'DA';
+  const amt=MV.unit==='M'?Math.round(n*M):Math.round(n*100)/100;
+  const old=MV.id?S.moves.get(MV.id):null;
+  const doc={type:MV.type,amt,cur,date:$('#mDate').value||'',note:$('#mNote').value.trim(),car:t.car?$('#mCar').value:'',per:t.per?$('#mPer').value:'',created:old?.created||Date.now()};
+  const id=MV.id||('m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
+  closeSheets(); await save('moves',id,doc,tr('saved'));
+};
+$('#mDel').onclick=async()=>{const b=$('#mDel'); if(!b.dataset.arm){b.dataset.arm='1'; b.textContent=tr('confirm'); return} const id=MV.id; closeSheets(); await del('moves',id)};
+
+/* ---- voiture ---- */
+let CV=null;
+function openCar(id){
+  const c=id?S.cars.get(id):null; CV=c?c.id:null;
+  $('#cTitle').textContent=c?tr('editCar'):tr('newCar');
+  $('#cName').value=c?.name||''; $('#cYear').value=c?.year||''; $('#cKm').value=c?.km||'';
+  $('#cAsk').value=c?.ask?String(c.ask/M).replace('.',','):''; $('#cBuy').value=''; $('#cBuyD').value=today();
+  $('#cBuyF').hidden=!!c; $('#cBuyDF').hidden=!!c;
+  $('#cRent').value=c?.rent?'1':'0'; $('#cNote').value=c?.note||'';
+  $('#cDel').hidden=!c; $('#cDel').textContent=tr('del'); $('#cDel').dataset.arm='';
+  openSheet('sCar'); setTimeout(()=>{try{$('#cName').focus({preventScroll:true})}catch(e){}},80);
+}
+$('#addCar').onclick=()=>openCar();
+$('#sCar').onsubmit=async e=>{e.preventDefault();
+  const name=$('#cName').value.trim(); if(!name){toast(tr('carName'));return}
+  const ask=parseNum($('#cAsk').value), buy=parseNum($('#cBuy').value);
+  const old=CV?S.cars.get(CV):null;
+  const doc={name,year:$('#cYear').value.trim(),km:$('#cKm').value.trim(),ask:isFinite(ask)?Math.round(ask*M):0,rent:$('#cRent').value==='1',note:$('#cNote').value.trim(),created:old?.created||Date.now()};
+  const id=CV||('c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
+  const isNew=!CV; closeSheets();
+  if(await save('cars',id,doc,isNew?tr('carAdded'):tr('saved')) && isNew && isFinite(buy) && buy>0)
+    await save('moves','m'+Date.now().toString(36)+'a',{type:'achat',amt:Math.round(buy*M),cur:'DA',date:$('#cBuyD').value||today(),note:'',car:id,per:'',created:Date.now()});
+};
+$('#cDel').onclick=async()=>{const b=$('#cDel'); if(!b.dataset.arm){b.dataset.arm='1'; b.textContent=tr('confirmAll'); return}
+  const id=CV; closeSheets(); for(const m of movesOf(m=>m.car===id)) await del('moves',m.id,true); await del('cars',id)};
+function openCarView(id,refresh){
+  const c=S.cars.get(id); if(!c){if(refresh) closeSheets(); return}
+  S.open='car'; S.openId=id; const st=carStats(id);
+  $('#cvTitle').textContent=c.name+(c.year?' '+c.year:'');
+  const marge=c.ask&&st.cost?c.ask-st.cost:null;
+  $('#cvStats').innerHTML=[
+    [tr('costTotal'),fm(st.cost),''],
+    st.sold?[tr('sold'),fm(st.sale),'']:[tr('ask'),c.ask?fm(c.ask):'—',''],
+    st.sold?[tr('profit'),sgn(st.profit),st.profit>=0?'pos':'neg']:[tr('margin'),marge===null?'—':sgn(marge),marge===null?'':marge>=0?'pos':'neg'],
+    [tr('rents'),fm(st.rent),st.rent?'pos':'']
+  ].map(([l,v,c])=>'<div><small>'+esc(l)+'</small><b class="num '+c+'">'+esc(v)+'</b></div>').join('');
+  $('#cvActs').innerHTML=[['frais',tr('addFrais')],['location',tr('addLoc')],['achat',tr('addAchat')],['vente',st.sold?tr('addVente'):tr('sell')]].map(([t,l])=>'<button type="button" class="btn'+(t==='vente'&&!st.sold?' btn-y':'')+'" data-cvadd="'+t+'">'+l+'</button>').join('')+'<button type="button" class="btn" data-cvedit style="grid-column:1/-1">'+esc(tr('editCard'))+'</button>';
+  const ms=movesOf(m=>m.car===id).sort(byDate);
+  $('#cvMoves').innerHTML=ms.length?ms.map(moveRow).join(''):'<div class="empty">'+tr('noCarMoves')+'</div>';
+  $('#cvNote').textContent=[c.km?iso(grp(+c.km||0))+' '+tr('km'):'',c.note].filter(Boolean).join(' · ');
+  if(!refresh) openSheet('sCarView');
+}
+$('#sCarView').addEventListener('click',e=>{const a=e.target.closest('[data-cvadd]'); if(a){openMove({type:a.dataset.cvadd,car:S.openId});return}
+  if(e.target.closest('[data-cvedit]')) openCar(S.openId)});
+
+/* ---- personne ---- */
+let PV=null;
+function openPer(id){const p=id?S.people.get(id):null; PV=p?p.id:null;
+  $('#pTitle').textContent=p?tr('edit'):tr('newPer'); $('#pName').value=p?.name||''; $('#pNote').value=p?.note||'';
+  $('#pDel').hidden=!p; $('#pDel').textContent=tr('del'); $('#pDel').dataset.arm='';
+  openSheet('sPer'); setTimeout(()=>{try{$('#pName').focus({preventScroll:true})}catch(e){}},80);}
+$('#addPerson').onclick=()=>openPer();
+$('#sPer').onsubmit=async e=>{e.preventDefault(); const name=$('#pName').value.trim(); if(!name) return;
+  const old=PV?S.people.get(PV):null; const id=PV||('p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
+  closeSheets(); await save('people',id,{name,note:$('#pNote').value.trim(),created:old?.created||Date.now()},tr('saved'))};
+$('#pDel').onclick=async()=>{const b=$('#pDel'); if(!b.dataset.arm){b.dataset.arm='1'; b.textContent=tr('confirmAll'); return}
+  const id=PV; closeSheets(); for(const m of movesOf(m=>m.per===id)) await del('moves',m.id,true); await del('people',id)};
+function openPerView(id,refresh){
+  const p=S.people.get(id); if(!p){if(refresh) closeSheets(); return}
+  S.open='per'; S.openId=id; const b=perBal(id);
+  $('#pvTitle').textContent=p.name;
+  let given=0,got=0; for(const m of S.moves.values()) if(m.per===id){ if(m.type==='donne'||m.type==='doit') given+=m.amt; else got+=m.amt; }
+  $('#pvStats').innerHTML='<div style="grid-column:1/-1"><small>'+esc(b>0?tr('owesYou'):b<0?tr('youOwe'):tr('balance'))+'</small><b class="num '+(b>0?'pos':b<0?'neg':'')+'" style="font-size:30px">'+esc(fm(Math.abs(b)))+'</b></div><div><small>'+esc(tr('givenOwes'))+'</small><b class="num">'+esc(fm(given))+'</b></div><div><small>'+esc(tr('gotOwe'))+'</small><b class="num">'+esc(fm(got))+'</b></div>';
+  $('#pvActs').innerHTML=[['donne',tr('iGave')],['recu',tr('iGot')],['doit',tr('heOwes')],['dois',tr('iOwe')]].map(([t,l])=>'<button type="button" class="btn" data-pvadd="'+t+'">'+l+'</button>').join('');
+  const ms=movesOf(m=>m.per===id).sort(byDate);
+  $('#pvMoves').innerHTML=ms.length?ms.map(moveRow).join(''):'<div class="empty">'+esc(tr('noPerMoves',p.name))+'</div>';
+  if(!refresh) openSheet('sPerView');
+}
+$('#sPerView').addEventListener('click',e=>{const a=e.target.closest('[data-pvadd]'); if(a) openMove({type:a.dataset.pvadd,per:S.openId})});
+$('#pvEdit').onclick=()=>openPer(S.openId);
+
+/* ---------- clics listes ---------- */
+document.addEventListener('click',e=>{
+  const mv=e.target.closest('[data-move]'); if(mv){openMove({id:mv.dataset.move});return}
+  const c=e.target.closest('.item[data-car]'); if(c){openCarView(c.dataset.car);return}
+  const p=e.target.closest('.item[data-per]'); if(p){openPerView(p.dataset.per);return}
+  const pe=e.target.closest('[data-per].chip'); if(pe){S.per=pe.dataset.per; renderHome();return}
+  const cf=e.target.closest('[data-carf]'); if(cf){S.carF=cf.dataset.carf; renderCars();return}
+  const jf=e.target.closest('[data-jf]'); if(jf){S.jF=jf.dataset.jf; renderJournal();return}
+  const u=e.target.closest('[data-unit]'); if(u){S.unit=u.dataset.unit; try{localStorage.setItem('am31w-unit',S.unit)}catch(err){} render();return}
+});
+$('#q').addEventListener('input',e=>{S.q=e.target.value.trim().toLowerCase(); renderJournal()});
+
+/* ---------- base de données ---------- */
+async function save(col,id,doc,msg){
+  if(!db||!writable){toast(tr('cantSave')); return false}
+  try{await db.doc(col+'/'+id).set(doc); if(msg) toast(msg); return true}
+  catch(e){ if(e&&e.code==='unavailable'){await new Promise(r=>setTimeout(r,700+Math.random()*600)); try{await db.doc(col+'/'+id).set(doc); if(msg) toast(msg); return true}catch(e2){}}
+    if(e&&e.code==='invalid_argument'){writable=false; banner(tr('readOnly'))} else if(e&&e.code==='quota_exceeded') toast(tr('full')); else toast(tr('errSave')); return false}
+}
+async function del(col,id,quiet){ if(!db) return; try{await db.doc(col+'/'+id).delete(); if(!quiet) toast(tr('deleted'))}catch(e){toast(tr('errDel'))}}
+function banner(t){const b=$('#banner'); b.textContent=t; b.hidden=!t}
+const loaded={cars:false,moves:false,people:false};
+function setSync(){const all=Object.values(loaded).every(Boolean); $('#sync').textContent=all?tr('upToDate',S.moves.size):tr('loading')}
+let rt=0; function sched(){if(rt) return; rt=requestAnimationFrame(()=>{rt=0; render(); setSync()})}
+
+applyTheme(); applyLang(); route(); render(); setSync();
+$('#langBtn').onclick=()=>{S.lang=S.lang==='ar'?'fr':'ar'; try{localStorage.setItem('am31w-lang',S.lang)}catch(e){} applyLang(); render(); setSync();};
+$('#themeBtn').onclick=()=>{const cur=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'); S.theme=cur==='dark'?'light':'dark'; try{localStorage.setItem('am31w-theme',S.theme)}catch(e){} applyTheme();};
+const KEY='am31-caisse-v1';
+let STORE={cars:{},moves:{},people:{}};
+try{const raw=localStorage.getItem(KEY); if(raw){const o=JSON.parse(raw); for(const c of ['cars','moves','people']) if(o[c]&&typeof o[c]==='object') STORE[c]=o[c];}}catch(e){}
+const SUBS={cars:[],moves:[],people:[]};
+const snapOf=c=>({docs:Object.entries(STORE[c]).map(([id,v])=>({id,exists:true,data:()=>v,metadata:{fromCache:false}})),metadata:{fromCache:false,hasPendingWrites:false}});
+function persist(){ localStorage.setItem(KEY,JSON.stringify(STORE)); }
+const emit=c=>SUBS[c].forEach(f=>f(snapOf(c)));
+const LOCAL={
+  collection:c=>({onSnapshot:(f)=>{SUBS[c].push(f); f(snapOf(c)); return()=>{}}}),
+  doc:p=>{const [c,id]=p.split('/'); return {
+    set:async v=>{const old=STORE[c][id]; STORE[c][id]=JSON.parse(JSON.stringify(v)); try{persist()}catch(e){ if(old) STORE[c][id]=old; else delete STORE[c][id]; throw {code:'quota_exceeded'} } emit(c)},
+    delete:async()=>{delete STORE[c][id]; persist(); emit(c)} }}
+};
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+function bkInfo(){ let d=''; try{d=localStorage.getItem('am31-caisse-lastbk')||''}catch(e){} $('#bkInfo').textContent=d?tr('bkLast',fd(d)):tr('bkNever'); }
+$('#bkExp').onclick=async()=>{
+  const day=today(), name='caisse-am31-'+day+'.json';
+  const blob=new Blob([JSON.stringify({app:'am31-caisse',v:1,date:day,data:STORE},null,1)],{type:'application/json'});
+  let done=false;
+  try{ const f=new File([blob],name,{type:'application/json'}); if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f],title:name}); done=true; } }catch(e){ if(e&&e.name==='AbortError') return; }
+  if(!done){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove()},1000); }
+  try{localStorage.setItem('am31-caisse-lastbk',day)}catch(e){} bkInfo(); toast(tr('bkDone'));
+};
+$('#bkFile').onchange=async e=>{
+  const f=e.target.files&&e.target.files[0]; e.target.value=''; if(!f) return;
+  try{ const o=JSON.parse(await f.text()); const d=o&&o.data; if(!d||typeof d!=='object') throw 0;
+    let n=0; for(const c of ['cars','moves','people']) if(d[c]&&typeof d[c]==='object') for(const [id,v] of Object.entries(d[c])) if(v&&typeof v==='object'){STORE[c][id]=v;n++}
+    persist(); ['cars','moves','people'].forEach(emit); toast(tr('bkImported',n));
+  }catch(err){ toast(tr('bkBad')) }
+};
+bkInfo();
+const _al=applyLang; applyLang=function(){_al(); bkInfo();};
+(async()=>{
+  const timer=0;
+  db=LOCAL;
+  for(const col of ['cars','moves','people']){
+    db.collection(col).onSnapshot(snap=>{
+      const map=S[col]; map.clear(); for(const d of snap.docs){const v=d.data(); if(v) map.set(d.id,{...v,id:d.id});}
+      if(!snap.metadata.fromCache){loaded[col]=true; if(Object.values(loaded).every(Boolean)){clearTimeout(timer); banner('')}}
+      sched();
+    },err=>{clearTimeout(timer); loaded[col]=true; banner(tr('lost')); sched()});
+  }
+})();
+}
+</script>
+<script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</body>
+</html>
