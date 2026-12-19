@@ -288,7 +288,7 @@ const FORM_TYPES=['achat','frais','vente','location','part','depense','gain','do
 const S={cars:new Map(),moves:new Map(),people:new Map(),unit:'M',per:'month',carF:'stock',jF:'all',q:'',view:'home',open:null,lang:'fr',theme:''};
 try{const u=localStorage.getItem('am31w-unit'); if(u==='DA'||u==='M') S.unit=u; const l=localStorage.getItem('am31w-lang'); if(l==='ar'||l==='fr') S.lang=l; const th=localStorage.getItem('am31w-theme'); if(th==='light'||th==='dark') S.theme=th;}catch(e){}
 const I18N={
-fr:{appName:'Caisse',appTitle:'Caisse AUTO M.A.T 31',unitA:'Unité',uM:'M',uDA:'DA',cashL:'Caisse (argent liquide)',inCars:'Dans les voitures',owedL:'On me doit',debtL:'Je dois',worthL:'Patrimoine total',worthS:'caisse + euros + voitures + dettes',netL:'Bénéfice net',soldL:'Voitures vendues',rentL:'Locations',expL:'Dépenses générales',expS:'flexy, pub, divers…',recentH:'Derniers mouvements',addCar:'+ Nouvelle voiture',addPer:'+ Nouvelle personne',searchP:'Chercher (flexy, i10, Taj…)',navHome:'Accueil',navCars:'Voitures',navPeople:'Personnes',navJournal:'Journal',amountL:'Montant',carL:'Voiture',perL:'Personne',dateL:'Date',detailL:'Détail',detailP:'flexy, pub, vignette…',save:'Enregistrer',del:'Supprimer',yearL:'Année',kmL:'Kilométrage',askL:'Prix affiché (M)',buyL:'Prix d’achat (M)',buyDL:'Date d’achat',rentQ:'En location aussi ?',no:'Non',yes:'Oui',noteL:'Note',carNoteP:'Carte grise, défauts, de qui…',nameL:'Nom',perNoteP:'associé, client, garagiste…',editName:'Modifier le nom',close:'Fermer',fabA:'Ajouter un mouvement',
+fr:{appName:'Caisse',appTitle:'Caisse AUTO M.A.T 31',unitA:'Unité',uM:'M',uDA:'DA',cashL:'Caisse (argent liquide)',inCars:'Dans les voitures',owedL:'On me doit',debtL:'Je dois',worthL:'Patrimoine total',worthS:'caisse + voitures + dettes',netL:'Bénéfice net',soldL:'Voitures vendues',rentL:'Locations',expL:'Dépenses générales',expS:'flexy, pub, divers…',recentH:'Derniers mouvements',addCar:'+ Nouvelle voiture',addPer:'+ Nouvelle personne',searchP:'Chercher (flexy, i10, Taj…)',navHome:'Accueil',navCars:'Voitures',navPeople:'Personnes',navJournal:'Journal',amountL:'Montant',carL:'Voiture',perL:'Personne',dateL:'Date',detailL:'Détail',detailP:'flexy, pub, vignette…',save:'Enregistrer',del:'Supprimer',yearL:'Année',kmL:'Kilométrage',askL:'Prix affiché (M)',buyL:'Prix d’achat (M)',buyDL:'Date d’achat',rentQ:'En location aussi ?',no:'Non',yes:'Oui',noteL:'Note',carNoteP:'Carte grise, défauts, de qui…',nameL:'Nom',perNoteP:'associé, client, garagiste…',editName:'Modifier le nom',close:'Fermer',fabA:'Ajouter un mouvement',
  t_achat:'Achat voiture',t_frais:'Frais voiture',t_vente:'Vente voiture',t_location:'Location',t_depense:'Dépense',t_gain:'Gain / entrée',t_donne:'Prêté / donné à…',t_recu:'Rendu / reçu de…',t_doit:'Il me doit (sans argent)',t_dois:'Je lui dois (sans argent)',t_depart:'Solde de départ',t_histo:'Bénéfice passé',
  mil:'M',da:'DA',dateQ:'date ?',noDate:'Sans date',euros:'Euros',outside:'Argent dehors',carsStock:n=>n+' voiture'+(n>1?'s':'')+' en stock',persons:n=>n+' personne'+(n>1?'s':''),pMonth:'Ce mois',pYear:'Cette année',pAll:'Tout',ofGains:'dont gains ',netS:'ventes + locations − dépenses',soldN:n=>n+' vendue'+(n>1?'s':''),rentN:n=>n+' location'+(n>1?'s':''),
  emptyHome:'Aucun mouvement. Touchez <b>+</b> pour commencer, par exemple avec votre <b>solde de départ</b>.',fStock:'En stock',fSold:'Vendues',fAll:'Toutes',soldOn:'Vendue le ',cost:'Coût ',shownAt:'affichée ',tagRent:'location',tagSold:'vendue',noCars:'Aucune voiture ici.',owesYou:'Vous doit',youOwe:'Vous lui devez',nothing:'Rien en cours',noPeople:'Ajoutez les personnes avec qui vous avez des comptes (Taj, clients, garagiste…).',
@@ -302,8 +302,9 @@ fr:{appName:'Caisse',appTitle:'Caisse AUTO M.A.T 31',unitA:'Unité',uM:'M',uDA:'
  settled:'Soldé ✓ il ne doit plus rien',lent:'Total prêté',repaid:'Total rendu',
  t_part:'Ma part du gain',sharedQ:'Investissement avec des associés ?',yesShared:'Oui, à plusieurs',totalL:'Prix total (M)',partsL:'Gains partagés en',partnersL:'Associés',partnersP:'cousin, oncle (il travaille avec)',myShareL:'Ma part investie (M)',ofTotal:(t,p)=>'sur '+t+(p?' · '+p:''),partsGot:'Mes gains reçus',splitIn:n=>'gain partagé en '+n,perMonth:'Gain moyen / mois',roiTxt:r=>r+' de ma mise déjà récupérés',saleShare:'Ma part de la vente',resaleShare:'Ma part si on vend',ifSold:t=>'si vendu '+t,setAsk:'mettez un prix affiché',finalRes:'Résultat final',finalSub:'gains + vente − mise',recovered:'Déjà récupéré',recoveredSub:r=>'reste '+r+' pour rentrer dans mes frais',addPart:'+ Ma part du gain',sellShare:'Vendre (ma part)',gainsW:'mes gains',tagShared:'à plusieurs',myShareW:'Ma part ',hintSale:p=>'Entrez seulement votre part ('+p+' du prix de vente).',hintPart:n=>'Votre part = gain du transport ÷ '+n+'.',
  rateL:'Taux : 1 € = combien de DA ?',
+ eurToDa:'ajouté à la caisse en dinars',needRate:'Entrez le taux de l’euro',
  upToDate:n=>'Sur ce téléphone · '+n+' mouvements',backupH:'Sauvegarde',bkExp:'Exporter',bkImp:'Importer',bkNever:'Vos comptes sont gardés dans ce téléphone. Exportez une sauvegarde chaque semaine (WhatsApp, Drive…) pour ne rien perdre.',bkLast:d=>'Dernière sauvegarde : '+d+'. Pensez à en refaire une chaque semaine.',bkDone:'Sauvegarde créée',bkBad:'Fichier de sauvegarde invalide',bkImported:n=>n+' éléments importés',loading:'Chargement…',offline:'Hors ligne',slow:'Les comptes ne répondent pas encore. Vérifiez votre connexion ; ils s’afficheront dès qu’ils arrivent.',signIn:'Ouvrez cette page connecté à votre compte Claude pour voir et enregistrer vos comptes.',lost:'Connexion aux comptes perdue. Rechargez plus tard.',langA:'العربية',themeA:'Mode clair / sombre',loc:'fr-FR'},
-ar:{appName:'الصندوق',appTitle:'صندوق AUTO M.A.T 31',unitA:'الوحدة',uM:'مليون',uDA:'دج',cashL:'الصندوق (نقداً)',inCars:'في السيارات',owedL:'لي عند الناس',debtL:'عليّ للناس',worthL:'رأس المال الإجمالي',worthS:'الصندوق + اليورو + السيارات + الديون',netL:'الربح الصافي',soldL:'سيارات مباعة',rentL:'الكراء',expL:'مصاريف عامة',expS:'فليكسي، إشهار، متفرقات…',recentH:'آخر العمليات',addCar:'+ سيارة جديدة',addPer:'+ شخص جديد',searchP:'بحث (فليكسي، i10، تاج…)',navHome:'الرئيسية',navCars:'السيارات',navPeople:'الأشخاص',navJournal:'السجل',amountL:'المبلغ',carL:'السيارة',perL:'الشخص',dateL:'التاريخ',detailL:'التفاصيل',detailP:'فليكسي، إشهار، فينيات…',save:'حفظ',del:'حذف',yearL:'السنة',kmL:'الكيلومترات',askL:'السعر المعروض (مليون)',buyL:'سعر الشراء (مليون)',buyDL:'تاريخ الشراء',rentQ:'للكراء أيضاً؟',no:'لا',yes:'نعم',noteL:'ملاحظة',carNoteP:'البطاقة الرمادية، العيوب، من عند من…',nameL:'الاسم',perNoteP:'شريك، زبون، ميكانيكي…',editName:'تعديل الاسم',close:'إغلاق',fabA:'إضافة عملية',
+ar:{appName:'الصندوق',appTitle:'صندوق AUTO M.A.T 31',unitA:'الوحدة',uM:'مليون',uDA:'دج',cashL:'الصندوق (نقداً)',inCars:'في السيارات',owedL:'لي عند الناس',debtL:'عليّ للناس',worthL:'رأس المال الإجمالي',worthS:'الصندوق + السيارات + الديون',netL:'الربح الصافي',soldL:'سيارات مباعة',rentL:'الكراء',expL:'مصاريف عامة',expS:'فليكسي، إشهار، متفرقات…',recentH:'آخر العمليات',addCar:'+ سيارة جديدة',addPer:'+ شخص جديد',searchP:'بحث (فليكسي، i10، تاج…)',navHome:'الرئيسية',navCars:'السيارات',navPeople:'الأشخاص',navJournal:'السجل',amountL:'المبلغ',carL:'السيارة',perL:'الشخص',dateL:'التاريخ',detailL:'التفاصيل',detailP:'فليكسي، إشهار، فينيات…',save:'حفظ',del:'حذف',yearL:'السنة',kmL:'الكيلومترات',askL:'السعر المعروض (مليون)',buyL:'سعر الشراء (مليون)',buyDL:'تاريخ الشراء',rentQ:'للكراء أيضاً؟',no:'لا',yes:'نعم',noteL:'ملاحظة',carNoteP:'البطاقة الرمادية، العيوب، من عند من…',nameL:'الاسم',perNoteP:'شريك، زبون، ميكانيكي…',editName:'تعديل الاسم',close:'إغلاق',fabA:'إضافة عملية',
  t_achat:'شراء سيارة',t_frais:'مصاريف سيارة',t_vente:'بيع سيارة',t_location:'كراء',t_depense:'مصروف',t_gain:'ربح / مدخول',t_donne:'أقرضت / أعطيت لـ…',t_recu:'أرجع لي / استلمت من…',t_doit:'يدين لي (بدون نقود)',t_dois:'أدين له (بدون نقود)',t_depart:'الرصيد الأولي',t_histo:'ربح سابق',
  mil:'مليون',da:'دج',dateQ:'بدون تاريخ',noDate:'بدون تاريخ',euros:'اليورو',outside:'أموال في الخارج',carsStock:n=>n+' سيارة في المخزون',persons:n=>n+' أشخاص',pMonth:'هذا الشهر',pYear:'هذه السنة',pAll:'الكل',ofGains:'منها أرباح ',netS:'مبيعات + كراء − مصاريف',soldN:n=>n+' مباعة',rentN:n=>n+' كراء',
  emptyHome:'لا توجد عمليات. اضغط <b>+</b> للبدء، مثلاً بـ<b>الرصيد الأولي</b>.',fStock:'في المخزون',fSold:'مباعة',fAll:'الكل',soldOn:'بيعت في ',cost:'التكلفة ',shownAt:'المعروض ',tagRent:'كراء',tagSold:'مباعة',noCars:'لا توجد سيارات هنا.',owesYou:'يدين لك',youOwe:'تدين له',nothing:'لا شيء حالياً',noPeople:'أضف الأشخاص الذين لديك حسابات معهم (تاج، زبائن، ميكانيكي…).',
@@ -317,6 +318,7 @@ ar:{appName:'الصندوق',appTitle:'صندوق AUTO M.A.T 31',unitA:'الوح
  settled:'تمت التسوية ✓ لا يدين بشيء',lent:'مجموع ما أعطيت',repaid:'مجموع ما أرجع',
  t_part:'حصتي من الربح',sharedQ:'استثمار مع شركاء؟',yesShared:'نعم، مع شركاء',totalL:'السعر الإجمالي (مليون)',partsL:'الربح يقسم على',partnersL:'الشركاء',partnersP:'ابن العم، العم (يعمل بها)',myShareL:'حصتي المستثمرة (مليون)',ofTotal:(t,p)=>'من '+t+(p?' · '+p:''),partsGot:'أرباحي المستلمة',splitIn:n=>'الربح يقسم على '+n,perMonth:'متوسط الربح / شهر',roiTxt:r=>'استرجعت '+r+' من مساهمتي',saleShare:'حصتي من البيع',resaleShare:'حصتي إذا بعنا',ifSold:t=>'إذا بيعت بـ '+t,setAsk:'أدخل سعراً معروضاً',finalRes:'النتيجة النهائية',finalSub:'الأرباح + البيع − المساهمة',recovered:'ما استرجعته',recoveredSub:r=>'باقي '+r+' لاسترجاع رأس مالي',addPart:'+ حصتي من الربح',sellShare:'بيع (حصتي)',gainsW:'أرباحي',tagShared:'شراكة',myShareW:'حصتي ',hintSale:p=>'أدخل حصتك فقط ('+p+' من سعر البيع).',hintPart:n=>'حصتك = ربح النقل ÷ '+n+'.',
  rateL:'سعر الصرف: 1 € = كم دج؟',
+ eurToDa:'يضاف إلى الصندوق بالدينار',needRate:'أدخل سعر اليورو',
  upToDate:n=>'في هذا الهاتف · '+n+' عملية',backupH:'النسخ الاحتياطي',bkExp:'تصدير',bkImp:'استيراد',bkNever:'حساباتك محفوظة في هذا الهاتف. صدّر نسخة احتياطية كل أسبوع (واتساب، درايف…) حتى لا تضيع.',bkLast:d=>'آخر نسخة احتياطية: '+d+'. أعد نسخة كل أسبوع.',bkDone:'تم إنشاء النسخة',bkBad:'ملف نسخة غير صالح',bkImported:n=>'تم استيراد '+n+' عنصر',loading:'جارٍ التحميل…',offline:'غير متصل',slow:'الحسابات لا تستجيب بعد. تحقق من الاتصال؛ ستظهر فور وصولها.',signIn:'افتح هذه الصفحة وأنت متصل بحسابك في Claude لرؤية حساباتك وحفظها.',lost:'انقطع الاتصال بالحسابات. أعد التحميل لاحقاً.',langA:'Français',themeA:'الوضع الفاتح / الداكن',loc:'ar-DZ-u-nu-latn'}
 };
 const tr=(k,...a)=>{let v=I18N[S.lang][k]; if(v===undefined) v=I18N.fr[k]; return typeof v==='function'?v(...a):v};
@@ -377,7 +379,7 @@ function inPer(date){
 const PER=[['month','pMonth'],['year','pYear'],['all','pAll']];
 function renderHome(){
   $('#hCash').textContent=fm(cash('DA'));
-  const eur=cash('EUR'), rate=lastRate(), eurDa=rate?eur*rate:0; $('#hEur').textContent=tr('euros')+' : '+fm(eur,'EUR')+(rate&&eur?' ≈ '+fm(eurDa):'');
+  const eur=cash('EUR'), rate=lastRate(), eurDa=rate?eur*rate:0; $('#hEur').textContent=eur?tr('euros')+' : '+fm(eur,'EUR')+(rate?' ≈ '+fm(eurDa):''):''; $('#hEur').hidden=!eur;
   let carsCost=0,carsN=0; for(const c of S.cars.values()){const st=carStats(c.id); if(!st.sold){carsCost+=st.cost;carsN++;}}
   let owed=0,owedN=0,debt=0,debtN=0; for(const p of S.people.values()){const b=perBal(p.id); if(b>0){owed+=b;owedN++} else if(b<0){debt-=b;debtN++}}
   $('#hOut').textContent=tr('outside')+' : '+fm(carsCost+owed);
@@ -407,7 +409,7 @@ function moveRow(m){
   const v=t.d*m.amt;
   const cls=t.d>0?'pos':t.d<0?'neg':'';
   const shown=t.d?sgn(v,m.cur):fm(m.amt,m.cur);
-  return '<button type="button" class="item" data-move="'+esc(m.id)+'"><span class="ic">'+esc(t.ic)+'</span><span class="tx"><span class="t1">'+esc(tl)+'</span><span class="t2" style="display:block">'+(who||'—')+' · '+fd(m.date)+'</span></span><span class="amt num '+cls+'">'+esc(shown)+(m.cur==='EUR'&&m.rate?'<small class="al">≈ '+esc(fm(m.amt*m.rate))+' · '+iso(String(m.rate).replace('.',','))+' '+esc(tr('da'))+'/€</small>':'')+'</span></button>';
+  return '<button type="button" class="item" data-move="'+esc(m.id)+'"><span class="ic">'+esc(t.ic)+'</span><span class="tx"><span class="t1">'+esc(tl)+'</span><span class="t2" style="display:block">'+(who||'—')+' · '+fd(m.date)+'</span></span><span class="amt num '+cls+'">'+esc(shown)+(m.eur?'<small class="al">'+iso(grp(m.eur)+' € × '+String(m.rate).replace('.',','))+'</small>':'')+'</span></button>';
 }
 const CARF=[['stock','fStock'],['sold','fSold'],['all','fAll']];
 function renderCars(){
@@ -485,14 +487,14 @@ function fillSelects(){
   $('#mPer').innerHTML='<option value="">'+tr('choose')+'</option>'+ps.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');
 }
 function setType(t){MV.type=t; $$('#mTypes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t)); $('#mCarF').hidden=!T[t].car; $('#mPerF').hidden=!T[t].per; conv()}
-function lastRate(){ let best=null; for(const m of S.moves.values()) if(m.cur==='EUR'&&m.rate>0&&(!best||(m.date||'')>(best.date||'')||((m.date||'')===(best.date||'')&&(m.created||0)>(best.created||0)))) best=m;
+function lastRate(){ let best=null; for(const m of S.moves.values()) if(m.rate>0&&(!best||(m.date||'')>(best.date||'')||((m.date||'')===(best.date||'')&&(m.created||0)>(best.created||0)))) best=m;
   if(best) return best.rate; try{const r=parseFloat(localStorage.getItem('am31-rate')); if(r>0) return r}catch(e){} return 0; }
 function setUnit(u){MV.unit=u; $$('#mUnit button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===u)); $('#mRateF').hidden=u!=='EUR'; if(u==='EUR'&&!$('#mRate').value){const r=lastRate(); if(r) $('#mRate').value=String(r).replace('.',',');} conv()}
 function shareHint(){ const c=S.cars.get($('#mCar').value); if(!c||!c.shared) return ''; const st=carStats(c.id); if(!c.total||!st.invest) return ''; const p=st.invest/c.total;
   if(MV.type==='vente') return tr('hintSale',iso((Math.round(p*1000)/10).toLocaleString('fr-FR'))+' %');
   if(MV.type==='part'&&c.parts) return tr('hintPart',c.parts); return ''; }
 function conv(){const n=parseNum($('#mAmt').value); const hint=shareHint();
-  if(MV.unit==='EUR'){ const r=parseNum($('#mRate').value); $('#mConv').textContent=isFinite(n)&&r>0?'= '+iso(grp(n*r))+' '+tr('da')+' = '+iso((Math.round(n*r/M*100)/100).toLocaleString('fr-FR'))+' '+tr('mil')+' · '+tr('eurNote'):tr('eurNote'); return }
+  if(MV.unit==='EUR'){ const r=parseNum($('#mRate').value); $('#mConv').textContent=isFinite(n)&&r>0?'= '+iso(grp(n*r))+' '+tr('da')+' = '+iso((Math.round(n*r/M*100)/100).toLocaleString('fr-FR'))+' '+tr('mil')+' · '+tr('eurToDa'):tr('needRate'); return }
   if(!isFinite(n)){$('#mConv').textContent=hint; return}
   const da=MV.unit==='M'?n*M:n; $('#mConv').textContent=(hint?hint+' ':'')+'= '+iso(grp(da))+' '+tr('da')+' = '+iso((Math.round(da/M*100)/100).toLocaleString('fr-FR'))+' '+tr('mil');}
 $('#mTypes').onclick=e=>{const b=e.target.closest('button'); if(b) setType(b.dataset.t)};
@@ -505,10 +507,10 @@ function openMove(opts={}){
   const m=opts.id?S.moves.get(opts.id):null;
   MV.id=m?m.id:null;
   $('#mTitle').textContent=m?tr('edit'):tr('newMove');
-  const unit=m?(m.cur==='EUR'?'EUR':S.unit):(opts.unit||S.unit);
+  const unit=m?((m.cur==='EUR'||m.eur)?'EUR':S.unit):(opts.unit||S.unit);
   setUnit(unit);
   $('#mRate').value=m&&m.rate?String(m.rate).replace('.',','):'';
-  $('#mAmt').value=m?(unit==='EUR'?String(m.amt):unit==='M'?String(Math.round(m.amt/M*10000)/10000).replace('.',','):String(m.amt)):'';
+  $('#mAmt').value=m?(unit==='EUR'?String(m.eur||m.amt).replace('.',','):unit==='M'?String(Math.round(m.amt/M*10000)/10000).replace('.',','):String(m.amt)):'';
   $('#mCar').value=m?m.car||'':opts.car||''; $('#mPer').value=m?m.per||'':opts.per||'';
   $('#mDate').value=m?m.date||'':today(); $('#mNote').value=m?m.note||'':'';
   setType(m?m.type:(opts.type||'depense'));
@@ -522,11 +524,11 @@ $('#sMove').onsubmit=async e=>{e.preventDefault();
   const t=T[MV.type];
   if(t.car&&!$('#mCar').value){toast(tr('chooseCar'));return}
   if(t.per&&!$('#mPer').value){toast(tr('choosePer'));return}
-  const cur=MV.unit==='EUR'?'EUR':'DA';
-  const amt=MV.unit==='M'?Math.round(n*M):Math.round(n*100)/100;
+  let cur='DA', amt=MV.unit==='M'?Math.round(n*M):Math.round(n), eurAmt=0, rate=0;
+  if(MV.unit==='EUR'){ rate=parseNum($('#mRate').value); if(!(rate>0)){toast(tr('needRate')); $('#mRate').focus(); return} eurAmt=Math.round(n*100)/100; amt=Math.round(eurAmt*rate); }
   const old=MV.id?S.moves.get(MV.id):null;
   const doc={type:MV.type,amt,cur,date:$('#mDate').value||'',note:$('#mNote').value.trim(),car:t.car?$('#mCar').value:'',per:t.per?$('#mPer').value:'',created:old?.created||Date.now()};
-  if(cur==='EUR'){ const r=parseNum($('#mRate').value); if(r>0){ doc.rate=r; try{localStorage.setItem('am31-rate',String(r))}catch(e){} } }
+  if(eurAmt){ doc.eur=eurAmt; doc.rate=rate; try{localStorage.setItem('am31-rate',String(rate))}catch(e){} }
   const id=MV.id||('m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
   closeSheets(); await save('moves',id,doc,tr('saved'));
 };
@@ -706,7 +708,7 @@ const _al=applyLang; applyLang=function(){_al(); bkInfo();};
   db=LOCAL;
   for(const col of ['cars','moves','people']){
     db.collection(col).onSnapshot(snap=>{
-      const map=S[col]; map.clear(); for(const d of snap.docs){const v=d.data(); if(v) map.set(d.id,{...v,id:d.id});}
+      const map=S[col]; map.clear(); for(const d of snap.docs){const v=d.data(); if(v) map.set(d.id,(col==='moves'&&v.cur==='EUR'&&v.rate>0)?{...v,id:d.id,cur:'DA',eur:v.amt,amt:Math.round(v.amt*v.rate)}:{...v,id:d.id});}
       if(!snap.metadata.fromCache){loaded[col]=true; if(Object.values(loaded).every(Boolean)){clearTimeout(timer); banner('')}}
       sched();
     },err=>{clearTimeout(timer); loaded[col]=true; banner(tr('lost')); sched()});
