@@ -57,6 +57,9 @@ main{max-width:720px;margin:0 auto;padding:14px 16px}
 .hero{background:var(--y);color:var(--yk);border-radius:20px;padding:18px 18px 16px}
 .hero .lbl{font-size:14px;font-weight:600;opacity:.75}
 .hero .big{font-size:44px;font-weight:800;line-height:1.05;letter-spacing:-.5px}
+.hero .neg-note{margin:10px 0 0;font-size:14px;font-weight:600;background:rgba(0,0,0,.1);border-radius:10px;padding:8px 10px}
+.hero .neg-note[hidden]{display:none}
+.hero .adj{margin-top:10px;border:0;background:rgba(0,0,0,.14);color:var(--yk);font-weight:700;border-radius:10px;padding:8px 12px;min-height:40px}
 .hero .row{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-weight:600;font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
 .tile{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px 14px}
@@ -96,6 +99,8 @@ h2{font-size:15px;font-weight:700;margin:22px 2px 8px;color:var(--mu)}
       <div class="lbl" data-i="cashL">Caisse (argent liquide)</div>
       <div class="big num" id="hCash">—</div>
       <div class="row"><span id="hEur">—</span><span id="hOut">—</span></div>
+      <p class="neg-note" id="hNeg" hidden></p>
+      <button type="button" class="adj" id="adjBtn" data-i="adjBtn">Corriger ma caisse</button>
     </div>
     <div class="grid">
       <div class="tile"><div class="lbl" data-i="inCars">Dans les voitures</div><div class="val num" id="tCars">—</div><div class="sub" id="tCarsN"></div></div>
@@ -232,6 +237,15 @@ nav.tabs .fab span{width:56px;height:56px;border-radius:18px;background:var(--y)
   <div class="acts"><button class="btn btn-d" type="button" id="cDel" hidden>Supprimer</button><button class="btn btn-y" type="submit" data-i="save">Enregistrer</button></div>
 </form>
 
+<form class="sheet" id="sAdj" hidden>
+  <div class="grab"></div>
+  <h3><span data-i="adjT">Corriger ma caisse</span><button class="x" type="button" data-close aria-label="Fermer" data-ia="close">×</button></h3>
+  <p class="hint" data-i="adjHelp" style="margin:0 0 12px">Comptez l’argent liquide que vous avez vraiment aujourd’hui. L’app règle le solde de départ pour que la caisse soit juste.</p>
+  <label class="f"><span data-i="adjL">Argent liquide aujourd’hui (M)</span><input id="aCash" inputmode="decimal" autocomplete="off" placeholder="0" required></label>
+  <p class="hint" id="aInfo"></p>
+  <div class="acts"><button class="btn btn-y" type="submit" data-i="save">Enregistrer</button></div>
+</form>
+
 <form class="sheet" id="sPer" hidden>
   <div class="grab"></div>
   <h3><span id="pTitle">Nouvelle personne</span><button class="x" type="button" data-close aria-label="Fermer" data-ia="close">×</button></h3>
@@ -303,6 +317,7 @@ fr:{appName:'Caisse',appTitle:'Caisse AUTO M.A.T 31',unitA:'Unité',uM:'M',uDA:'
  t_part:'Ma part du gain',sharedQ:'Investissement avec des associés ?',yesShared:'Oui, à plusieurs',totalL:'Prix total (M)',partsL:'Gains partagés en',partnersL:'Associés',partnersP:'cousin, oncle (il travaille avec)',myShareL:'Ma part investie (M)',ofTotal:(t,p)=>'sur '+t+(p?' · '+p:''),partsGot:'Mes gains reçus',splitIn:n=>'gain partagé en '+n,perMonth:'Gain moyen / mois',roiTxt:r=>r+' de ma mise déjà récupérés',saleShare:'Ma part de la vente',resaleShare:'Ma part si on vend',ifSold:t=>'si vendu '+t,setAsk:'mettez un prix affiché',finalRes:'Résultat final',finalSub:'gains + vente − mise',recovered:'Déjà récupéré',recoveredSub:r=>'reste '+r+' pour rentrer dans mes frais',addPart:'+ Ma part du gain',sellShare:'Vendre (ma part)',gainsW:'mes gains',tagShared:'à plusieurs',myShareW:'Ma part ',hintSale:p=>'Entrez seulement votre part ('+p+' du prix de vente).',hintPart:n=>'Votre part = gain du transport ÷ '+n+'.',
  rateL:'Taux : 1 € = combien de DA ?',
  eurToDa:'ajouté à la caisse en dinars',needRate:'Entrez le taux de l’euro',
+ adjBtn:'Corriger ma caisse',adjT:'Corriger ma caisse',adjHelp:'Comptez l’argent liquide que vous avez vraiment aujourd’hui. L’app règle le solde de départ pour que la caisse soit juste.',adjL:'Argent liquide aujourd’hui (M)',adjInfo:x=>'Solde de départ calculé : '+x,negNote:'Caisse négative : il manque votre solde de départ. Touchez « Corriger ma caisse ».',
  upToDate:n=>'Sur ce téléphone · '+n+' mouvements',backupH:'Sauvegarde',bkExp:'Exporter',bkImp:'Importer',bkNever:'Vos comptes sont gardés dans ce téléphone. Exportez une sauvegarde chaque semaine (WhatsApp, Drive…) pour ne rien perdre.',bkLast:d=>'Dernière sauvegarde : '+d+'. Pensez à en refaire une chaque semaine.',bkDone:'Sauvegarde créée',bkBad:'Fichier de sauvegarde invalide',bkImported:n=>n+' éléments importés',loading:'Chargement…',offline:'Hors ligne',slow:'Les comptes ne répondent pas encore. Vérifiez votre connexion ; ils s’afficheront dès qu’ils arrivent.',signIn:'Ouvrez cette page connecté à votre compte Claude pour voir et enregistrer vos comptes.',lost:'Connexion aux comptes perdue. Rechargez plus tard.',langA:'العربية',themeA:'Mode clair / sombre',loc:'fr-FR'},
 ar:{appName:'الصندوق',appTitle:'صندوق AUTO M.A.T 31',unitA:'الوحدة',uM:'مليون',uDA:'دج',cashL:'الصندوق (نقداً)',inCars:'في السيارات',owedL:'لي عند الناس',debtL:'عليّ للناس',worthL:'رأس المال الإجمالي',worthS:'الصندوق + السيارات + الديون',netL:'الربح الصافي',soldL:'سيارات مباعة',rentL:'الكراء',expL:'مصاريف عامة',expS:'فليكسي، إشهار، متفرقات…',recentH:'آخر العمليات',addCar:'+ سيارة جديدة',addPer:'+ شخص جديد',searchP:'بحث (فليكسي، i10، تاج…)',navHome:'الرئيسية',navCars:'السيارات',navPeople:'الأشخاص',navJournal:'السجل',amountL:'المبلغ',carL:'السيارة',perL:'الشخص',dateL:'التاريخ',detailL:'التفاصيل',detailP:'فليكسي، إشهار، فينيات…',save:'حفظ',del:'حذف',yearL:'السنة',kmL:'الكيلومترات',askL:'السعر المعروض (مليون)',buyL:'سعر الشراء (مليون)',buyDL:'تاريخ الشراء',rentQ:'للكراء أيضاً؟',no:'لا',yes:'نعم',noteL:'ملاحظة',carNoteP:'البطاقة الرمادية، العيوب، من عند من…',nameL:'الاسم',perNoteP:'شريك، زبون، ميكانيكي…',editName:'تعديل الاسم',close:'إغلاق',fabA:'إضافة عملية',
  t_achat:'شراء سيارة',t_frais:'مصاريف سيارة',t_vente:'بيع سيارة',t_location:'كراء',t_depense:'مصروف',t_gain:'ربح / مدخول',t_donne:'أقرضت / أعطيت لـ…',t_recu:'أرجع لي / استلمت من…',t_doit:'يدين لي (بدون نقود)',t_dois:'أدين له (بدون نقود)',t_depart:'الرصيد الأولي',t_histo:'ربح سابق',
@@ -319,6 +334,7 @@ ar:{appName:'الصندوق',appTitle:'صندوق AUTO M.A.T 31',unitA:'الوح
  t_part:'حصتي من الربح',sharedQ:'استثمار مع شركاء؟',yesShared:'نعم، مع شركاء',totalL:'السعر الإجمالي (مليون)',partsL:'الربح يقسم على',partnersL:'الشركاء',partnersP:'ابن العم، العم (يعمل بها)',myShareL:'حصتي المستثمرة (مليون)',ofTotal:(t,p)=>'من '+t+(p?' · '+p:''),partsGot:'أرباحي المستلمة',splitIn:n=>'الربح يقسم على '+n,perMonth:'متوسط الربح / شهر',roiTxt:r=>'استرجعت '+r+' من مساهمتي',saleShare:'حصتي من البيع',resaleShare:'حصتي إذا بعنا',ifSold:t=>'إذا بيعت بـ '+t,setAsk:'أدخل سعراً معروضاً',finalRes:'النتيجة النهائية',finalSub:'الأرباح + البيع − المساهمة',recovered:'ما استرجعته',recoveredSub:r=>'باقي '+r+' لاسترجاع رأس مالي',addPart:'+ حصتي من الربح',sellShare:'بيع (حصتي)',gainsW:'أرباحي',tagShared:'شراكة',myShareW:'حصتي ',hintSale:p=>'أدخل حصتك فقط ('+p+' من سعر البيع).',hintPart:n=>'حصتك = ربح النقل ÷ '+n+'.',
  rateL:'سعر الصرف: 1 € = كم دج؟',
  eurToDa:'يضاف إلى الصندوق بالدينار',needRate:'أدخل سعر اليورو',
+ adjBtn:'تصحيح الصندوق',adjT:'تصحيح الصندوق',adjHelp:'احسب النقود التي لديك فعلاً اليوم. التطبيق يضبط الرصيد الأولي ليكون الصندوق صحيحاً.',adjL:'النقود اليوم (مليون)',adjInfo:x=>'الرصيد الأولي المحسوب: '+x,negNote:'الصندوق سالب: ينقص الرصيد الأولي. اضغط «تصحيح الصندوق».',
  upToDate:n=>'في هذا الهاتف · '+n+' عملية',backupH:'النسخ الاحتياطي',bkExp:'تصدير',bkImp:'استيراد',bkNever:'حساباتك محفوظة في هذا الهاتف. صدّر نسخة احتياطية كل أسبوع (واتساب، درايف…) حتى لا تضيع.',bkLast:d=>'آخر نسخة احتياطية: '+d+'. أعد نسخة كل أسبوع.',bkDone:'تم إنشاء النسخة',bkBad:'ملف نسخة غير صالح',bkImported:n=>'تم استيراد '+n+' عنصر',loading:'جارٍ التحميل…',offline:'غير متصل',slow:'الحسابات لا تستجيب بعد. تحقق من الاتصال؛ ستظهر فور وصولها.',signIn:'افتح هذه الصفحة وأنت متصل بحسابك في Claude لرؤية حساباتك وحفظها.',lost:'انقطع الاتصال بالحسابات. أعد التحميل لاحقاً.',langA:'Français',themeA:'الوضع الفاتح / الداكن',loc:'ar-DZ-u-nu-latn'}
 };
 const tr=(k,...a)=>{let v=I18N[S.lang][k]; if(v===undefined) v=I18N.fr[k]; return typeof v==='function'?v(...a):v};
@@ -379,6 +395,7 @@ function inPer(date){
 const PER=[['month','pMonth'],['year','pYear'],['all','pAll']];
 function renderHome(){
   $('#hCash').textContent=fm(cash('DA'));
+  { const c=cash('DA'); $('#hNeg').hidden=c>=0; if(c<0) $('#hNeg').textContent=tr('negNote'); }
   const eur=cash('EUR'), rate=lastRate(), eurDa=rate?eur*rate:0; $('#hEur').textContent=eur?tr('euros')+' : '+fm(eur,'EUR')+(rate?' ≈ '+fm(eurDa):''):''; $('#hEur').hidden=!eur;
   let carsCost=0,carsN=0; for(const c of S.cars.values()){const st=carStats(c.id); if(!st.sold){carsCost+=st.cost;carsN++;}}
   let owed=0,owedN=0,debt=0,debtN=0; for(const p of S.people.values()){const b=perBal(p.id); if(b>0){owed+=b;owedN++} else if(b<0){debt-=b;debtN++}}
@@ -622,6 +639,15 @@ function openPer(id){const p=id?S.people.get(id):null; PV=p?p.id:null;
   $('#pDel').hidden=!p; $('#pDel').textContent=tr('del'); $('#pDel').dataset.arm='';
   openSheet('sPer'); setTimeout(()=>{try{$('#pName').focus({preventScroll:true})}catch(e){}},80);}
 $('#addPerson').onclick=()=>openPer();
+function adjInfo(){ const n=parseNum($('#aCash').value); const deps=movesOf(m=>m.type==='depart'&&m.cur!=='EUR'); const D=deps.reduce((a,m)=>a+m.amt,0); const other=cash('DA')-D;
+  if(!isFinite(n)){$('#aInfo').textContent=''; return null} const nd=Math.round(n*M-other); $('#aInfo').textContent=tr('adjInfo',fm(nd)); return {nd,deps}; }
+$('#adjBtn').onclick=()=>{ $('#aCash').value=''; $('#aInfo').textContent=''; openSheet('sAdj'); setTimeout(()=>{try{$('#aCash').focus({preventScroll:true})}catch(e){}},80); };
+$('#aCash').addEventListener('input',adjInfo);
+$('#sAdj').onsubmit=async e=>{e.preventDefault(); const r=adjInfo(); if(!r){toast(tr('toastBad'));return}
+  const {nd,deps}=r; closeSheets();
+  if(deps.length){ const first=deps.sort((a,b)=>(a.date||'').localeCompare(b.date||''))[0]; const {id:mid,...rest}=first; for(const d of deps) if(d.id!==mid) await del('moves',d.id,true); await save('moves',mid,{...rest,amt:nd},tr('saved')); }
+  else { const all=[...S.moves.values()].map(m=>m.date).filter(Boolean).sort(); await save('moves','m'+Date.now().toString(36)+'dep',{type:'depart',amt:nd,cur:'DA',date:all[0]||today(),note:'',car:'',per:'',created:0},tr('saved')); }
+};
 $('#sPer').onsubmit=async e=>{e.preventDefault(); const name=$('#pName').value.trim(); if(!name) return;
   const old=PV?S.people.get(PV):null; const id=PV||('p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
   closeSheets(); await save('people',id,{name,note:$('#pNote').value.trim(),created:old?.created||Date.now()},tr('saved'))};
