@@ -69,7 +69,7 @@ h1{font-size:30px;font-weight:600;letter-spacing:-.035em;line-height:1.1;margin:
 .fig button{font-size:24px;letter-spacing:-.02em;font-weight:500;color:#B4B6BE;min-width:44px;min-height:44px}
 .fig .neg{color:#FF8A7F}
 [dir=rtl] .fig{justify-content:flex-end}
-.sub{margin:8px 0 0;color:#B4B6BE;min-height:24px;font-size:16px}.sub b{font-weight:500;color:#6FDDA0}.sub b.neg{color:#FF8A7F}
+.sub{display:block;text-align:start;margin:8px 0 0;color:#B4B6BE;min-height:24px;font-size:16px}.sub b{font-weight:500;color:#6FDDA0}.sub b.neg{color:#FF8A7F}
 .chart{direction:ltr;margin:18px -20px 14px;height:128px;touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
 .chart svg{width:100%;height:100%;display:block;overflow:visible}
 .chart path{fill:none;stroke:var(--y);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
@@ -95,6 +95,8 @@ h1{font-size:30px;font-weight:600;letter-spacing:-.035em;line-height:1.1;margin:
 h2{font-size:19px;font-weight:600;letter-spacing:-.02em;margin:0}
 .h2r{display:flex;align-items:center;justify-content:space-between;margin:26px 2px -4px}
 .lnk{min-height:44px;color:var(--ink);font-weight:500;text-decoration:none;display:inline-flex;align-items:center}
+
+.more{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:52px;font-weight:500;border-top:1px solid var(--ln)}.more svg{width:18px;height:18px}[dir=rtl] .more svg{transform:scaleX(-1)}
 
 /* voitures */
 .car{display:block;width:100%;background:var(--card);border-radius:24px;padding:14px 16px 16px;margin-top:12px}
@@ -212,13 +214,13 @@ nav a[aria-current=page]{color:var(--ink);font-weight:600}nav a[aria-current=pag
     <div class="cash">
       <div class="lb"><span id="hLab"></span><button type="button" id="adjBtn"><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg><span data-i="fix">Corriger</span></button></div>
       <div class="fig" id="hFig"><span id="hCash">—</span><button type="button" id="hUnit"></button></div>
-      <p class="sub" id="hSub"></p>
+      <button type="button" class="sub" id="hSub" data-ben></button>
       <div class="chart" id="chart" tabindex="0" role="slider"></div>
       <div class="seg" id="perChips" role="group" aria-label="Période"></div>
     </div>
     <div class="quick" id="quick"></div>
     <div class="crd"><div class="ct"><h2 data-i="whereL">Où est l’argent</h2><b id="tWorth"></b></div><div class="split" id="wBar" aria-hidden="true"></div><div id="wRows"></div></div>
-    <div class="crd"><div class="ct"><h2 data-i="netL">Bénéfice net</h2><b id="pNet"></b></div><div id="pRows"></div></div>
+    <div class="crd"><div class="ct"><h2 data-i="netL">Bénéfice net</h2><b id="pNet"></b></div><div id="pRows"></div><button type="button" class="more" data-ben><span data-i="benSee">Voir le détail</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     <div class="h2r"><h2 data-i="recentH">Derniers mouvements</h2><a class="lnk" href="#journal" data-i="seeAll">Tout voir</a></div>
     <div class="crd" id="recent"></div>
   </section>
@@ -314,6 +316,15 @@ nav a[aria-current=page]{color:var(--ink);font-weight:600}nav a[aria-current=pag
   <div class="ft" id="pvActs"></div>
 </div>
 
+<div class="sheet" id="sBen" role="dialog" aria-labelledby="bnT">
+  <div class="hd"><span id="bnT" data-i="netL">Bénéfice net</span><button class="ib" type="button" data-close aria-label="Fermer" data-ia="close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="bd">
+    <div class="seg" id="bnPer" role="group" aria-label="Période" style="margin-top:8px"></div>
+    <div class="crd lead"><p class="say" id="bnSay"></p></div>
+    <div id="bnList"></div>
+  </div>
+</div>
+
 <div class="sheet" id="sPerso" role="dialog" aria-labelledby="prT">
   <div class="hd"><span id="prT" data-i="t_perso">Frais perso</span><button class="ib" type="button" data-close aria-label="Fermer" data-ia="close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="bd">
@@ -370,7 +381,7 @@ const S={cars:new Map(),moves:new Map(),people:new Map(),unit:'M',per:'month',ca
 try{const n=window.CaisseNative; if(n&&!localStorage.getItem('am31w-init')){ for(const [k,p] of [['am31w-unit','unit'],['am31w-lang','lang'],['am31w-theme','theme'],['am31-caisse-lastbk','lastbk']]){const v=n.pref(p); if(v) localStorage.setItem(k,v)} localStorage.setItem('am31w-init','1'); }}catch(e){} // réglages de l'ancienne app
 try{const u=localStorage.getItem('am31w-unit'); if(u==='DA'||u==='M') S.unit=u; const l=localStorage.getItem('am31w-lang'); if(l==='ar'||l==='fr') S.lang=l; const th=localStorage.getItem('am31w-theme'); if(th==='light'||th==='dark') S.theme=th;}catch(e){}
 const I18N={
-fr:{setT:'Réglages',t_perso:'Frais perso',qPerso:'Perso',jPerso:'Frais perso',fromCash:'hors caisse',persoCash:'Payé avec la caisse ?',persoP:'500 flexy',persoHelp:'Écrivez le montant en DA puis le détail, une ligne par frais. Vous pouvez aussi coller une note entière. Ces frais sortent de la caisse, mais ne baissent pas le bénéfice.',persoBad:'Écrivez un montant, par exemple : 500 flexy',persoN:(n,v)=>n+(n>1?' frais ajoutés':' frais ajouté')+' · '+v,persoMonth:v=>'<b>'+v+'</b> ce mois',persoYear:'Cette année',persoTot:'Total',persoTop:'Où ça part',persoEmpty:'Aucun frais pour l’instant.',langL:'Langue',themeL:'Affichage',light:'Clair',dark:'Sombre',fix:'Corriger',cashS:'En caisse',seeAll:'Tout voir',dirOut:'Sortie',dirIn:'Entrée',dirNone:'Sans argent',total:'Total',whereL:'Où est l’argent',qVente:'Vente',qDep:'Dépense',qLoc:'Location',qPret:'Prêt',entered:'Entré',left:'Sorti',gainsL:'Autres gains',todayW:'auj.',yestW:'hier',
+fr:{setT:'Réglages',benSee:'Voir le détail',benN:n=>n+(n>1?' lignes':' ligne'),benEmpty:'Aucun gain ni dépense sur cette période.',t_perso:'Frais perso',qPerso:'Perso',jPerso:'Frais perso',fromCash:'hors caisse',persoCash:'Payé avec la caisse ?',persoP:'500 flexy',persoHelp:'Écrivez le montant en DA puis le détail, une ligne par frais. Vous pouvez aussi coller une note entière. Ces frais sortent de la caisse, mais ne baissent pas le bénéfice.',persoBad:'Écrivez un montant, par exemple : 500 flexy',persoN:(n,v)=>n+(n>1?' frais ajoutés':' frais ajouté')+' · '+v,persoMonth:v=>'<b>'+v+'</b> ce mois',persoYear:'Cette année',persoTot:'Total',persoTop:'Où ça part',persoEmpty:'Aucun frais pour l’instant.',langL:'Langue',themeL:'Affichage',light:'Clair',dark:'Sombre',fix:'Corriger',cashS:'En caisse',seeAll:'Tout voir',dirOut:'Sortie',dirIn:'Entrée',dirNone:'Sans argent',total:'Total',whereL:'Où est l’argent',qVente:'Vente',qDep:'Dépense',qLoc:'Location',qPret:'Prêt',entered:'Entré',left:'Sorti',gainsL:'Autres gains',todayW:'auj.',yestW:'hier',
  sCars:(n,v)=>(n>1?n+' voitures':n+' voiture')+' en stock.<br><b>'+v+'</b> dedans.',sSold:(n,v,a,d)=>(n>1?n+' vendues':n+' vendue')+'.<br><b>'+v+'</b> de bénéfice.<small>'+a+' par voiture'+(d?', en '+d:'')+'</small>',
  sPer:(a,b)=>'On vous doit <b>'+a+'</b>.<br>Vous devez <b>'+b+'</b>.',sJour:(m,a,b)=>m+' :<br><b>'+a+'</b> entrés,<br><b>'+b+'</b> sortis.',sNet:(k,v)=>'<b class="'+(v[0]==='−'?'neg':'')+'">'+v+'</b> de bénéfice '+({month:'ce mois',year:'cette année',all:'au total'})[k],
  sMargin:v=>'<b>'+v+'</b><br>de marge prévue.',sProfit:v=>'<b>'+v+'</b><br>de bénéfice.',sBack:(a,b)=>'<b>'+a+'</b> récupérés<br>sur <b>'+b+'</b> investis.',sCost:v=>'<b>'+v+'</b><br>investis dedans.',sOwes:(n,v)=>n+' vous doit<br><b>'+v+'</b>.',sOwe:(n,v)=>'Vous devez<br><b>'+v+'</b> à '+n+'.',sZero:n=>'Rien à régler<br>avec '+n+'.',
@@ -391,7 +402,7 @@ fr:{setT:'Réglages',t_perso:'Frais perso',qPerso:'Perso',jPerso:'Frais perso',f
  eurToDa:'ajouté à la caisse en dinars',needRate:'Entrez le taux de l’euro',
  adjBtn:'Corriger ma caisse',adjT:'Corriger ma caisse',adjHelp:'Comptez l’argent liquide que vous avez vraiment aujourd’hui. L’app règle le solde de départ pour que la caisse soit juste.',adjL:'Argent liquide aujourd’hui (M)',adjInfo:x=>'Solde de départ calculé : '+x,negNote:'Caisse négative : il manque votre solde de départ. Touchez « Corriger ».',
  upToDate:n=>'Sur ce téléphone · '+n+' mouvements',backupH:'Sauvegarde',bkExp:'Exporter',bkImp:'Importer',bkNever:'Vos comptes sont gardés dans ce téléphone. Exportez une sauvegarde chaque semaine (WhatsApp, Drive…) pour ne rien perdre.',bkLast:d=>'Dernière sauvegarde : '+d+'. Pensez à en refaire une chaque semaine.',bkDone:'Sauvegarde créée',bkBad:'Fichier de sauvegarde invalide',bkImported:n=>n+' éléments importés',loading:'Chargement…',offline:'Hors ligne',slow:'Les comptes ne répondent pas encore. Vérifiez votre connexion ; ils s’afficheront dès qu’ils arrivent.',signIn:'Ouvrez cette page connecté à votre compte Claude pour voir et enregistrer vos comptes.',lost:'Connexion aux comptes perdue. Rechargez plus tard.',langA:'العربية',themeA:'Mode clair / sombre',loc:'fr-FR'},
-ar:{setT:'الإعدادات',t_perso:'مصاريف شخصية',qPerso:'شخصي',jPerso:'شخصية',fromCash:'خارج الصندوق',persoCash:'مدفوع من الصندوق؟',persoP:'500 فليكسي',persoHelp:'اكتب المبلغ بالدينار ثم التفاصيل، سطر لكل مصروف. يمكنك أيضاً لصق ملاحظة كاملة. هذه المصاريف تخصم من الصندوق ولا تدخل في حساب الربح.',persoBad:'اكتب مبلغاً، مثلاً: 500 فليكسي',persoN:(n,v)=>'تمت إضافة '+n+' · '+v,persoMonth:v=>'<b>'+v+'</b> هذا الشهر',persoYear:'هذه السنة',persoTot:'المجموع',persoTop:'أين تذهب',persoEmpty:'لا توجد مصاريف بعد.',langL:'اللغة',themeL:'المظهر',light:'فاتح',dark:'داكن',fix:'تصحيح',cashS:'في الصندوق',seeAll:'عرض الكل',dirOut:'خروج',dirIn:'دخول',dirNone:'بدون نقود',total:'المجموع',whereL:'أين المال',qVente:'بيع',qDep:'مصروف',qLoc:'كراء',qPret:'سلفة',entered:'دخل',left:'خرج',gainsL:'أرباح أخرى',todayW:'اليوم',yestW:'أمس',
+ar:{setT:'الإعدادات',benSee:'عرض التفاصيل',benN:n=>'عدد: '+n,benEmpty:'لا أرباح ولا مصاريف في هذه الفترة.',t_perso:'مصاريف شخصية',qPerso:'شخصي',jPerso:'شخصية',fromCash:'خارج الصندوق',persoCash:'مدفوع من الصندوق؟',persoP:'500 فليكسي',persoHelp:'اكتب المبلغ بالدينار ثم التفاصيل، سطر لكل مصروف. يمكنك أيضاً لصق ملاحظة كاملة. هذه المصاريف تخصم من الصندوق ولا تدخل في حساب الربح.',persoBad:'اكتب مبلغاً، مثلاً: 500 فليكسي',persoN:(n,v)=>'تمت إضافة '+n+' · '+v,persoMonth:v=>'<b>'+v+'</b> هذا الشهر',persoYear:'هذه السنة',persoTot:'المجموع',persoTop:'أين تذهب',persoEmpty:'لا توجد مصاريف بعد.',langL:'اللغة',themeL:'المظهر',light:'فاتح',dark:'داكن',fix:'تصحيح',cashS:'في الصندوق',seeAll:'عرض الكل',dirOut:'خروج',dirIn:'دخول',dirNone:'بدون نقود',total:'المجموع',whereL:'أين المال',qVente:'بيع',qDep:'مصروف',qLoc:'كراء',qPret:'سلفة',entered:'دخل',left:'خرج',gainsL:'أرباح أخرى',todayW:'اليوم',yestW:'أمس',
  sCars:(n,v)=>'السيارات في المخزون: '+n+'.<br>فيها <b>'+v+'</b>.',sSold:(n,v,a,d)=>'السيارات المباعة: '+n+'.<br>الربح <b>'+v+'</b>.<small>'+a+' لكل سيارة'+(d?'، في '+d:'')+'</small>',
  sPer:(a,b)=>'لك عند الناس <b>'+a+'</b>.<br>وعليك <b>'+b+'</b>.',sJour:(m,a,b)=>m+':<br>دخل <b>'+a+'</b>،<br>خرج <b>'+b+'</b>.',sNet:(k,v)=>'الربح '+({month:'هذا الشهر',year:'هذه السنة',all:'الإجمالي'})[k]+' <b>'+v+'</b>',
  sMargin:v=>'الهامش المتوقع<br><b>'+v+'</b>.',sProfit:v=>'الربح<br><b>'+v+'</b>.',sBack:(a,b)=>'استرجعت <b>'+a+'</b><br>من أصل <b>'+b+'</b>.',sCost:v=>'المال المستثمر<br><b>'+v+'</b>.',sOwes:(n,v)=>n+' يدين لك بـ<br><b>'+v+'</b>.',sOwe:(n,v)=>'تدين لـ '+n+' بـ<br><b>'+v+'</b>.',sZero:n=>'لا شيء بينك<br>وبين '+n+'.',
@@ -563,7 +574,7 @@ function moveRow(m,ctx){
   const t=T[m.type]||{d:0}, tl=(T[m.type]?tr('t_'+m.type):m.type).replace(/…$/,'').replace(/ (à|de|لـ|من)$/,'');
   const car=ctx!=='car'&&m.car&&S.cars.get(m.car), per=ctx!=='per'&&m.per&&S.people.get(m.per);
   const parts=[car&&car.name,per&&per.name,m.note].filter(Boolean), up=x=>x.charAt(0).toUpperCase()+x.slice(1), h0=parts.shift(), head=h0?usr(up(h0)):tl, sub=(h0&&ctx!=='perso'?[tl]:[]).concat(parts.map(usr),m.type==='perso'&&m.caisse===false?tr('fromCash'):[],dayS(m.date)).join(' · ');
-  return '<button type="button" class="mv" data-move="'+esc(m.id)+'"><span class="tl '+(m.type==='perso'?'prs':t.d>0?'in':t.d<0?'out':'')+'">'+(T[m.type]?ico(m.type):'')+'</span><span class="w">'+esc(head)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="v '+(t.d>0?'pos':'')+'">'+esc(ctx==='perso'?iso(grp(m.amt)):m.cur==='EUR'?sgn(t.d*m.amt,'EUR'):t.d?nb(t.d*m.amt,1):nb(m.amt))+(m.eur?'<small>'+iso(grp(m.eur)+' €')+'</small>':'')+'</span></button>';
+  return '<button type="button" class="mv" data-move="'+esc(m.id)+'"><span class="tl '+(m.type==='perso'?'prs':t.d>0?'in':t.d<0?'out':'')+'">'+(T[m.type]?ico(m.type):'')+'</span><span class="w">'+esc(head)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="v '+(t.d>0||(ctx==='ben'&&m.type==='histo')?'pos':'')+'">'+esc(ctx==='perso'?iso(grp(m.amt)):ctx==='ben'?nb(m.type==='depense'?-m.amt:m.amt,1):m.cur==='EUR'?sgn(t.d*m.amt,'EUR'):t.d?nb(t.d*m.amt,1):nb(m.amt))+(m.eur?'<small>'+iso(grp(m.eur)+' €')+'</small>':'')+'</span></button>';
 }
 const rows=(ms,ctx)=>ms.map(m=>moveRow(m,ctx)).join('');
 const CARF=[['stock','fStock'],['sold','fSold'],['all','fAll']];
@@ -619,6 +630,7 @@ function render(){
   if(S.open==='car') openCarView(S.openId,true);
   if(S.open==='per') openPerView(S.openId,true);
   if(S.open==='perso') openPerso(null,true);
+  if(S.open==='ben') openBen(null,true);
   setVals();
 }
 
@@ -698,7 +710,22 @@ $('#mAmt').addEventListener('input',conv);
 $('#mRate').addEventListener('input',conv);
 $('#mCar').addEventListener('change',conv);
 /* après un mouvement ouvert depuis une fiche, on revient à la fiche */
-function backOrClose(){ const f={car:openCarView,per:openPerView,perso:openPerso}[S.open]; f?f(S.openId):closeSheets(); }
+function backOrClose(){ const f={car:openCarView,per:openPerView,perso:openPerso,ben:openBen}[S.open]; f?f(S.openId):closeSheets(); }
+/* ---- détail du bénéfice : mêmes règles que periodStats, ligne par ligne ---- */
+function openBen(id,refresh){
+  S.open='ben'; S.openId=null; const p=periodStats(inPer);
+  $('#bnPer').innerHTML=opts(PER.map(([k,l])=>[k,tr(l)]),'per',S.per);
+  $('#bnSay').innerHTML='<b class="'+(p.net>0?'pos':p.net<0?'neg':'')+'">'+esc(p.net?sgn(p.net):fm(0))+'</b>'+esc(tr('netL'))+' · '+esc(tr(PER.find(x=>x[0]===S.per)[1]).toLowerCase());
+  const cars=[...S.cars.values()].map(c=>({c,st:carStats(c.id)})).filter(({st})=>st.sold&&inPer(st.saleDate)).sort((a,b)=>(b.st.saleDate||'').localeCompare(a.st.saleDate||''));
+  const of=(...k)=>movesOf(m=>k.includes(m.type)&&m.cur!=='EUR'&&inPer(m.date)).sort(byDate);
+  const sec=(l,n,v,html)=>n?'<div class="mon"><span>'+esc(l)+'</span><small class="'+(v<0?'neg':'pos')+'">'+esc(nb(v,1))+'</small></div><div class="crd">'+html+'</div>':'';
+  const g=of('gain','histo','part'), r=of('location'), x=of('depense');
+  $('#bnList').innerHTML=sec(tr('soldL'),cars.length,p.sold,cars.map(({c,st})=>'<button type="button" class="mv" data-bcar="'+esc(c.id)+'"><span class="tl in">'+ico('vente')+'</span><span class="w">'+esc(usr(c.name+(c.year?' '+c.year:'')))+'<small>'+esc(nb(st.cost)+(S.lang==='ar'?' ← ':' → ')+nb(st.sale)+' · '+dayS(st.saleDate))+'</small></span><span class="v '+(st.profit<0?'neg':'pos')+'">'+esc(nb(st.profit,1))+'</span></button>').join(''))
+    +sec(tr('gainsL'),g.length,p.gain,rows(g,'ben'))+sec(tr('rentL'),r.length,p.rent,rows(r,'ben'))+sec(tr('expL'),x.length,-p.exp,rows(x,'ben'))||'<div class="crd empty">'+tr('benEmpty')+'</div>';
+  if(!refresh) openSheet('sBen');
+}
+$('#bnList').onclick=e=>{const b=e.target.closest('[data-bcar]'); if(b) openCarView(b.dataset.bcar)};
+$('#bnPer').onclick=e=>{const b=e.target.closest('[data-per]'); if(b){S.per=b.dataset.per; render()}};
 /* ---- frais perso ---- */
 const daT=v=>iso(grp(v))+' '+tr('da');
 /* « 500 flexy », « flexy 500 », « -7000da 2 tables », « 3300 assurance + 1200da lavage » */
@@ -872,6 +899,7 @@ document.addEventListener('click',e=>{
   const pe=e.target.closest('#perChips [data-per]'); if(pe){S.per=pe.dataset.per; renderHome();return}
   const cf=e.target.closest('[data-carf]'); if(cf){S.carF=cf.dataset.carf; renderCars();return}
   const jf=e.target.closest('[data-jf]'); if(jf){S.jF=jf.dataset.jf; renderJournal();return}
+  if(e.target.closest('[data-ben]')){openBen();return}
   if(e.target.closest('#hUnit,#unitBtn')){S.unit=S.unit==='M'?'DA':'M'; shown=null; try{localStorage.setItem('am31w-unit',S.unit)}catch(err){} render();return}
 });
 $('#q').addEventListener('input',e=>{S.q=e.target.value.trim().toLowerCase(); renderJournal()});
