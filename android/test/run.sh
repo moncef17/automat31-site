@@ -22,15 +22,16 @@ adb push android/test/caisse.json $D/files/caisse.json; adb shell chown $U:$U $D
 adb shell am start -W -n $P/.MainActivity; shot 0-ancienne 6
 adb shell am force-stop $P
 adb install -r new.apk || exit 1
-adb logcat -c
+adb logcat -c; adb logcat -G 8M; alive(){ echo "VIVANT $1 pid=$(adb shell pidof $P) $(adb shell dumpsys activity activities | grep -m1 topResumedActivity | grep -o 'u0 [^ ]*')"; }
 adb shell am start -W -n $P/.MainActivity; shot 1-accueil 12
 W=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | cut -dx -f1); H=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | cut -dx -f2 | tr -d '\r')
 NB=$(adb shell dumpsys window | grep -oE 'navigationBars.*frame=\[0,[0-9]+\]' | grep -oE '[0-9]+\]$' | tr -d ']' | head -1); NB=${NB:-$((H-63))}
 Y=$((NB-100)); echo "W=$W H=$H NB=$NB"
 adb shell input tap $((W*3/10)) $Y; shot 2-voitures
 adb shell input tap $((W/2)) $Y; shot 3-saisie
-adb shell input keyevent 4; shot 4-retour
-adb shell input tap $((W/2)) $Y; sleep 2; python3 tap.py 2; python3 tap.py ,; python3 tap.py 5; shot 5-tape
+adb shell input keyevent 4; shot 4-retour; alive retour
+for i in 1 2 3 4 5 6; do adb shell input tap $((W/2)) $Y; sleep 2; adb shell input keyevent 4; sleep 1; alive boucle$i; done
+adb shell input tap $((W/2)) $Y; sleep 3; alive plus; shot 41-plus 1; python3 tap.py 2; python3 tap.py ,; python3 tap.py 5; shot 5-tape
 python3 tap.py Enregistrer; shot 6-enregistre 1
 python3 tap.py Accueil; sleep 2
 python3 tap.py 'Réglages'; shot 61-reglages; python3 tap.py 'Exporter'; shot 62-export 4; python3 tap.py 'SAVE|Save'; shot 63-exporte 4
@@ -38,7 +39,7 @@ python3 tap.py 'Importer'; shot 64-import 4; python3 tap.py 'caisse-am31.*'; sho
 adb shell ls -l /sdcard/Download /sdcard/Documents
 adb pull $D/files/caisse.json out/apres.json; adb pull $D/files/caisse-v1.json out/v1.json
 adb shell am force-stop $P; adb shell cmd uimode night yes; adb shell am start -W -n $P/.MainActivity; shot 7-sombre 8
-adb logcat -d | grep -iE 'chromium|AndroidRuntime' | tail -40 > out/log.txt
+adb logcat -d | grep -iE 'chromium|caisse|FATAL|lowmemory|has died|lmkd' | grep -v uiautomator | cut -c1-300 > out/log.txt; adb logcat -b crash -d | tail -60 > out/crash.txt
 python3 - <<'PY'
 import json
 a=json.load(open('android/test/caisse.json'));b=json.load(open('out/apres.json'));v=json.load(open('out/v1.json'))
