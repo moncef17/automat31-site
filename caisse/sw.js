@@ -1,6 +1,6 @@
 const V='caisse-v3';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable.png',
-  ...['barlow-500','barlow-600','barlow-700','barlow-cond-600','barlow-cond-700','plex-ar-500','plex-ar-700'].map(f=>'./fonts/'+f+'.woff2')];
+  ...['geist','plex-ar-400','plex-ar-500'].map(f=>'./fonts/'+f+'.woff2')];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
