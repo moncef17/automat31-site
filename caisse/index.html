@@ -360,17 +360,17 @@ const T={
   dois:{l:'Je lui dois',d:0,per:1,ic:'−'},
   depart:{l:'Solde de départ',d:1,ic:'='},
   histo:{l:'Bénéfice passé',d:0,ic:'★'},
-  perso:{l:'Frais perso',d:-1,ic:'P'} // dépense personnelle : jamais dans le bénéfice ; touche la caisse seulement si m.caisse
+  perso:{l:'Frais perso',d:-1,ic:'P'} // dépense personnelle : jamais dans le bénéfice ; sort de la caisse, sauf si m.caisse===false
 };
 const FORM_TYPES=['achat','frais','vente','location','part','depense','gain','donne','recu','doit','dois','depart','histo','perso'];
-const dOf=m=>m.type==='perso'?(m.caisse?-1:0):(T[m.type]?.d||0); // effet réel sur la caisse
+const dOf=m=>m.type==='perso'?(m.caisse===false?0:-1):(T[m.type]?.d||0); // effet réel sur la caisse
 
 /* ---------- état ---------- */
 const S={cars:new Map(),moves:new Map(),people:new Map(),unit:'M',per:'month',carF:'stock',jF:'all',q:'',view:'home',open:null,lang:'fr',theme:''};
 try{const n=window.CaisseNative; if(n&&!localStorage.getItem('am31w-init')){ for(const [k,p] of [['am31w-unit','unit'],['am31w-lang','lang'],['am31w-theme','theme'],['am31-caisse-lastbk','lastbk']]){const v=n.pref(p); if(v) localStorage.setItem(k,v)} localStorage.setItem('am31w-init','1'); }}catch(e){} // réglages de l'ancienne app
 try{const u=localStorage.getItem('am31w-unit'); if(u==='DA'||u==='M') S.unit=u; const l=localStorage.getItem('am31w-lang'); if(l==='ar'||l==='fr') S.lang=l; const th=localStorage.getItem('am31w-theme'); if(th==='light'||th==='dark') S.theme=th;}catch(e){}
 const I18N={
-fr:{setT:'Réglages',t_perso:'Frais perso',qPerso:'Perso',jPerso:'Frais perso',fromCash:'de la caisse',persoCash:'Payé avec la caisse ?',persoP:'500 flexy',persoHelp:'Écrivez le montant en DA puis le détail, une ligne par frais. Vous pouvez aussi coller une note entière. Ces frais ne comptent pas dans le bénéfice.',persoBad:'Écrivez un montant, par exemple : 500 flexy',persoN:(n,v)=>n+(n>1?' frais ajoutés':' frais ajouté')+' · '+v,persoMonth:v=>'<b>'+v+'</b> ce mois',persoYear:'Cette année',persoTot:'Total',persoTop:'Où ça part',persoEmpty:'Aucun frais pour l’instant.',langL:'Langue',themeL:'Affichage',light:'Clair',dark:'Sombre',fix:'Corriger',cashS:'En caisse',seeAll:'Tout voir',dirOut:'Sortie',dirIn:'Entrée',dirNone:'Sans argent',total:'Total',whereL:'Où est l’argent',qVente:'Vente',qDep:'Dépense',qLoc:'Location',qPret:'Prêt',entered:'Entré',left:'Sorti',gainsL:'Autres gains',todayW:'auj.',yestW:'hier',
+fr:{setT:'Réglages',t_perso:'Frais perso',qPerso:'Perso',jPerso:'Frais perso',fromCash:'hors caisse',persoCash:'Payé avec la caisse ?',persoP:'500 flexy',persoHelp:'Écrivez le montant en DA puis le détail, une ligne par frais. Vous pouvez aussi coller une note entière. Ces frais sortent de la caisse, mais ne baissent pas le bénéfice.',persoBad:'Écrivez un montant, par exemple : 500 flexy',persoN:(n,v)=>n+(n>1?' frais ajoutés':' frais ajouté')+' · '+v,persoMonth:v=>'<b>'+v+'</b> ce mois',persoYear:'Cette année',persoTot:'Total',persoTop:'Où ça part',persoEmpty:'Aucun frais pour l’instant.',langL:'Langue',themeL:'Affichage',light:'Clair',dark:'Sombre',fix:'Corriger',cashS:'En caisse',seeAll:'Tout voir',dirOut:'Sortie',dirIn:'Entrée',dirNone:'Sans argent',total:'Total',whereL:'Où est l’argent',qVente:'Vente',qDep:'Dépense',qLoc:'Location',qPret:'Prêt',entered:'Entré',left:'Sorti',gainsL:'Autres gains',todayW:'auj.',yestW:'hier',
  sCars:(n,v)=>(n>1?n+' voitures':n+' voiture')+' en stock.<br><b>'+v+'</b> dedans.',sSold:(n,v,a,d)=>(n>1?n+' vendues':n+' vendue')+'.<br><b>'+v+'</b> de bénéfice.<small>'+a+' par voiture'+(d?', en '+d:'')+'</small>',
  sPer:(a,b)=>'On vous doit <b>'+a+'</b>.<br>Vous devez <b>'+b+'</b>.',sJour:(m,a,b)=>m+' :<br><b>'+a+'</b> entrés,<br><b>'+b+'</b> sortis.',sNet:(k,v)=>'<b class="'+(v[0]==='−'?'neg':'')+'">'+v+'</b> de bénéfice '+({month:'ce mois',year:'cette année',all:'au total'})[k],
  sMargin:v=>'<b>'+v+'</b><br>de marge prévue.',sProfit:v=>'<b>'+v+'</b><br>de bénéfice.',sBack:(a,b)=>'<b>'+a+'</b> récupérés<br>sur <b>'+b+'</b> investis.',sCost:v=>'<b>'+v+'</b><br>investis dedans.',sOwes:(n,v)=>n+' vous doit<br><b>'+v+'</b>.',sOwe:(n,v)=>'Vous devez<br><b>'+v+'</b> à '+n+'.',sZero:n=>'Rien à régler<br>avec '+n+'.',
@@ -391,7 +391,7 @@ fr:{setT:'Réglages',t_perso:'Frais perso',qPerso:'Perso',jPerso:'Frais perso',f
  eurToDa:'ajouté à la caisse en dinars',needRate:'Entrez le taux de l’euro',
  adjBtn:'Corriger ma caisse',adjT:'Corriger ma caisse',adjHelp:'Comptez l’argent liquide que vous avez vraiment aujourd’hui. L’app règle le solde de départ pour que la caisse soit juste.',adjL:'Argent liquide aujourd’hui (M)',adjInfo:x=>'Solde de départ calculé : '+x,negNote:'Caisse négative : il manque votre solde de départ. Touchez « Corriger ».',
  upToDate:n=>'Sur ce téléphone · '+n+' mouvements',backupH:'Sauvegarde',bkExp:'Exporter',bkImp:'Importer',bkNever:'Vos comptes sont gardés dans ce téléphone. Exportez une sauvegarde chaque semaine (WhatsApp, Drive…) pour ne rien perdre.',bkLast:d=>'Dernière sauvegarde : '+d+'. Pensez à en refaire une chaque semaine.',bkDone:'Sauvegarde créée',bkBad:'Fichier de sauvegarde invalide',bkImported:n=>n+' éléments importés',loading:'Chargement…',offline:'Hors ligne',slow:'Les comptes ne répondent pas encore. Vérifiez votre connexion ; ils s’afficheront dès qu’ils arrivent.',signIn:'Ouvrez cette page connecté à votre compte Claude pour voir et enregistrer vos comptes.',lost:'Connexion aux comptes perdue. Rechargez plus tard.',langA:'العربية',themeA:'Mode clair / sombre',loc:'fr-FR'},
-ar:{setT:'الإعدادات',t_perso:'مصاريف شخصية',qPerso:'شخصي',jPerso:'شخصية',fromCash:'من الصندوق',persoCash:'مدفوع من الصندوق؟',persoP:'500 فليكسي',persoHelp:'اكتب المبلغ بالدينار ثم التفاصيل، سطر لكل مصروف. يمكنك أيضاً لصق ملاحظة كاملة. هذه المصاريف لا تدخل في حساب الربح.',persoBad:'اكتب مبلغاً، مثلاً: 500 فليكسي',persoN:(n,v)=>'تمت إضافة '+n+' · '+v,persoMonth:v=>'<b>'+v+'</b> هذا الشهر',persoYear:'هذه السنة',persoTot:'المجموع',persoTop:'أين تذهب',persoEmpty:'لا توجد مصاريف بعد.',langL:'اللغة',themeL:'المظهر',light:'فاتح',dark:'داكن',fix:'تصحيح',cashS:'في الصندوق',seeAll:'عرض الكل',dirOut:'خروج',dirIn:'دخول',dirNone:'بدون نقود',total:'المجموع',whereL:'أين المال',qVente:'بيع',qDep:'مصروف',qLoc:'كراء',qPret:'سلفة',entered:'دخل',left:'خرج',gainsL:'أرباح أخرى',todayW:'اليوم',yestW:'أمس',
+ar:{setT:'الإعدادات',t_perso:'مصاريف شخصية',qPerso:'شخصي',jPerso:'شخصية',fromCash:'خارج الصندوق',persoCash:'مدفوع من الصندوق؟',persoP:'500 فليكسي',persoHelp:'اكتب المبلغ بالدينار ثم التفاصيل، سطر لكل مصروف. يمكنك أيضاً لصق ملاحظة كاملة. هذه المصاريف تخصم من الصندوق ولا تدخل في حساب الربح.',persoBad:'اكتب مبلغاً، مثلاً: 500 فليكسي',persoN:(n,v)=>'تمت إضافة '+n+' · '+v,persoMonth:v=>'<b>'+v+'</b> هذا الشهر',persoYear:'هذه السنة',persoTot:'المجموع',persoTop:'أين تذهب',persoEmpty:'لا توجد مصاريف بعد.',langL:'اللغة',themeL:'المظهر',light:'فاتح',dark:'داكن',fix:'تصحيح',cashS:'في الصندوق',seeAll:'عرض الكل',dirOut:'خروج',dirIn:'دخول',dirNone:'بدون نقود',total:'المجموع',whereL:'أين المال',qVente:'بيع',qDep:'مصروف',qLoc:'كراء',qPret:'سلفة',entered:'دخل',left:'خرج',gainsL:'أرباح أخرى',todayW:'اليوم',yestW:'أمس',
  sCars:(n,v)=>'السيارات في المخزون: '+n+'.<br>فيها <b>'+v+'</b>.',sSold:(n,v,a,d)=>'السيارات المباعة: '+n+'.<br>الربح <b>'+v+'</b>.<small>'+a+' لكل سيارة'+(d?'، في '+d:'')+'</small>',
  sPer:(a,b)=>'لك عند الناس <b>'+a+'</b>.<br>وعليك <b>'+b+'</b>.',sJour:(m,a,b)=>m+':<br>دخل <b>'+a+'</b>،<br>خرج <b>'+b+'</b>.',sNet:(k,v)=>'الربح '+({month:'هذا الشهر',year:'هذه السنة',all:'الإجمالي'})[k]+' <b>'+v+'</b>',
  sMargin:v=>'الهامش المتوقع<br><b>'+v+'</b>.',sProfit:v=>'الربح<br><b>'+v+'</b>.',sBack:(a,b)=>'استرجعت <b>'+a+'</b><br>من أصل <b>'+b+'</b>.',sCost:v=>'المال المستثمر<br><b>'+v+'</b>.',sOwes:(n,v)=>n+' يدين لك بـ<br><b>'+v+'</b>.',sOwe:(n,v)=>'تدين لـ '+n+' بـ<br><b>'+v+'</b>.',sZero:n=>'لا شيء بينك<br>وبين '+n+'.',
@@ -562,7 +562,7 @@ const byDate=(a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.cr
 function moveRow(m,ctx){
   const t=T[m.type]||{d:0}, tl=(T[m.type]?tr('t_'+m.type):m.type).replace(/…$/,'').replace(/ (à|de|لـ|من)$/,'');
   const car=ctx!=='car'&&m.car&&S.cars.get(m.car), per=ctx!=='per'&&m.per&&S.people.get(m.per);
-  const parts=[car&&car.name,per&&per.name,m.note].filter(Boolean), up=x=>x.charAt(0).toUpperCase()+x.slice(1), h0=parts.shift(), head=h0?usr(up(h0)):tl, sub=(h0&&ctx!=='perso'?[tl]:[]).concat(parts.map(usr),m.type==='perso'&&m.caisse?tr('fromCash'):[],dayS(m.date)).join(' · ');
+  const parts=[car&&car.name,per&&per.name,m.note].filter(Boolean), up=x=>x.charAt(0).toUpperCase()+x.slice(1), h0=parts.shift(), head=h0?usr(up(h0)):tl, sub=(h0&&ctx!=='perso'?[tl]:[]).concat(parts.map(usr),m.type==='perso'&&m.caisse===false?tr('fromCash'):[],dayS(m.date)).join(' · ');
   return '<button type="button" class="mv" data-move="'+esc(m.id)+'"><span class="tl '+(m.type==='perso'?'prs':t.d>0?'in':t.d<0?'out':'')+'">'+(T[m.type]?ico(m.type):'')+'</span><span class="w">'+esc(head)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="v '+(t.d>0?'pos':'')+'">'+esc(ctx==='perso'?iso(grp(m.amt)):m.cur==='EUR'?sgn(t.d*m.amt,'EUR'):t.d?nb(t.d*m.amt,1):nb(m.amt))+(m.eur?'<small>'+iso(grp(m.eur)+' €')+'</small>':'')+'</span></button>';
 }
 const rows=(ms,ctx)=>ms.map(m=>moveRow(m,ctx)).join('');
@@ -739,7 +739,7 @@ function openMove(o={}){
   $('#mRate').value=m&&m.rate?String(m.rate).replace('.',','):'';
   $('#mAmt').value=m?(unit==='EUR'?String(m.eur||m.amt).replace('.',','):unit==='M'?String(Math.round(m.amt/M*10000)/10000).replace('.',','):String(m.amt)):'';
   $('#mCar').value=m?m.car||'':o.car||''; $('#mPer').value=m?m.per||'':o.per||'';
-  $('#mCaisse').value=m&&m.caisse?'1':'0';
+  $('#mCaisse').value=m&&m.caisse===false?'0':'1';
   $('#mDate').value=m?m.date||'':today(); $('#mNote').value=m?m.note||'':'';
   setType(m?m.type:(o.type||'depense')); drawPicks();
   $('#mDel').hidden=!m; $('#mDel').textContent=tr('del'); $('#mDel').dataset.arm='';
@@ -756,7 +756,7 @@ $('#sMove').onsubmit=async e=>{e.preventDefault();
   if(MV.unit==='EUR'){ rate=parseNum($('#mRate').value); if(!(rate>0)){toast(tr('needRate')); $('#mRate').focus(); return} eurAmt=Math.round(n*100)/100; amt=Math.round(eurAmt*rate); }
   const old=MV.id?S.moves.get(MV.id):null;
   const doc={type:MV.type,amt,cur,date:$('#mDate').value||'',note:$('#mNote').value.trim(),car:t.car?$('#mCar').value:'',per:t.per?$('#mPer').value:'',created:old?.created||Date.now()};
-  if(MV.type==='perso'&&$('#mCaisse').value==='1') doc.caisse=true;
+  if(MV.type==='perso'&&$('#mCaisse').value==='0') doc.caisse=false;
   if(eurAmt){ doc.eur=eurAmt; doc.rate=rate; try{localStorage.setItem('am31-rate',String(rate))}catch(e){} }
   const id=MV.id||('m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
   backOrClose(); try{navigator.vibrate&&navigator.vibrate(10)}catch(e){} await save('moves',id,doc,tr('saved'));
