@@ -69,6 +69,8 @@ h1{font-size:30px;font-weight:600;letter-spacing:-.035em;line-height:1.1;margin:
 .fig button{font-size:24px;letter-spacing:-.02em;font-weight:500;color:#B4B6BE;min-width:44px;min-height:44px}
 .fig .neg{color:#FF8A7F}
 [dir=rtl] .fig{justify-content:flex-end}
+.hsp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:14px}.hsp>*{background:#2A2C32;border-radius:16px;padding:10px 14px;text-align:start;color:#fff;line-height:1.25}.hsp small{display:block;color:#B4B6BE;font-size:14px}.hsp b{font-weight:600;font-size:20px;letter-spacing:-.02em;white-space:nowrap}.hsp b.y{color:var(--y)}
+.cnt{display:block;width:100%;margin:16px 0 14px;background:var(--y);color:var(--yk);border-radius:20px;padding:14px 18px;text-align:start}.cnt b{display:block;font-weight:600;font-size:18px}.cnt small{color:rgba(21,22,26,.72)}
 .sub{display:block;text-align:start;margin:8px 0 0;color:#B4B6BE;min-height:24px;font-size:16px}.sub b{font-weight:500;color:#6FDDA0}.sub b.neg{color:#FF8A7F}
 .chart{direction:ltr;margin:18px -20px 14px;height:128px;touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
 .chart svg{width:100%;height:100%;display:block;overflow:visible}
@@ -216,13 +218,15 @@ nav a[aria-current=page]{color:var(--ink);font-weight:600}nav a[aria-current=pag
     <div class="cash">
       <div class="lb"><span id="hLab"></span><button type="button" id="adjBtn"><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg><span data-i="fix">Corriger</span></button></div>
       <div class="fig" id="hFig"><span id="hCash">—</span><button type="button" id="hUnit"></button></div>
+      <div class="hsp" id="hSplit"></div>
       <button type="button" class="sub" id="hSub" data-ben></button>
       <div class="chart" id="chart" tabindex="0" role="slider"></div>
+      <button type="button" class="cnt" id="hCount"><b data-i="countBtn">Saisir mon argent</b><small data-i="countHint">Comptez l’argent de votre coffre pour démarrer la caisse.</small></button>
       <div class="seg" id="perChips" role="group" aria-label="Période"></div>
     </div>
     <div class="quick" id="quick"></div>
     <div class="crd" id="salRow" style="padding-block:4px"></div>
-    <div class="crd"><div class="ct"><h2 data-i="whereL">Où est l’argent</h2><b id="tWorth"></b></div><div class="split" id="wBar" aria-hidden="true"></div><div id="wRows"></div></div>
+    <div class="crd"><div class="ct"><h2 data-i="capL">Capital</h2><b id="tWorth"></b></div><div class="split" id="wBar" aria-hidden="true"></div><div id="wRows"></div></div>
     <div class="crd"><div class="ct"><h2 data-i="netL">Bénéfice net</h2><b id="pNet"></b></div><div id="pRows"></div><button type="button" class="more" data-ben><span data-i="benSee">Voir le détail</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     <div class="h2r"><h2 data-i="recentH">Derniers mouvements</h2><a class="lnk" href="#journal" data-i="seeAll">Tout voir</a></div>
     <div class="crd" id="recent"></div>
@@ -400,7 +404,7 @@ const S={cars:new Map(),moves:new Map(),people:new Map(),unit:'M',per:'month',ca
 try{const n=window.CaisseNative; if(n&&!localStorage.getItem('am31w-init')){ for(const [k,p] of [['am31w-unit','unit'],['am31w-lang','lang'],['am31w-theme','theme'],['am31-caisse-lastbk','lastbk']]){const v=n.pref(p); if(v) localStorage.setItem(k,v)} localStorage.setItem('am31w-init','1'); }}catch(e){} // réglages de l'ancienne app
 try{const u=localStorage.getItem('am31w-unit'); if(u==='DA'||u==='M') S.unit=u; const l=localStorage.getItem('am31w-lang'); if(l==='ar'||l==='fr') S.lang=l; const th=localStorage.getItem('am31w-theme'); if(th==='light'||th==='dark') S.theme=th;}catch(e){}
 const I18N={
-fr:{setT:'Réglages',t_epargne:'Salaire',jEp:'Salaire',epAdd:'Ajouter un salaire',salCash:'Ajouté à la caisse ?',salPast:'avant la caisse',epAuto:'Salaire automatique',epAutoL:'Ajouter chaque mois',epAmt:'Montant (DA)',epDay:'Jour du mois',epAutoS:v=>v+' DA chaque mois',epSay:v=>'<b>'+v+'</b>de salaire épargné',epIn:'Dans la caisse',epNext:(v,d)=>'Prochain : '+v+' DA le '+d,epOff:'Arrêté',epHelp:'Chaque salaire s’ajoute à la caisse, mais pas au bénéfice. Les salaires passés sont gardés pour le total, sans toucher la caisse. Si le jour n’existe pas (ex. 30 février), c’est le dernier jour du mois.',salNote:'Salaire',epEmpty:'Aucun salaire pour l’instant.',salAdded:n=>n>1?n+' salaires ajoutés à la caisse':'Salaire ajouté à la caisse',benSee:'Voir le détail',benN:n=>n+(n>1?' lignes':' ligne'),benEmpty:'Aucun gain ni dépense sur cette période.',t_perso:'Frais perso',qPerso:'Perso',jPerso:'Frais perso',fromCash:'hors caisse',persoCash:'Payé avec la caisse ?',persoP:'500 flexy',persoHelp:'Écrivez le montant en DA puis le détail, une ligne par frais. Vous pouvez aussi coller une note entière. Ces frais sortent de la caisse, mais ne baissent pas le bénéfice.',persoBad:'Écrivez un montant, par exemple : 500 flexy',persoN:(n,v)=>n+(n>1?' frais ajoutés':' frais ajouté')+' · '+v,persoMonth:v=>'<b>'+v+'</b> ce mois',persoYear:'Cette année',persoTot:'Total',persoTop:'Où ça part',persoEmpty:'Aucun frais pour l’instant.',langL:'Langue',themeL:'Affichage',light:'Clair',dark:'Sombre',fix:'Corriger',cashS:'En caisse',seeAll:'Tout voir',dirOut:'Sortie',dirIn:'Entrée',dirNone:'Sans argent',total:'Total',whereL:'Où est l’argent',qVente:'Vente',qDep:'Dépense',qLoc:'Location',qPret:'Prêt',entered:'Entré',left:'Sorti',gainsL:'Autres gains',todayW:'auj.',yestW:'hier',
+fr:{setT:'Réglages',capL:'Capital',toCount:'À compter',countBtn:'Saisir mon argent',countHint:'Comptez l’argent de votre coffre pour démarrer la caisse.',t_epargne:'Salaire',jEp:'Salaire',epAdd:'Ajouter un salaire',salCash:'Ajouté à la caisse ?',salPast:'avant la caisse',epAuto:'Salaire automatique',epAutoL:'Ajouter chaque mois',epAmt:'Montant (DA)',epDay:'Jour du mois',epAutoS:v=>v+' DA chaque mois',epSay:v=>'<b>'+v+'</b>de salaire épargné',epIn:'Dans la caisse',epNext:(v,d)=>'Prochain : '+v+' DA le '+d,epOff:'Arrêté',epHelp:'Chaque salaire s’ajoute à la caisse, mais pas au bénéfice. Les salaires passés sont gardés pour le total, sans toucher la caisse. Si le jour n’existe pas (ex. 30 février), c’est le dernier jour du mois.',salNote:'Salaire',epEmpty:'Aucun salaire pour l’instant.',salAdded:n=>n>1?n+' salaires ajoutés à la caisse':'Salaire ajouté à la caisse',benSee:'Voir le détail',benN:n=>n+(n>1?' lignes':' ligne'),benEmpty:'Aucun gain ni dépense sur cette période.',t_perso:'Frais perso',qPerso:'Perso',jPerso:'Frais perso',fromCash:'hors caisse',persoCash:'Payé avec la caisse ?',persoP:'500 flexy',persoHelp:'Écrivez le montant en DA puis le détail, une ligne par frais. Vous pouvez aussi coller une note entière. Ces frais sortent de la caisse, mais ne baissent pas le bénéfice.',persoBad:'Écrivez un montant, par exemple : 500 flexy',persoN:(n,v)=>n+(n>1?' frais ajoutés':' frais ajouté')+' · '+v,persoMonth:v=>'<b>'+v+'</b> ce mois',persoYear:'Cette année',persoTot:'Total',persoTop:'Où ça part',persoEmpty:'Aucun frais pour l’instant.',langL:'Langue',themeL:'Affichage',light:'Clair',dark:'Sombre',fix:'Corriger',cashS:'En caisse',seeAll:'Tout voir',dirOut:'Sortie',dirIn:'Entrée',dirNone:'Sans argent',total:'Total',whereL:'Où est l’argent',qVente:'Vente',qDep:'Dépense',qLoc:'Location',qPret:'Prêt',entered:'Entré',left:'Sorti',gainsL:'Autres gains',todayW:'auj.',yestW:'hier',
  sCars:(n,v)=>(n>1?n+' voitures':n+' voiture')+' en stock.<br><b>'+v+'</b> dedans.',sSold:(n,v,a,d)=>(n>1?n+' vendues':n+' vendue')+'.<br><b>'+v+'</b> de bénéfice.<small>'+a+' par voiture'+(d?', en '+d:'')+'</small>',
  sPer:(a,b)=>'On vous doit <b>'+a+'</b>.<br>Vous devez <b>'+b+'</b>.',sJour:(m,a,b)=>m+' :<br><b>'+a+'</b> entrés,<br><b>'+b+'</b> sortis.',sNet:(k,v)=>'<b class="'+(v[0]==='−'?'neg':'')+'">'+v+'</b> de bénéfice '+({month:'ce mois',year:'cette année',all:'au total'})[k],
  sMargin:v=>'<b>'+v+'</b><br>de marge prévue.',sProfit:v=>'<b>'+v+'</b><br>de bénéfice.',sBack:(a,b)=>'<b>'+a+'</b> récupérés<br>sur <b>'+b+'</b> investis.',sCost:v=>'<b>'+v+'</b><br>investis dedans.',sOwes:(n,v)=>n+' vous doit<br><b>'+v+'</b>.',sOwe:(n,v)=>'Vous devez<br><b>'+v+'</b> à '+n+'.',sZero:n=>'Rien à régler<br>avec '+n+'.',
@@ -421,7 +425,7 @@ fr:{setT:'Réglages',t_epargne:'Salaire',jEp:'Salaire',epAdd:'Ajouter un salaire
  eurToDa:'ajouté à la caisse en dinars',needRate:'Entrez le taux de l’euro',
  adjBtn:'Corriger ma caisse',adjT:'Corriger ma caisse',adjHelp:'Comptez l’argent liquide que vous avez vraiment aujourd’hui. L’app règle le solde de départ pour que la caisse soit juste.',adjL:'Argent liquide aujourd’hui (M)',adjInfo:x=>'Solde de départ calculé : '+x,negNote:'Caisse négative : il manque votre solde de départ. Touchez « Corriger ».',
  upToDate:n=>'Sur ce téléphone · '+n+' mouvements',backupH:'Sauvegarde',bkExp:'Exporter',bkImp:'Importer',bkNever:'Vos comptes sont gardés dans ce téléphone. Exportez une sauvegarde chaque semaine (WhatsApp, Drive…) pour ne rien perdre.',bkLast:d=>'Dernière sauvegarde : '+d+'. Pensez à en refaire une chaque semaine.',bkDone:'Sauvegarde créée',bkBad:'Fichier de sauvegarde invalide',bkImported:n=>n+' éléments importés',loading:'Chargement…',offline:'Hors ligne',slow:'Les comptes ne répondent pas encore. Vérifiez votre connexion ; ils s’afficheront dès qu’ils arrivent.',signIn:'Ouvrez cette page connecté à votre compte Claude pour voir et enregistrer vos comptes.',lost:'Connexion aux comptes perdue. Rechargez plus tard.',langA:'العربية',themeA:'Mode clair / sombre',loc:'fr-FR'},
-ar:{setT:'الإعدادات',t_epargne:'الراتب',jEp:'الراتب',epAdd:'إضافة راتب',salCash:'أضيف إلى الصندوق؟',salPast:'قبل الصندوق',epAuto:'الراتب التلقائي',epAutoL:'إضافة كل شهر',epAmt:'المبلغ (دج)',epDay:'يوم الشهر',epAutoS:v=>v+' دج كل شهر',epSay:v=>'<b>'+v+'</b>من الراتب المدخر',epIn:'في الصندوق',epNext:(v,d)=>'القادم: '+v+' دج يوم '+d,epOff:'متوقف',epHelp:'كل راتب يضاف إلى الصندوق، لكن ليس إلى الربح. الرواتب السابقة محفوظة في المجموع دون أن تغير الصندوق. إذا لم يوجد اليوم (مثلاً 30 فبراير) يُحسب آخر يوم في الشهر.',salNote:'الراتب',epEmpty:'لا رواتب بعد.',salAdded:n=>n>1?'تمت إضافة '+n+' رواتب إلى الصندوق':'تمت إضافة الراتب إلى الصندوق',benSee:'عرض التفاصيل',benN:n=>'عدد: '+n,benEmpty:'لا أرباح ولا مصاريف في هذه الفترة.',t_perso:'مصاريف شخصية',qPerso:'شخصي',jPerso:'شخصية',fromCash:'خارج الصندوق',persoCash:'مدفوع من الصندوق؟',persoP:'500 فليكسي',persoHelp:'اكتب المبلغ بالدينار ثم التفاصيل، سطر لكل مصروف. يمكنك أيضاً لصق ملاحظة كاملة. هذه المصاريف تخصم من الصندوق ولا تدخل في حساب الربح.',persoBad:'اكتب مبلغاً، مثلاً: 500 فليكسي',persoN:(n,v)=>'تمت إضافة '+n+' · '+v,persoMonth:v=>'<b>'+v+'</b> هذا الشهر',persoYear:'هذه السنة',persoTot:'المجموع',persoTop:'أين تذهب',persoEmpty:'لا توجد مصاريف بعد.',langL:'اللغة',themeL:'المظهر',light:'فاتح',dark:'داكن',fix:'تصحيح',cashS:'في الصندوق',seeAll:'عرض الكل',dirOut:'خروج',dirIn:'دخول',dirNone:'بدون نقود',total:'المجموع',whereL:'أين المال',qVente:'بيع',qDep:'مصروف',qLoc:'كراء',qPret:'سلفة',entered:'دخل',left:'خرج',gainsL:'أرباح أخرى',todayW:'اليوم',yestW:'أمس',
+ar:{setT:'الإعدادات',capL:'رأس المال',toCount:'للعدّ',countBtn:'أدخل مالي',countHint:'احسب المال الموجود في خزنتك لبدء الصندوق.',t_epargne:'الراتب',jEp:'الراتب',epAdd:'إضافة راتب',salCash:'أضيف إلى الصندوق؟',salPast:'قبل الصندوق',epAuto:'الراتب التلقائي',epAutoL:'إضافة كل شهر',epAmt:'المبلغ (دج)',epDay:'يوم الشهر',epAutoS:v=>v+' دج كل شهر',epSay:v=>'<b>'+v+'</b>من الراتب المدخر',epIn:'في الصندوق',epNext:(v,d)=>'القادم: '+v+' دج يوم '+d,epOff:'متوقف',epHelp:'كل راتب يضاف إلى الصندوق، لكن ليس إلى الربح. الرواتب السابقة محفوظة في المجموع دون أن تغير الصندوق. إذا لم يوجد اليوم (مثلاً 30 فبراير) يُحسب آخر يوم في الشهر.',salNote:'الراتب',epEmpty:'لا رواتب بعد.',salAdded:n=>n>1?'تمت إضافة '+n+' رواتب إلى الصندوق':'تمت إضافة الراتب إلى الصندوق',benSee:'عرض التفاصيل',benN:n=>'عدد: '+n,benEmpty:'لا أرباح ولا مصاريف في هذه الفترة.',t_perso:'مصاريف شخصية',qPerso:'شخصي',jPerso:'شخصية',fromCash:'خارج الصندوق',persoCash:'مدفوع من الصندوق؟',persoP:'500 فليكسي',persoHelp:'اكتب المبلغ بالدينار ثم التفاصيل، سطر لكل مصروف. يمكنك أيضاً لصق ملاحظة كاملة. هذه المصاريف تخصم من الصندوق ولا تدخل في حساب الربح.',persoBad:'اكتب مبلغاً، مثلاً: 500 فليكسي',persoN:(n,v)=>'تمت إضافة '+n+' · '+v,persoMonth:v=>'<b>'+v+'</b> هذا الشهر',persoYear:'هذه السنة',persoTot:'المجموع',persoTop:'أين تذهب',persoEmpty:'لا توجد مصاريف بعد.',langL:'اللغة',themeL:'المظهر',light:'فاتح',dark:'داكن',fix:'تصحيح',cashS:'في الصندوق',seeAll:'عرض الكل',dirOut:'خروج',dirIn:'دخول',dirNone:'بدون نقود',total:'المجموع',whereL:'أين المال',qVente:'بيع',qDep:'مصروف',qLoc:'كراء',qPret:'سلفة',entered:'دخل',left:'خرج',gainsL:'أرباح أخرى',todayW:'اليوم',yestW:'أمس',
  sCars:(n,v)=>'السيارات في المخزون: '+n+'.<br>فيها <b>'+v+'</b>.',sSold:(n,v,a,d)=>'السيارات المباعة: '+n+'.<br>الربح <b>'+v+'</b>.<small>'+a+' لكل سيارة'+(d?'، في '+d:'')+'</small>',
  sPer:(a,b)=>'لك عند الناس <b>'+a+'</b>.<br>وعليك <b>'+b+'</b>.',sJour:(m,a,b)=>m+':<br>دخل <b>'+a+'</b>،<br>خرج <b>'+b+'</b>.',sNet:(k,v)=>'الربح '+({month:'هذا الشهر',year:'هذه السنة',all:'الإجمالي'})[k]+' <b>'+v+'</b>',
  sMargin:v=>'الهامش المتوقع<br><b>'+v+'</b>.',sProfit:v=>'الربح<br><b>'+v+'</b>.',sBack:(a,b)=>'استرجعت <b>'+a+'</b><br>من أصل <b>'+b+'</b>.',sCost:v=>'المال المستثمر<br><b>'+v+'</b>.',sOwes:(n,v)=>n+' يدين لك بـ<br><b>'+v+'</b>.',sOwe:(n,v)=>'تدين لـ '+n+' بـ<br><b>'+v+'</b>.',sZero:n=>'لا شيء بينك<br>وبين '+n+'.',
@@ -542,9 +546,26 @@ function setNum(v,anim){ cancelAnimationFrame(raf); const from=shown; shown=v; s
 
 /* ---- courbe de la caisse : un point par jour ---- */
 let CH=null, scrub=-1;
+/* Capital = caisse + voitures en stock + on me doit − je dois. Tant que la caisse n'est pas comptée, elle vaut 0. */
+const counted=()=>{try{return !!STORE.conf.counted}catch(e){return false}};
+function capital(){
+  const ca=cash('DA'), eur=cash('EUR'), rate=lastRate(), eurDa=rate?eur*rate:0, ok=counted(), box=ok?ca+eurDa:0;
+  let cars=0,carsN=0; for(const c of S.cars.values()){const st=carStats(c.id); if(!st.sold){cars+=st.cost;carsN++}}
+  let owed=0,debt=0,owedN=0,debtN=0; for(const p of S.people.values()){const b=perBal(p.id); if(b>0){owed+=b;owedN++} else if(b<0){debt-=b;debtN++}}
+  return {ok,ca,eur,eurDa,box,cars,carsN,owed,owedN,debt,debtN,out:cars+owed,cap:box+cars+owed-debt};
+}
+/* effet de chaque mouvement sur le capital, jour par jour (un achat ou un prêt ne le change pas, une vente change du bénéfice) */
+function capSeries(){
+  const by=new Map(), add=(d,v)=>{ if(!d||d>today()){base+=v;return} by.set(d,(by.get(d)||0)+v); if(d<first) first=d; }; let base=0, first=today();
+  for(const m of S.moves.values()){ if(m.cur==='EUR') continue; let v=dOf(m)*m.amt;
+    if((m.type==='achat'||m.type==='frais')&&m.car) v+=m.amt;
+    if(m.type==='donne'||m.type==='doit') v+=m.amt; else if(m.type==='recu'||m.type==='dois') v-=m.amt;
+    if(v) add(m.date,v); }
+  for(const c of S.cars.values()){const st=carStats(c.id); if(st.sold) add(st.saleDate,-st.cost)}
+  return {by,base,first};
+}
 function cashSeries(){
-  const by=new Map(); let base=0, first=today();
-  for(const m of S.moves.values()){ const d=dOf(m); if(!d||m.cur==='EUR') continue; const v=d*m.amt; if(!m.date||m.date>today()){base+=v;continue} by.set(m.date,(by.get(m.date)||0)+v); if(m.date<first) first=m.date; }
+  let {by,base,first}=capSeries();
   const n=new Date(), start=S.per==='month'?new Date(n.getFullYear(),n.getMonth(),1):S.per==='year'?new Date(Math.max(new Date(n.getFullYear(),0,1),pdate(first))):pdate(first);
   if((n-start)/864e5<7) start.setDate(start.getDate()-7);
   const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -559,7 +580,7 @@ function drawChart(){
   const P=(a,b)=>{let d=''; for(let k=a;k<=b;k++) d+=(k===a?'M':'L')+X(k).toFixed(1)+' '+Y(s[k][1]).toFixed(1); return d};
   el.innerHTML='<svg aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC21A" stop-opacity=".34"/><stop offset="1" stop-color="#FFC21A" stop-opacity="0"/></linearGradient></defs><path class="ar" d="'+P(0,i)+'L'+X(i).toFixed(1)+' '+h+'L0 '+h+'Z"/>'+(i<s.length-1?'<path class="after" d="'+P(i,s.length-1)+'"/>':'')+'<path d="'+P(0,i)+'"/><line x1="'+X(i)+'" x2="'+X(i)+'" y1="-6" y2="'+(h+6)+'"/><circle cx="'+X(i)+'" cy="'+Y(s[i][1])+'" r="7.5"/></svg>';
   el.classList.toggle('on',scrub>=0);
-  el.setAttribute('aria-label',tr('cashS')); el.setAttribute('aria-valuemin',0); el.setAttribute('aria-valuemax',s.length-1); el.setAttribute('aria-valuenow',i); el.setAttribute('aria-valuetext',fd(s[i][0])+' : '+neg(s[i][1]));
+  el.setAttribute('aria-label',tr('capL')); el.setAttribute('aria-valuemin',0); el.setAttribute('aria-valuemax',s.length-1); el.setAttribute('aria-valuenow',i); el.setAttribute('aria-valuetext',fd(s[i][0])+' : '+neg(s[i][1]));
 }
 function setScrub(i){ if(i===scrub) return; scrub=i; drawChart(); if(i<0){ homeHead(false); return } const [d,v]=CH.s[i]; shown=v; cancelAnimationFrame(raf); sizeNum(CH.s.reduce((a,x)=>String(numTxt(x[1])).length>String(numTxt(a)).length?x[1]:a,v)); paintNum(v); $('#hLab').textContent=pdate(d).toLocaleDateString(tr('loc')==='ar-DZ-u-nu-latn'?tr('loc'):'fr-FR',{day:'numeric',month:'long',year:'numeric'}); }
 { const el=$('#chart'), at=e=>{const b=el.getBoundingClientRect(); return Math.max(0,Math.min(CH.s.length-1,Math.round((e.clientX-b.left)/(CH.w-24)*(CH.s.length-1))))};
@@ -570,19 +591,19 @@ function setScrub(i){ if(i===scrub) return; scrub=i; drawChart(); if(i<0){ homeH
 new ResizeObserver(()=>{ if(CH) drawChart() }).observe($('#chart'));
 
 function homeHead(anim){
-  const ca=cash('DA'); setNum(ca,anim); $('#hLab').textContent=tr('cashS'); $('#hUnit').textContent=unitTxt(); $('#hUnit').setAttribute('aria-label',tr('unitA')+' : '+unitTxt());
+  const k=capital(); setNum(k.cap,anim); $('#hLab').textContent=tr('capL');
+  $('#hSplit').innerHTML='<button type="button" data-cnt><small>'+esc(tr('cashS'))+'</small><b class="'+(k.ok?'':'y')+'">'+esc(k.ok?neg(k.box):tr('toCount'))+'</b></button><a href="#voitures" style="text-decoration:none"><small>'+esc(tr('outside'))+'</small><b>'+esc(fm(k.out))+'</b></a>';
+  $('#chart').hidden=!k.ok; $('#hCount').hidden=k.ok; const ca=k.ok?k.ca:0; $('#hUnit').textContent=unitTxt(); $('#hUnit').setAttribute('aria-label',tr('unitA')+' : '+unitTxt());
   $('#hSub').innerHTML=ca<0?'<b class="neg" style="font-weight:400">'+esc(tr('negNote'))+'</b>':tr('sNet',S.per,esc(sgn(periodStats(inPer).net)||fm(0)));
 }
 function renderHome(){
   homeHead(true); drawChart();
-  const ca=cash('DA'), eur=cash('EUR'), rate=lastRate(), eurDa=rate?eur*rate:0;
-  let carsCost=0,carsN=0; for(const c of S.cars.values()){const st=carStats(c.id); if(!st.sold){carsCost+=st.cost;carsN++;}}
-  let owed=0,debt=0,owedN=0,debtN=0; for(const p of S.people.values()){const b=perBal(p.id); if(b>0){owed+=b;owedN++} else if(b<0){debt-=b;debtN++}}
+  const K=capital(), {eur,eurDa,owed,owedN,debt,debtN}=K, ca=K.ok?K.ca:0, carsCost=K.cars, carsN=K.carsN;
   $('#perChips').innerHTML=opts(PER.map(([k,l])=>[k,tr(l)]),'per',S.per);
   const tot=ca+eurDa, parts=[['var(--y)',Math.max(0,tot)],['var(--ink)',carsCost],['var(--bl)',owed]].filter(x=>x[1]>0);
-  $('#tWorth').textContent=neg(tot+carsCost+owed-debt);
+  $('#tWorth').textContent=neg(K.cap);
   $('#wBar').innerHTML=parts.map(([c,v])=>'<i style="flex:'+v+' 1 0;background:'+c+'"></i>').join('')||'<i style="flex:1;background:var(--soft)"></i>';
-  $('#wRows').innerHTML=line(tr('inCars'),tr('carsStock',carsN),nb(carsCost),{href:'#voitures',i:'car',k:'ink'})+line(tr('cashS'),eur?tr('euros')+' '+fm(eur,'EUR'):'',nb(tot),{i:'cash',k:'yel',c:tot<0?'neg':''})+line(tr('owedL'),tr('persons',owedN),nb(owed),{href:'#personnes',i:'people',k:'blue'})+(debt?line(tr('debtL'),tr('persons',debtN),nb(-debt),{href:'#personnes',i:'donne',k:'out',c:'neg'}):'');
+  $('#wRows').innerHTML=line(tr('inCars'),tr('carsStock',carsN),nb(carsCost),{href:'#voitures',i:'car',k:'ink'})+(K.ok?line(tr('cashS'),eur?tr('euros')+' '+fm(eur,'EUR'):'',nb(tot),{i:'cash',k:'yel',c:tot<0?'neg':''}):line(tr('cashS'),tr('countHint'),tr('toCount'),{act:'cnt',i:'cash',k:'yel'}))+line(tr('owedL'),tr('persons',owedN),nb(owed),{href:'#personnes',i:'people',k:'blue'})+(debt?line(tr('debtL'),tr('persons',debtN),nb(-debt),{href:'#personnes',i:'donne',k:'out',c:'neg'}):'');
   { const c=salConf(), s=epBal(); $('#salRow').innerHTML=line(tr('t_epargne'),c.on?tr('epAutoS',iso(grp(c.amt))):tr('epOff'),daT(s),{act:'ep',i:'epargne',k:'ep'}); }
   const p=periodStats(inPer); $('#pNet').textContent=p.net?sgn(p.net):fm(0); $('#pNet').className=p.net>0?'pos':p.net<0?'neg':'';
   $('#pRows').innerHTML=line(tr('soldL'),tr('soldN',p.soldN),nb(p.sold,1),{i:'vente',k:'in'})+line(tr('rentL'),tr('rentN',p.rentN),nb(p.rent,1),{i:'location',k:'in'})+(p.gain?line(tr('gainsL'),'',nb(p.gain,1),{i:'gain',k:'in'}):'')+line(tr('expL'),tr('expS'),nb(-p.exp),{i:'depense',k:'out'});
@@ -919,10 +940,11 @@ function openPer(id){const p=id?S.people.get(id):null; PV=p?p.id:null;
 $('#addPerson').onclick=()=>openPer();
 function adjInfo(){ const n=parseNum($('#aCash').value); const deps=movesOf(m=>m.type==='depart'&&m.cur!=='EUR'); const D=deps.reduce((a,m)=>a+m.amt,0); const other=cash('DA')-D;
   if(!isFinite(n)){$('#aInfo').textContent=''; return null} const nd=Math.round(n*M-other); $('#aInfo').textContent=tr('adjInfo',fm(nd)); return {nd,deps}; }
+document.addEventListener('click',e=>{ if(e.target.closest('[data-cnt],#hCount,[data-act=cnt]')) $('#adjBtn').click(); });
 $('#adjBtn').onclick=()=>{ $('#aCash').value=''; $('#aInfo').textContent=''; openSheet('sAdj'); setTimeout(()=>{try{$('#aCash').focus({preventScroll:true})}catch(e){}},260); };
 $('#aCash').addEventListener('input',adjInfo);
 $('#sAdj').onsubmit=async e=>{e.preventDefault(); const r=adjInfo(); if(!r){toast(tr('toastBad'));return}
-  const {nd,deps}=r; closeSheets();
+  const {nd,deps}=r; closeSheets(); STORE.conf.counted=today(); persist();
   if(deps.length){ const first=deps.sort((a,b)=>(a.date||'').localeCompare(b.date||''))[0]; const {id:mid,...rest}=first; for(const d of deps) if(d.id!==mid) await del('moves',d.id,true); await save('moves',mid,{...rest,amt:nd},tr('saved')); }
   else { const all=[...S.moves.values()].map(m=>m.date).filter(Boolean).sort(); await save('moves','m'+Date.now().toString(36)+'dep',{type:'depart',amt:nd,cur:'DA',date:all[0]||today(),note:'',car:'',per:'',created:0},tr('saved')); }
 };
