@@ -59,24 +59,28 @@ h1{font-size:30px;font-weight:600;letter-spacing:-.035em;line-height:1.1;margin:
 .hdr .nm{flex:1;font-weight:600;line-height:1.2}.hdr .nm small{display:block;font-weight:400}
 .ib{width:44px;height:44px;display:grid;place-items:center;position:relative;border-radius:50%;background:var(--card);flex:none}
 .ib.dot::after{content:"";position:absolute;top:1px;inset-inline-end:1px;width:11px;height:11px;border-radius:50%;background:var(--rd);border:2px solid var(--bg)}
-.cash{background:var(--x3);color:#fff;border-radius:30px;padding:14px 20px 16px;overflow:hidden}
-.cash .lb{display:flex;justify-content:space-between;align-items:center;min-height:44px;color:#B4B6BE}
-.cash .lb button{min-height:44px;display:flex;align-items:center;gap:6px;font-size:15px;color:#fff}.cash .lb svg{width:16px;height:16px}
+/* carte du haut : claire en mode clair, sombre en mode sombre */
+:root{--hb:#FFFFFF;--hk:#15161A;--hm:#686A72;--hs:#F1F1F4;--hl:#E5A800;--hpos:#12804A;--hneg:#CF3327;--haf:#DADAE0;--hy:#8A6100;--hsg:#EAEAEE;--hso:#FFFFFF;--cc:#5C6170}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hb:#1D1E23;--hk:#FFFFFF;--hm:#B4B6BE;--hs:#2A2C32;--hl:#FFC21A;--hpos:#6FDDA0;--hneg:#FF8A7F;--haf:#55575F;--hy:#FFC21A;--hsg:#2A2C32;--hso:#45474F;--cc:#8A8F99}}
+:root[data-theme=dark]{--hb:#1D1E23;--hk:#FFFFFF;--hm:#B4B6BE;--hs:#2A2C32;--hl:#FFC21A;--hpos:#6FDDA0;--hneg:#FF8A7F;--haf:#55575F;--hy:#FFC21A;--hsg:#2A2C32;--hso:#45474F;--cc:#8A8F99}
+.cash{background:var(--hb);color:var(--hk);border-radius:30px;padding:14px 20px 16px;overflow:hidden}
+.cash .lb{display:flex;justify-content:space-between;align-items:center;min-height:44px;color:var(--hm)}
+.cash .lb button{min-height:44px;display:flex;align-items:center;gap:6px;font-size:15px;color:var(--hk)}.cash .lb svg{width:16px;height:16px}
 .fig{direction:ltr;display:flex;column-gap:9px;align-items:flex-end;align-items:last baseline;height:76px;align-content:end;flex-wrap:wrap;font-size:var(--fs,76px);line-height:1;font-weight:600;letter-spacing:-.055em;white-space:nowrap}
-.fig button{font-size:24px;letter-spacing:-.02em;font-weight:500;color:#B4B6BE;min-width:44px;min-height:44px}
-.fig .neg{color:#FF8A7F}
+.fig button{font-size:24px;letter-spacing:-.02em;font-weight:500;color:var(--hm);min-width:44px;min-height:44px}
+.fig .neg{color:var(--hneg)}
 [dir=rtl] .fig{justify-content:flex-end}
-.hsp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:14px}.hsp>*{background:#2A2C32;border-radius:16px;padding:10px 14px;text-align:start;color:#fff;line-height:1.25}.hsp small{display:block;color:#B4B6BE;font-size:14px}.hsp b{font-weight:600;font-size:20px;letter-spacing:-.02em;white-space:nowrap}.hsp b.y{color:var(--y)}
+.hsp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:14px}.hsp>*{background:var(--hs);border-radius:16px;padding:10px 14px;text-align:start;color:var(--hk);line-height:1.25}.hsp small{display:block;color:var(--hm);font-size:14px}.hsp b{font-weight:600;font-size:20px;letter-spacing:-.02em;white-space:nowrap}.hsp b.y{color:var(--hy)}
 .cnt{display:block;width:100%;margin:16px 0 14px;background:var(--y);color:var(--yk);border-radius:20px;padding:14px 18px;text-align:start}.cnt b{display:block;font-weight:600;font-size:18px}.cnt small{color:rgba(21,22,26,.72)}
-.sub{display:block;text-align:start;margin:8px 0 0;color:#B4B6BE;min-height:24px;font-size:16px}.sub b{font-weight:500;color:#6FDDA0}.sub b.neg{color:#FF8A7F}
+.sub{display:block;text-align:start;margin:8px 0 0;color:var(--hm);min-height:24px;font-size:16px}.sub b{font-weight:500;color:var(--hpos)}.sub b.neg{color:var(--hneg)}
 .chart{direction:ltr;margin:18px -20px 14px;height:128px;touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
 .chart svg{width:100%;height:100%;display:block;overflow:visible}
-.chart path{fill:none;stroke:var(--y);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
-.chart path.ar{stroke:none;fill:url(#cg)}.chart path.after{stroke:#55575F}
-.chart line{stroke:#fff;stroke-width:1;opacity:0}.chart.on line{opacity:.7}
-.chart circle{fill:var(--y);stroke:var(--x3);stroke-width:4}
-.cash :focus-visible{outline-color:var(--y)}
-.cash .seg{background:#2A2C32}.cash .seg button{color:#B4B6BE}.cash .seg button[aria-pressed=true]{background:#45474F;color:#fff}
+.chart path{fill:none;stroke:var(--hl);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.chart path.ar{stroke:none;fill:url(#cg)}.chart path.after{stroke:var(--haf)}
+.chart line{stroke:var(--hk);stroke-width:1;opacity:0}.chart.on line{opacity:.7}
+.chart circle{fill:var(--y);stroke:var(--hb);stroke-width:4}
+.cash :focus-visible{outline-color:var(--hk)}
+.cash .seg{background:var(--hsg)}.cash .seg button{color:var(--hm)}.cash .seg button[aria-pressed=true]{background:var(--hso);color:var(--hk);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:20px 0 22px}
 .quick button{display:grid;justify-items:center;gap:8px;font-size:clamp(14px,3.7vw,15px)}
 .prs,.tl.prs{color:var(--pu)}.tl.prs{background:var(--pub)}.tl.ep{background:var(--blb);color:var(--bl)}
@@ -597,7 +601,7 @@ function renderHome(){
   homeHead(true); drawChart();
   const K=capital(), {eur,eurDa,owed,owedN,debt,debtN}=K, ca=K.ok?K.ca:0, carsCost=K.cars, carsN=K.carsN;
   $('#perChips').innerHTML=opts(PER.map(([k,l])=>[k,tr(l)]),'per',S.per);
-  const tot=ca+eurDa, parts=[['var(--y)',Math.max(0,tot)],['var(--ink)',carsCost],['var(--bl)',owed]].filter(x=>x[1]>0);
+  const tot=ca+eurDa, parts=[['var(--y)',Math.max(0,tot)],['var(--cc)',carsCost],['var(--bl)',owed]].filter(x=>x[1]>0);
   $('#tWorth').textContent=neg(K.cap);
   $('#wBar').innerHTML=parts.map(([c,v])=>'<i style="flex:'+v+' 1 0;background:'+c+'"></i>').join('')||'<i style="flex:1;background:var(--soft)"></i>';
   $('#wRows').innerHTML=line(tr('inCars'),tr('carsStock',carsN),nb(carsCost),{href:'#voitures',i:'car',k:'ink'})+(K.ok?line(tr('cashS'),eur?tr('euros')+' '+fm(eur,'EUR'):'',nb(tot),{i:'cash',k:'yel',c:tot<0?'neg':''}):line(tr('cashS'),tr('countHint'),tr('toCount'),{act:'cnt',i:'cash',k:'yel'}))+line(tr('owedL'),tr('persons',owedN),nb(owed),{href:'#personnes',i:'people',k:'blue'})+(debt?line(tr('debtL'),tr('persons',debtN),nb(-debt),{href:'#personnes',i:'donne',k:'out',c:'neg'}):'');
