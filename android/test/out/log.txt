@@ -1,0 +1,10 @@
+12-20 10:51:10.554   524   554 I ActivityManager: Start proc 4750:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {dz.automat31.caisse/org.chromium.content.app.SandboxedProcessService0:0}
+12-20 10:51:10.694  4711  4754 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-20 10:51:11.272   524   554 I ActivityManager: Start proc 4809:com.google.android.webview:webview_apk/u0a134 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-20 10:51:11.331  4750  4750 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-20 10:51:13.290  4809  4860 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+12-20 10:51:21.524  4450  5025 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@451c45d
+12-20 10:51:40.283   524  2209 I ActivityManager: Killing 4750:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i0 (adj 0): isolated not needed
+12-20 10:51:42.835   524   554 I ActivityManager: Start proc 5478:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {dz.automat31.caisse/org.chromium.content.app.SandboxedProcessService0:0}
+12-20 10:51:43.094  5478  5478 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-20 10:51:43.558  5422  5480 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
