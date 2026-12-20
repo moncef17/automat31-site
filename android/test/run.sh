@@ -30,8 +30,9 @@ Y=$((NB-100)); echo "W=$W H=$H NB=$NB"
 adb shell input tap $((W*3/10)) $Y; shot 2-voitures
 adb shell input tap $((W/2)) $Y; shot 3-saisie
 adb shell input keyevent 4; shot 4-retour
-adb shell input tap $((W/2)) $Y; sleep 2; adb shell input keyboard text 2,5; shot 5-tape
-adb shell input tap $((W/2)) $Y; shot 6-enregistre 3
+adb shell input tap $((W/2)) $Y; sleep 2; python3 tap.py 2; python3 tap.py ,; python3 tap.py 5; shot 5-tape
+python3 tap.py Enregistrer; shot 6-enregistre 1
+python3 tap.py Accueil; sleep 2
 python3 tap.py 'Réglages'; shot 61-reglages; python3 tap.py 'Exporter'; shot 62-export 4; python3 tap.py 'SAVE|Save'; shot 63-exporte 4
 python3 tap.py 'Importer'; shot 64-import 4; python3 tap.py 'caisse-am31.*'; shot 65-importe 4
 adb shell ls -l /sdcard/Download /sdcard/Documents
