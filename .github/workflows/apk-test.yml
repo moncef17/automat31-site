@@ -15,7 +15,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
       - working-directory: android
-        run: for i in 1 2 3; do gradle assembleRelease --no-daemon && exit 0; sleep 45; done; exit 1
+        run: for i in 1 2 3; do gradle assembleRelease --no-daemon && exit 0; sleep 60; done; exit 1
       - run: |
           cp android/app/build/outputs/apk/release/app-release.apk new.apk; ls -l new.apk
           curl -sL -o old.apk https://github.com/${{ github.repository }}/releases/download/caisse-latest/Caisse-AM31.apk; ls -l old.apk
