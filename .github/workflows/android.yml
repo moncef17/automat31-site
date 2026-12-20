@@ -17,7 +17,7 @@ jobs:
         with: { gradle-version: '8.9' }
       - name: Build APK
         working-directory: android
-        run: gradle assembleRelease --no-daemon --stacktrace
+        run: for i in 1 2 3; do gradle assembleRelease --no-daemon && exit 0; sleep 60; done; exit 1
       - name: Rename
         run: cp android/app/build/outputs/apk/release/app-release.apk Caisse-AM31.apk
       - name: Publish release
