@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Caisse AUTO M.A.T 31</title>
+<title>Caisse</title>
 <meta name="theme-color" content="#FFFFFF">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -55,8 +55,8 @@ h1{font-size:30px;font-weight:600;letter-spacing:-.035em;line-height:1.1;margin:
 .seg button[aria-pressed=true]{background:var(--x2);color:var(--ink);font-weight:500}
 
 /* accueil */
-.logo{width:42px;height:42px;border-radius:14px;background:var(--y);color:var(--yk);display:grid;place-items:center;font-weight:700;font-size:18px;letter-spacing:-.04em;flex:none}
-.hdr .nm{flex:1;font-weight:600;line-height:1.2}.hdr .nm small{display:block;font-weight:400}
+.logo{width:46px;height:46px;border-radius:15px;background:#FFFFFF;display:grid;place-items:center;flex:none;box-shadow:0 1px 3px rgba(0,0,0,.08)}.logo svg{width:44px;height:44px}
+.hdr .nm{flex:1;font-weight:600;line-height:1.2;font-size:18px}.hdr .nm small{font-size:14px}.hdr .nm small{display:block;font-weight:400}
 .ib{width:44px;height:44px;display:grid;place-items:center;position:relative;border-radius:50%;background:var(--card);flex:none}
 .ib.dot::after{content:"";position:absolute;top:1px;inset-inline-end:1px;width:11px;height:11px;border-radius:50%;background:var(--rd);border:2px solid var(--bg)}
 /* carte du haut : claire en mode clair, sombre en mode sombre */
@@ -215,7 +215,7 @@ nav a[aria-current=page]{color:var(--ink);font-weight:600}nav a[aria-current=pag
 <p class="note" id="banner" hidden></p>
 <main id="pager">
   <section class="view" id="v-home">
-    <div class="hdr"><span class="logo" aria-hidden="true">31</span><div class="nm">AUTO M.A.T 31<small data-i="appName">Caisse</small></div><button type="button" class="ib" id="setBtn" aria-label="Réglages" data-ia="setT"><svg class="i" aria-hidden="true"><use href="#i-set"/></svg></button></div>
+    <div class="hdr"><span class="logo" aria-hidden="true"><svg viewBox="0 0 200 200" width="42" height="42" aria-hidden="true"><path d="M139.18 87.27 L124.22 66.67 L100.00 58.80 L75.78 66.67 L60.82 87.27 L60.82 112.73 L75.78 133.33 L100.00 141.20 L124.22 133.33 L139.18 112.73Z" fill="#FFC21A" stroke="#FFC21A" stroke-width="32" stroke-linejoin="round"/><path d="M118.58 83.27 A25 25 0 1 0 118.58 116.73" fill="none" stroke="#FFFFFF" stroke-width="17" stroke-linecap="round"/></svg></span><div class="nm"><span data-i="appName">Caisse</span><small data-i="appSub">Mon business</small></div><button type="button" class="ib" id="setBtn" aria-label="Réglages" data-ia="setT"><svg class="i" aria-hidden="true"><use href="#i-set"/></svg></button></div>
     <div class="cash">
       <div class="lb"><span id="hLab"></span><button type="button" id="adjBtn"><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg><span data-i="fix">Corriger</span></button></div>
       <div class="fig" id="hFig"><span id="hCash">—</span><button type="button" id="hUnit"></button></div>
@@ -365,11 +365,16 @@ nav a[aria-current=page]{color:var(--ink);font-weight:600}nav a[aria-current=pag
     <button type="button" class="ln" id="unitBtn"><span class="l" data-i="unitA">Unité</span><span class="v mu" id="unitV"></span></button>
     <button type="button" class="ln" id="langBtn"><span class="l" data-i="langL">Langue</span><span class="v mu" id="langV"></span></button>
     <button type="button" class="ln" id="themeBtn"><span class="l" data-i="themeL">Affichage</span><span class="v mu" id="themeV"></span></button>
+    <button type="button" class="ln" id="histBtn"><span class="tl"><svg class="i"><use href="#i-histo"/></svg></span><span class="l"><span data-i="histT">Historique</span><small id="histSub"></small></span><span class="v mu" aria-hidden="true">›</span></button>
     </div><div class="crd"><h2 data-i="backupH" style="padding:14px 0 6px">Sauvegarde</h2><p id="bkInfo" class="mu" style="margin:0 0 12px"></p>
       <button type="button" class="ln" id="bkExp"><span data-i="bkExp">Exporter</span></button>
       <label class="ln" for="bkFile" style="cursor:pointer"><span data-i="bkImp">Importer</span></label>
       <input type="file" id="bkFile" accept="application/json,.json" hidden></div>
   </div>
+</div>
+<div class="sheet" id="sHist" role="dialog" aria-labelledby="hiT">
+  <div class="hd"><span id="hiT" data-i="histT">Historique</span><button class="ib" type="button" data-close aria-label="Fermer" data-ia="close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="bd"><p class="mu" data-i="histHelp" style="margin:8px 2px 4px">Chaque ajout, modification ou suppression faite dans l’app, avec la date et l’heure.</p><div id="hiList"></div></div>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
 
@@ -409,7 +414,7 @@ fr:{setT:'Réglages',capL:'Capital',toCount:'À compter',countBtn:'Saisir mon ar
  sCars:(n,v)=>(n>1?n+' voitures':n+' voiture')+' en stock.<br><b>'+v+'</b> dedans.',sSold:(n,v,a,d)=>(n>1?n+' vendues':n+' vendue')+'.<br><b>'+v+'</b> de bénéfice.<small>'+a+' par voiture'+(d?', en '+d:'')+'</small>',
  sPer:(a,b)=>'On vous doit <b>'+a+'</b>.<br>Vous devez <b>'+b+'</b>.',sJour:(m,a,b)=>m+' :<br><b>'+a+'</b> entrés,<br><b>'+b+'</b> sortis.',sNet:(k,v)=>'<b class="'+(v[0]==='−'?'neg':'')+'">'+v+'</b> de bénéfice '+({month:'ce mois',year:'cette année',all:'au total'})[k],
  sMargin:v=>'<b>'+v+'</b><br>de marge prévue.',sProfit:v=>'<b>'+v+'</b><br>de bénéfice.',sBack:(a,b)=>'<b>'+a+'</b> récupérés<br>sur <b>'+b+'</b> investis.',sCost:v=>'<b>'+v+'</b><br>investis dedans.',sOwes:(n,v)=>n+' vous doit<br><b>'+v+'</b>.',sOwe:(n,v)=>'Vous devez<br><b>'+v+'</b> à '+n+'.',sZero:n=>'Rien à régler<br>avec '+n+'.',
- appName:'Caisse',appTitle:'Caisse AUTO M.A.T 31',unitA:'Unité',uM:'M',uDA:'DA',cashL:'Caisse (argent liquide)',inCars:'Dans les voitures',owedL:'On me doit',debtL:'Je dois',worthL:'Patrimoine total',worthS:'caisse + voitures + dettes',netL:'Bénéfice net',soldL:'Voitures vendues',rentL:'Locations',expL:'Dépenses générales',expS:'flexy, pub, divers…',recentH:'Derniers mouvements',addCar:'Nouvelle voiture',addPer:'Nouvelle personne',searchP:'Chercher (flexy, i10, Taj…)',navHome:'Accueil',navCars:'Voitures',navPeople:'Personnes',navJournal:'Journal',amountL:'Montant',carL:'Voiture',perL:'Personne',dateL:'Date',detailL:'Détail',detailP:'flexy, pub, vignette…',save:'Enregistrer',del:'Supprimer',yearL:'Année',kmL:'Kilométrage',askL:'Prix affiché (M)',buyL:'Prix d’achat (M)',buyDL:'Date d’achat',rentQ:'En location aussi ?',no:'Non',yes:'Oui',noteL:'Note',carNoteP:'Carte grise, défauts, de qui…',nameL:'Nom',perNoteP:'associé, client, garagiste…',editName:'Modifier le nom',close:'Fermer',fabA:'Ajouter un mouvement',
+ appName:'Caisse',appTitle:'Caisse',unitA:'Unité',uM:'M',uDA:'DA',cashL:'Caisse (argent liquide)',inCars:'Dans les voitures',owedL:'On me doit',debtL:'Je dois',worthL:'Patrimoine total',worthS:'caisse + voitures + dettes',netL:'Bénéfice net',soldL:'Voitures vendues',rentL:'Locations',expL:'Dépenses générales',expS:'flexy, pub, divers…',recentH:'Derniers mouvements',addCar:'Nouvelle voiture',addPer:'Nouvelle personne',searchP:'Chercher (flexy, i10, Taj…)',navHome:'Accueil',navCars:'Voitures',navPeople:'Personnes',navJournal:'Journal',amountL:'Montant',carL:'Voiture',perL:'Personne',dateL:'Date',detailL:'Détail',detailP:'flexy, pub, vignette…',save:'Enregistrer',del:'Supprimer',yearL:'Année',kmL:'Kilométrage',askL:'Prix affiché (M)',buyL:'Prix d’achat (M)',buyDL:'Date d’achat',rentQ:'En location aussi ?',no:'Non',yes:'Oui',noteL:'Note',carNoteP:'Carte grise, défauts, de qui…',nameL:'Nom',perNoteP:'associé, client, garagiste…',editName:'Modifier le nom',close:'Fermer',fabA:'Ajouter un mouvement',
  t_achat:'Achat voiture',t_frais:'Frais voiture',t_vente:'Vente voiture',t_location:'Location',t_depense:'Dépense',t_gain:'Gain / entrée',t_donne:'Prêté / donné à…',t_recu:'Rendu / reçu de…',t_doit:'Il me doit (sans argent)',t_dois:'Je lui dois (sans argent)',t_depart:'Solde de départ',t_histo:'Bénéfice passé',
  mil:'M',da:'DA',dateQ:'date ?',noDate:'Sans date',euros:'Euros',outside:'Argent dehors',carsStock:n=>n+' voiture'+(n>1?'s':'')+' en stock',persons:n=>n+' personne'+(n>1?'s':''),pMonth:'Ce mois',pYear:'Cette année',pAll:'Tout',ofGains:'dont gains ',netS:'ventes + locations − dépenses',soldN:n=>n+' vendue'+(n>1?'s':''),rentN:n=>n+' location'+(n>1?'s':''),
  emptyHome:'Aucun mouvement. Touchez <b>+</b> pour commencer, par exemple avec votre <b>solde de départ</b>.',fStock:'En stock',fSold:'Vendues',fAll:'Toutes',soldOn:'Vendue le ',cost:'Coût ',shownAt:'affichée ',tagRent:'location',tagSold:'vendue',noCars:'Aucune voiture ici.',owesYou:'Vous doit',youOwe:'Vous lui devez',nothing:'Rien en cours',noPeople:'Ajoutez les personnes avec qui vous avez des comptes (Taj, clients, garagiste…).',
@@ -430,7 +435,7 @@ ar:{setT:'الإعدادات',capL:'رأس المال',toCount:'للعدّ',coun
  sCars:(n,v)=>'السيارات في المخزون: '+n+'.<br>فيها <b>'+v+'</b>.',sSold:(n,v,a,d)=>'السيارات المباعة: '+n+'.<br>الربح <b>'+v+'</b>.<small>'+a+' لكل سيارة'+(d?'، في '+d:'')+'</small>',
  sPer:(a,b)=>'لك عند الناس <b>'+a+'</b>.<br>وعليك <b>'+b+'</b>.',sJour:(m,a,b)=>m+':<br>دخل <b>'+a+'</b>،<br>خرج <b>'+b+'</b>.',sNet:(k,v)=>'الربح '+({month:'هذا الشهر',year:'هذه السنة',all:'الإجمالي'})[k]+' <b>'+v+'</b>',
  sMargin:v=>'الهامش المتوقع<br><b>'+v+'</b>.',sProfit:v=>'الربح<br><b>'+v+'</b>.',sBack:(a,b)=>'استرجعت <b>'+a+'</b><br>من أصل <b>'+b+'</b>.',sCost:v=>'المال المستثمر<br><b>'+v+'</b>.',sOwes:(n,v)=>n+' يدين لك بـ<br><b>'+v+'</b>.',sOwe:(n,v)=>'تدين لـ '+n+' بـ<br><b>'+v+'</b>.',sZero:n=>'لا شيء بينك<br>وبين '+n+'.',
- appName:'الصندوق',appTitle:'صندوق AUTO M.A.T 31',unitA:'الوحدة',uM:'مليون',uDA:'دج',cashL:'الصندوق (نقداً)',inCars:'في السيارات',owedL:'لي عند الناس',debtL:'عليّ للناس',worthL:'رأس المال الإجمالي',worthS:'الصندوق + السيارات + الديون',netL:'الربح الصافي',soldL:'سيارات مباعة',rentL:'الكراء',expL:'مصاريف عامة',expS:'فليكسي، إشهار، متفرقات…',recentH:'آخر العمليات',addCar:'سيارة جديدة',addPer:'شخص جديد',searchP:'بحث (فليكسي، i10، تاج…)',navHome:'الرئيسية',navCars:'السيارات',navPeople:'الأشخاص',navJournal:'السجل',amountL:'المبلغ',carL:'السيارة',perL:'الشخص',dateL:'التاريخ',detailL:'التفاصيل',detailP:'فليكسي، إشهار، فينيات…',save:'حفظ',del:'حذف',yearL:'السنة',kmL:'الكيلومترات',askL:'السعر المعروض (مليون)',buyL:'سعر الشراء (مليون)',buyDL:'تاريخ الشراء',rentQ:'للكراء أيضاً؟',no:'لا',yes:'نعم',noteL:'ملاحظة',carNoteP:'البطاقة الرمادية، العيوب، من عند من…',nameL:'الاسم',perNoteP:'شريك، زبون، ميكانيكي…',editName:'تعديل الاسم',close:'إغلاق',fabA:'إضافة عملية',
+ appName:'الصندوق',appTitle:'الصندوق',unitA:'الوحدة',uM:'مليون',uDA:'دج',cashL:'الصندوق (نقداً)',inCars:'في السيارات',owedL:'لي عند الناس',debtL:'عليّ للناس',worthL:'رأس المال الإجمالي',worthS:'الصندوق + السيارات + الديون',netL:'الربح الصافي',soldL:'سيارات مباعة',rentL:'الكراء',expL:'مصاريف عامة',expS:'فليكسي، إشهار، متفرقات…',recentH:'آخر العمليات',addCar:'سيارة جديدة',addPer:'شخص جديد',searchP:'بحث (فليكسي، i10، تاج…)',navHome:'الرئيسية',navCars:'السيارات',navPeople:'الأشخاص',navJournal:'السجل',amountL:'المبلغ',carL:'السيارة',perL:'الشخص',dateL:'التاريخ',detailL:'التفاصيل',detailP:'فليكسي، إشهار، فينيات…',save:'حفظ',del:'حذف',yearL:'السنة',kmL:'الكيلومترات',askL:'السعر المعروض (مليون)',buyL:'سعر الشراء (مليون)',buyDL:'تاريخ الشراء',rentQ:'للكراء أيضاً؟',no:'لا',yes:'نعم',noteL:'ملاحظة',carNoteP:'البطاقة الرمادية، العيوب، من عند من…',nameL:'الاسم',perNoteP:'شريك، زبون، ميكانيكي…',editName:'تعديل الاسم',close:'إغلاق',fabA:'إضافة عملية',
  t_achat:'شراء سيارة',t_frais:'مصاريف سيارة',t_vente:'بيع سيارة',t_location:'كراء',t_depense:'مصروف',t_gain:'ربح / مدخول',t_donne:'أقرضت / أعطيت لـ…',t_recu:'أرجع لي / استلمت من…',t_doit:'يدين لي (بدون نقود)',t_dois:'أدين له (بدون نقود)',t_depart:'الرصيد الأولي',t_histo:'ربح سابق',
  mil:'مليون',da:'دج',dateQ:'بدون تاريخ',noDate:'بدون تاريخ',euros:'اليورو',outside:'أموال في الخارج',carsStock:n=>n+' سيارة في المخزون',persons:n=>n+' أشخاص',pMonth:'هذا الشهر',pYear:'هذه السنة',pAll:'الكل',ofGains:'منها أرباح ',netS:'مبيعات + كراء − مصاريف',soldN:n=>n+' مباعة',rentN:n=>n+' كراء',
  emptyHome:'لا توجد عمليات. اضغط <b>+</b> للبدء، مثلاً بـ<b>الرصيد الأولي</b>.',fStock:'في المخزون',fSold:'مباعة',fAll:'الكل',soldOn:'بيعت في ',cost:'التكلفة ',shownAt:'المعروض ',tagRent:'كراء',tagSold:'مباعة',noCars:'لا توجد سيارات هنا.',owesYou:'يدين لك',youOwe:'تدين له',nothing:'لا شيء حالياً',noPeople:'أضف الأشخاص الذين لديك حسابات معهم (تاج، زبائن، ميكانيكي…).',
@@ -448,6 +453,12 @@ ar:{setT:'الإعدادات',capL:'رأس المال',toCount:'للعدّ',coun
  adjBtn:'تصحيح الصندوق',adjT:'تصحيح الصندوق',adjHelp:'احسب النقود التي لديك فعلاً اليوم. التطبيق يضبط الرصيد الأولي ليكون الصندوق صحيحاً.',adjL:'النقود اليوم (مليون)',adjInfo:x=>'الرصيد الأولي المحسوب: '+x,negNote:'الصندوق سالب: ينقص الرصيد الأولي. اضغط «تصحيح».',
  upToDate:n=>'في هذا الهاتف · '+n+' عملية',backupH:'النسخ الاحتياطي',bkExp:'تصدير',bkImp:'استيراد',bkNever:'حساباتك محفوظة في هذا الهاتف. صدّر نسخة احتياطية كل أسبوع (واتساب، درايف…) حتى لا تضيع.',bkLast:d=>'آخر نسخة احتياطية: '+d+'. أعد نسخة كل أسبوع.',bkDone:'تم إنشاء النسخة',bkBad:'ملف نسخة غير صالح',bkImported:n=>'تم استيراد '+n+' عنصر',loading:'جارٍ التحميل…',offline:'غير متصل',slow:'الحسابات لا تستجيب بعد. تحقق من الاتصال؛ ستظهر فور وصولها.',signIn:'افتح هذه الصفحة وأنت متصل بحسابك في Claude لرؤية حساباتك وحفظها.',lost:'انقطع الاتصال بالحسابات. أعد التحميل لاحقاً.',langA:'Français',themeA:'الوضع الفاتح / الداكن',loc:'ar-DZ-u-nu-latn'}
 };
+Object.assign(I18N.fr,{appSub:'Mon business',histT:'Historique',histHelp:'Chaque ajout, modification ou suppression faite dans l’app, avec la date et l’heure.',histEmpty:'Rien pour l’instant. Les prochaines actions apparaîtront ici.',histN:n=>n+' action'+(n>1?'s':'')+' enregistrée'+(n>1?'s':''),histMore:'Voir plus',
+ hAdd:'Ajouté',hEdit:'Modifié',hDel:'Supprimé',hCar:'Voiture',hPer:'Personne',hImp:'Sauvegarde importée',hExp:'Sauvegarde exportée',hSal:'Réglage du salaire automatique',hCount:'Caisse comptée',hAuto:'automatique',hItems:n=>n+' éléments',
+ fAmt:'montant',fDate:'date',fNote:'détail',fCar:'voiture',fPer:'personne',fType:'type',fName:'nom',fAsk:'prix affiché',fYear:'année',fKm:'km',fRent:'location',fTotal:'prix total',fParts:'parts',fPartners:'associés',fOn:'activé',fDay:'jour',on:'oui',off:'non'});
+Object.assign(I18N.ar,{appSub:'أعمالي',histT:'السجلّ',histHelp:'كل إضافة أو تعديل أو حذف داخل التطبيق، مع التاريخ والساعة.',histEmpty:'لا شيء حالياً. ستظهر العمليات القادمة هنا.',histN:n=>n+' عملية مسجّلة',histMore:'عرض المزيد',
+ hAdd:'إضافة',hEdit:'تعديل',hDel:'حذف',hCar:'سيارة',hPer:'شخص',hImp:'استيراد نسخة احتياطية',hExp:'تصدير نسخة احتياطية',hSal:'إعداد الراتب التلقائي',hCount:'عدّ الصندوق',hAuto:'تلقائي',hItems:n=>n+' عنصر',
+ fAmt:'المبلغ',fDate:'التاريخ',fNote:'التفاصيل',fCar:'السيارة',fPer:'الشخص',fType:'النوع',fName:'الاسم',fAsk:'السعر المعروض',fYear:'السنة',fKm:'كم',fRent:'الكراء',fTotal:'السعر الإجمالي',fParts:'الحصص',fPartners:'الشركاء',fOn:'مفعّل',fDay:'اليوم',on:'نعم',off:'لا'});
 const tr=(k,...a)=>{let v=I18N[S.lang][k]; if(v===undefined) v=I18N.fr[k]; return typeof v==='function'?v(...a):v};
 const iso=x=>S.lang==='ar'?'\u2066'+x+'\u2069':x;
 var applyLang=function(){
@@ -776,7 +787,7 @@ function salConf(){ let c; try{c=STORE.conf.sal}catch(e){} return c||{on:false,a
 const ym=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
 /* date du salaire pour un mois 'AAAA-MM' : le jour choisi, ou le dernier jour du mois s'il n'existe pas */
 const payDate=(k,day)=>{const [y,m]=k.split('-').map(Number), d=Math.min(day,new Date(y,m,0).getDate()); return k+'-'+String(d).padStart(2,'0')};
-function saveConf(c){ STORE.conf.sal=c; persist(); render(); }
+function saveConf(c){ const a=cp(STORE.conf.sal||null); STORE.conf.sal=c; if(typeof logH==='function'&&(!a||a.on!==c.on||a.amt!==c.amt||a.day!==c.day)) logH({c:'conf',op:'sal',a,b:cp(c)}); persist(); render(); }
 /* ajoute chaque salaire dû depuis le dernier ajouté ; jamais deux fois le même mois */
 async function salAuto(){
   const c=salConf(); if(!c.on||!(c.amt>0)) return; let n=0;
@@ -945,7 +956,7 @@ document.addEventListener('click',e=>{ if(e.target.closest('[data-cnt],#hCount,[
 $('#adjBtn').onclick=()=>{ $('#aCash').value=''; $('#aInfo').textContent=''; openSheet('sAdj'); setTimeout(()=>{try{$('#aCash').focus({preventScroll:true})}catch(e){}},260); };
 $('#aCash').addEventListener('input',adjInfo);
 $('#sAdj').onsubmit=async e=>{e.preventDefault(); const r=adjInfo(); if(!r){toast(tr('toastBad'));return}
-  const {nd,deps}=r; closeSheets(); STORE.conf.counted=today(); persist();
+  const {nd,deps}=r; closeSheets(); STORE.conf.counted=today(); logH({c:'conf',op:'count'}); persist();
   if(deps.length){ const first=deps.sort((a,b)=>(a.date||'').localeCompare(b.date||''))[0]; const {id:mid,...rest}=first; for(const d of deps) if(d.id!==mid) await del('moves',d.id,true); await save('moves',mid,{...rest,amt:nd},tr('saved')); }
   else { const all=[...S.moves.values()].map(m=>m.date).filter(Boolean).sort(); await save('moves','m'+Date.now().toString(36)+'dep',{type:'depart',amt:nd,cur:'DA',date:all[0]||today(),note:'',car:'',per:'',created:0},tr('saved')); }
 };
@@ -1002,8 +1013,11 @@ $('#langBtn').onclick=()=>{S.lang=S.lang==='ar'?'fr':'ar'; try{localStorage.setI
 $('#themeBtn').onclick=()=>{const cur=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'); S.theme=cur==='dark'?'light':'dark'; try{localStorage.setItem('am31w-theme',S.theme)}catch(e){} applyTheme(); setVals();};
 const KEY='am31-caisse-v1';
 const NAT=window.CaisseNative||null; // app Android : les comptes sont dans un fichier du téléphone
-let STORE={cars:{},moves:{},people:{},conf:{}};
-try{const raw=NAT?NAT.load():localStorage.getItem(KEY); if(raw){const o=JSON.parse(raw); for(const c of ['cars','moves','people','conf']) if(o[c]&&typeof o[c]==='object') STORE[c]=o[c];}}catch(e){}
+let STORE={cars:{},moves:{},people:{},conf:{},hist:[]};
+try{const raw=NAT?NAT.load():localStorage.getItem(KEY); if(raw){const o=JSON.parse(raw); for(const c of ['cars','moves','people','conf']) if(o[c]&&typeof o[c]==='object') STORE[c]=o[c]; if(Array.isArray(o.hist)) STORE.hist=o.hist;}}catch(e){}
+/* historique : chaque changement est gardé (3000 derniers) */
+const cp=v=>v==null?null:JSON.parse(JSON.stringify(v));
+function logH(e){ e.t=Date.now(); STORE.hist.push(e); if(STORE.hist.length>3000) STORE.hist.splice(0,STORE.hist.length-3000); }
 const SUBS={cars:[],moves:[],people:[]};
 const snapOf=c=>({docs:Object.entries(STORE[c]).map(([id,v])=>({id,exists:true,data:()=>v,metadata:{fromCache:false}})),metadata:{fromCache:false,hasPendingWrites:false}});
 function persist(){ const s=JSON.stringify(STORE); if(NAT){ if(!NAT.save(s)) throw new Error('save') } else localStorage.setItem(KEY,s); }
@@ -1011,8 +1025,8 @@ const emit=c=>SUBS[c].forEach(f=>f(snapOf(c)));
 const LOCAL={
   collection:c=>({onSnapshot:(f)=>{SUBS[c].push(f); f(snapOf(c)); return()=>{}}}),
   doc:p=>{const [c,id]=p.split('/'); return {
-    set:async v=>{const old=STORE[c][id]; STORE[c][id]=JSON.parse(JSON.stringify(v)); try{persist()}catch(e){ if(old) STORE[c][id]=old; else delete STORE[c][id]; throw {code:'quota_exceeded'} } emit(c)},
-    delete:async()=>{delete STORE[c][id]; persist(); emit(c)} }}
+    set:async v=>{const old=STORE[c][id]; STORE[c][id]=JSON.parse(JSON.stringify(v)); const hn=STORE.hist.length; if(JSON.stringify(old)!==JSON.stringify(STORE[c][id])) logH({c,id,op:old?'edit':'add',a:cp(old),b:cp(STORE[c][id])}); try{persist()}catch(e){ STORE.hist.length=Math.min(STORE.hist.length,hn); if(old) STORE[c][id]=old; else delete STORE[c][id]; throw {code:'quota_exceeded'} } emit(c)},
+    delete:async()=>{const old=STORE[c][id]; delete STORE[c][id]; if(old) logH({c,id,op:'del',a:cp(old)}); persist(); emit(c)} }}
 };
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 function bkInfo(){ let d=''; try{d=localStorage.getItem('am31-caisse-lastbk')||''}catch(e){} $('#bkInfo').textContent=d?tr('bkLast',fd(d)):tr('bkNever'); $('#setBtn').classList.toggle('dot',!d||(pdate(today())-pdate(d))/864e5>7); }
@@ -1025,16 +1039,51 @@ $('#bkExp').onclick=async()=>{
   if(!done){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove()},1000); }
   try{localStorage.setItem('am31-caisse-lastbk',day)}catch(e){} bkInfo(); toast(tr('bkDone'));
 };
-window.caisseExported=ok=>{ if(ok){ try{localStorage.setItem('am31-caisse-lastbk',today())}catch(e){} bkInfo(); } toast(tr(ok?'bkDone':'bkBad')); };
+window.caisseExported=ok=>{ if(ok){ try{localStorage.setItem('am31-caisse-lastbk',today())}catch(e){} logH({c:'app',op:'exp'}); try{persist()}catch(e){} bkInfo(); } toast(tr(ok?'bkDone':'bkBad')); };
 $('#bkFile').onchange=async e=>{
   const f=e.target.files&&e.target.files[0]; e.target.value=''; if(!f) return;
   try{ const o=JSON.parse(await f.text()); const d=o&&o.data; if(!d||typeof d!=='object') throw 0;
     let n=0; for(const c of ['cars','moves','people']) if(d[c]&&typeof d[c]==='object') for(const [id,v] of Object.entries(d[c])) if(v&&typeof v==='object'){STORE[c][id]=v;n++}
     if(d.conf&&typeof d.conf==='object') Object.assign(STORE.conf,d.conf);
-    persist(); ['cars','moves','people'].forEach(emit); toast(tr('bkImported',n)); salAuto();
+    if(Array.isArray(d.hist)&&!STORE.hist.length) STORE.hist=d.hist; logH({c:'app',op:'imp',n}); persist(); ['cars','moves','people'].forEach(emit); toast(tr('bkImported',n)); salAuto();
   }catch(err){ toast(tr('bkBad')) }
 };
 bkInfo();
+
+/* ---- écran Historique ---- */
+const HF={moves:[['type','fType'],['amt','fAmt'],['date','fDate'],['car','fCar'],['per','fPer'],['note','fNote']],
+  cars:[['name','fName'],['year','fYear'],['km','fKm'],['ask','fAsk'],['rent','fRent'],['total','fTotal'],['parts','fParts'],['partners','fPartners'],['note','fNote']],
+  people:[['name','fName'],['note','fNote']]};
+let hiN=100;
+function hVal(c,k,v){ if(v==null||v==='') return '—';
+  if(k==='amt'||k==='ask'||k==='total') return fm(v); if(k==='date') return fd(v); if(k==='type') return tr('t_'+v);
+  if(k==='car') return usr(S.cars.get(v)?.name||'?'); if(k==='per') return usr(S.people.get(v)?.name||'?');
+  if(typeof v==='boolean') return tr(v?'on':'off'); return usr(String(v)); }
+function hDesc(e){ const d=e.b||e.a||{};
+  if(e.c==='app') return {ic:'histo',k:'',t:tr(e.op==='imp'?'hImp':'hExp'),s:e.op==='imp'?tr('hItems',e.n||0):''};
+  if(e.c==='conf'&&e.op==='count') return {ic:'cash',k:'yel',t:tr('hCount'),s:''};
+  if(e.c==='conf'){ const b=e.b||{}; return {ic:'epargne',k:'blue',t:tr('hSal'),s:b.on?tr('fOn')+' · '+iso(grp(b.amt||0))+' '+tr('da')+' · '+tr('fDay')+' '+iso(b.day||''):tr('off')} }
+  const op=tr(e.op==='add'?'hAdd':e.op==='edit'?'hEdit':'hDel');
+  let t,s='',v='';
+  if(e.c==='moves'){ t=op+' · '+tr('t_'+d.type); v=fm(d.amt||0);
+    const who=[d.car&&(S.cars.get(d.car)?.name||''),d.per&&(S.people.get(d.per)?.name||''),d.note].filter(Boolean).map(usr).join(' · ');
+    s=(who?who+' · ':'')+fd(d.date)+(d.auto?' · '+tr('hAuto'):''); }
+  else t=op+' · '+tr(e.c==='cars'?'hCar':'hPer')+' '+usr(d.name||'');
+  if(e.op==='edit'&&e.a&&e.b){ const ch=(HF[e.c]||[]).filter(([k])=>JSON.stringify(e.a[k]??'')!==JSON.stringify(e.b[k]??'')).map(([k,l])=>tr(l)+' : '+hVal(e.c,k,e.a[k])+(S.lang==='ar'?' ← ':' → ')+hVal(e.c,k,e.b[k])); if(ch.length) s=ch.join(' · '); }
+  return {ic:e.c==='moves'?(T[d.type]?d.type:'histo'):e.c==='cars'?'car':'doit',k:e.op==='del'?'out':e.op==='add'?'in':'',t,s,v,del:e.op==='del'}; }
+function openHist(more){
+  if(!more) hiN=100; const all=STORE.hist, list=all.slice(-hiN).reverse(), by=new Map();
+  for(const e of list){ const d=new Date(e.t), k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); by.has(k)?by.get(k).push(e):by.set(k,[e]); }
+  const hm=t=>{const d=new Date(t); return iso(String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'))};
+  $('#hiList').innerHTML=list.length?[...by].map(([k,es])=>'<div class="mon"><span>'+esc(dayS(k))+'</span><small>'+esc(fd(k))+'</small></div><div class="crd">'+es.map(e=>{const h=hDesc(e); return '<div class="mv"><span class="tl '+h.k+'">'+ico(h.ic)+'</span><span class="w"'+(h.del?' style="text-decoration:line-through;text-decoration-thickness:1px"':'')+'>'+esc(h.t)+(h.s?'<small class="mu">'+esc(h.s)+'</small>':'')+'</span><span class="v">'+(h.v?esc(h.v):'')+'<small class="mu">'+hm(e.t)+'</small></span></div>'}).join('')+'</div>').join('')
+    +(all.length>hiN?'<button type="button" class="ln" id="hiMore" style="justify-content:center;margin-top:8px"><span data-i="histMore">'+esc(tr('histMore'))+'</span></button>':'')
+    :'<div class="crd empty">'+esc(tr('histEmpty'))+'</div>';
+  if(!more) openSheet('sHist');
+}
+$('#histBtn').onclick=()=>openHist();
+$('#sHist').addEventListener('click',e=>{ if(e.target.closest('#hiMore')){ hiN+=200; openHist(true); } });
+function histSub(){ try{$('#histSub').textContent=tr('histN',STORE.hist.length)}catch(e){} }
+histSub(); $('#setBtn').addEventListener('click',histSub);
 const _al=applyLang; applyLang=function(){_al(); bkInfo();};
 (async()=>{
   const timer=0;
