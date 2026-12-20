@@ -122,8 +122,10 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 
 /* barre du bas */
 nav{position:absolute;inset-inline:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;padding:8px 8px calc(8px + var(--sab));background:var(--card);border-top:1px solid var(--ln)}
-nav a{display:grid;justify-items:center;gap:3px;padding:7px 0 5px;color:var(--mu);text-decoration:none;font-size:13px;letter-spacing:0}
-nav a[aria-current=page]{color:var(--ink);font-weight:600}nav a[aria-current=page] svg{fill:var(--y)}
+nav a{display:grid;justify-items:center;gap:3px;padding:4px 0;color:var(--mu);text-decoration:none;font-size:13px;letter-spacing:0}
+nav a svg{box-sizing:content-box;padding:5px 17px;border-radius:18px;transition:background .25s var(--ease),color .2s}
+nav a:active svg{background:var(--yb)}
+nav a[aria-current=page]{color:var(--ink);font-weight:600}nav a[aria-current=page] svg{background:var(--y);color:var(--yk)}
 .fab{width:56px;height:56px;border-radius:20px;background:var(--y);color:var(--yk);display:grid;place-items:center;justify-self:center}.fab svg{stroke-width:2.2;width:27px;height:27px}
 .fab,.cta,.keys button,.car,.mv{transition:transform .12s ease-out}
 .fab:active,.keys button:active{transform:scale(.93)}.cta:active{transform:scale(.97)}.car:active,.mv:active{transform:scale(.985)}
