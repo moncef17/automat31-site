@@ -2,6 +2,19 @@ set -x
 P=dz.automat31.caisse; D=/data/data/$P; mkdir -p out
 shot(){ sleep ${2:-2}; adb exec-out screencap -p > out/$1.png; }
 adb root; sleep 4; adb wait-for-device
+adb shell settings put global hide_error_dialogs 1; adb shell settings put secure show_first_crash_dialog 0; adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS; sleep 25
+cat > tap.py <<'PY'
+import subprocess,sys,re,time
+for _ in range(6):
+    subprocess.run('adb shell uiautomator dump /sdcard/u.xml',shell=True,capture_output=True)
+    x=subprocess.run('adb shell cat /sdcard/u.xml',shell=True,capture_output=True,text=True).stdout
+    m=[n for n in re.findall(r'<node [^>]*>',x) if re.search(r'(text|content-desc)="(%s)"'%sys.argv[1],n)]
+    if m:
+        a,b,c,d=map(int,re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',m[-1]).groups()); print('tap',sys.argv[1],(a+c)//2,(b+d)//2)
+        subprocess.run(f'adb shell input tap {(a+c)//2} {(b+d)//2}',shell=True); sys.exit()
+    time.sleep(1)
+print('ABSENT',sys.argv[1], re.findall(r'(?:text|content-desc)="([^"]+)"',x)[:40])
+PY
 adb install old.apk; adb shell am start -W -n $P/.MainActivity; sleep 6
 adb shell am force-stop $P
 U=$(adb shell stat -c %U $D | tr -d '\r')
@@ -19,6 +32,9 @@ adb shell input tap $((W/2)) $Y; shot 3-saisie
 adb shell input keyevent 4; shot 4-retour
 adb shell input tap $((W/2)) $Y; sleep 2; adb shell input keyboard text 2,5; shot 5-tape
 adb shell input tap $((W/2)) $Y; shot 6-enregistre 3
+python3 tap.py 'Réglages'; shot 61-reglages; python3 tap.py 'Exporter'; shot 62-export 4; python3 tap.py 'SAVE|Save'; shot 63-exporte 4
+python3 tap.py 'Importer'; shot 64-import 4; python3 tap.py 'caisse-am31.*'; shot 65-importe 4
+adb shell ls -l /sdcard/Download /sdcard/Documents
 adb pull $D/files/caisse.json out/apres.json; adb pull $D/files/caisse-v1.json out/v1.json
 adb shell am force-stop $P; adb shell cmd uimode night yes; adb shell am start -W -n $P/.MainActivity; shot 7-sombre 8
 adb logcat -d | grep -iE 'chromium|AndroidRuntime' | tail -40 > out/log.txt
