@@ -488,7 +488,7 @@ const TINT=['#3563E9','#E0533D','#1E9E6A','#8B5CF6','#E08A00','#0E97B5','#64748B
 const tint=id=>{let n=0; for(const ch of String(id)) n=(n*31+ch.charCodeAt(0))>>>0; return TINT[n%TINT.length]};
 const VAN=/master|doblo|kangoo|berlingo|partner|trafic|transit|ducato|jumper|boxer|expert|caddy|sprinter|express|scudo|h1|hiace/i;
 const phSt=p=>{p=Array.isArray(p)?p:[50,50,1]; return 'object-position:'+p[0]+'% '+p[1]+'%;transform:scale('+p[2]+');transform-origin:'+p[0]+'% '+p[1]+'%'};
-const pic=c=>(c.photo&&PH[c.id])?'<span class="pic ph"><img alt="" style="'+phSt(c.phPos)+'" src="'+PH[c.id]+'"></span>':'<span class="pic" style="--c:'+tint(c.id)+'"><svg viewBox="0 0 96 46" aria-hidden="true"><use href="#p-'+(VAN.test(c.name)?'van':'hatch')+'"/></svg></span>';
+const pic=c=>(c.photo&&PH[c.id])?'<span class="pic ph"><img alt="" src="'+PH[c.id]+'"></span>':'<span class="pic" style="--c:'+tint(c.id)+'"><svg viewBox="0 0 96 46" aria-hidden="true"><use href="#p-'+(VAN.test(c.name)?'van':'hatch')+'"/></svg></span>';
 const ava=p=>'<span class="av" style="--c:'+tint(p.id)+'">'+esc((p.name||'?').slice(0,1).toUpperCase())+'</span>';
 const dirOf=t=>DIRS.find(d=>d[2].includes(t))[0];
 const opts=(list,attr,cur)=>list.map(([k,l])=>'<button type="button" data-'+attr+'="'+esc(k)+'" aria-pressed="'+(k===cur)+'">'+esc(l)+'</button>').join('');
@@ -900,7 +900,7 @@ function openCar(id){
   if(c){ const ach=movesOf(m=>m.car===c.id&&m.type==='achat'); const tot=ach.reduce((a,m)=>a+m.amt,0);
     if(tot) $('#cBuy').value=String(Math.round(tot/M*100)/100).replace('.',',');
     const d=ach.map(m=>m.date).filter(Boolean).sort()[0]; if(d) $('#cBuyD').value=d; }
-  CPH=undefined; CPOS=Array.isArray(c?.phPos)?[...c.phPos]:[50,50,1]; phUI(c&&c.photo?PH[c.id]:'');
+  CPH=undefined; CPOS=Array.isArray(c?.phPos)?[...c.phPos]:[50,50,1]; ORIG=c&&c.photo?(phGet(c.id+'o')||PH[c.id]||''):''; if(c&&c.photo&&!phGet(c.id+'o')) CPOS=[50,50,1]; phUI(ORIG);
   $('#cBuyF').hidden=false; $('#cBuyDF').hidden=false;
   $('#cRent').value=c?.rent?'1':'0'; $('#cNote').value=c?.note||'';
   $('#cShared').value=c?.shared?'1':'0'; $('#cTotal').value=c?.total?String(c.total/M).replace('.',','):''; $('#cParts').value=c?.parts||''; $('#cPartners').value=c?.partners||'';
@@ -909,7 +909,7 @@ function openCar(id){
   openSheet('sCar'); setTimeout(()=>{try{if(!CV) $('#cName').focus({preventScroll:true})}catch(e){}},260);
 }
 let CPH; // undefined = inchangée, '' = retirée, data: = nouvelle
-let CPOS=[50,50,1];
+let CPOS=[50,50,1], ORIG='';
 function phApply(){ const st=phSt(CPOS); $('#cPhImg').setAttribute('style',st); const pv=$('#cPhPv img'); if(pv) pv.setAttribute('style',st); $('#cPhZ').value=CPOS[2]; }
 function phUI(d){ $('#cPhPv').innerHTML=d?'<img alt="" src="'+d+'">':'＋'; $('#cPhCrop').hidden=!d; if(d) $('#cPhImg').src=d; phApply(); $('#cPhBtn').textContent=tr(d?'phChange':'phPick'); $('#cPhDel').hidden=!d; }
 $('#cPhBtn').onclick=()=>$('#cPhFile').click();
@@ -929,7 +929,7 @@ $('#cvPic').addEventListener('click',()=>{ const c=S.cars.get(S.openId); if(c&&c
 })();
 $('#cPhDel').onclick=()=>{ CPH=''; phUI(''); };
 $('#cPhFile').onchange=async e=>{ const f=e.target.files&&e.target.files[0]; e.target.value=''; if(!f) return;
-  try{ CPH=await shrink(f); CPOS=[50,50,1]; phUI(CPH) }catch(err){ toast(tr('phBad')) } };
+  try{ CPH=await shrink(f); ORIG=CPH; CPOS=[50,50,1]; phUI(CPH) }catch(err){ toast(tr('phBad')) } };
 function shareUI(){const on=$('#cShared').value==='1'; $('#cShareF').hidden=!on; $('#cPartnersF').hidden=!on; $('#cBuyF').querySelector('span').textContent=on?tr('myShareL'):tr('buyL');}
 $('#cShared').addEventListener('change',shareUI);
 $('#addCar').onclick=()=>openCar();
@@ -944,7 +944,9 @@ $('#sCar').onsubmit=async e=>{e.preventDefault();
   if($('#cShared').value==='1'){ const tot=parseNum($('#cTotal').value), pp=parseInt($('#cParts').value,10); doc.shared=true; doc.total=isFinite(tot)?Math.round(tot*M):0; doc.parts=isFinite(pp)&&pp>1?pp:0; doc.partners=$('#cPartners').value.trim(); }
   const id=CV||('c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
   const isNew=!CV; closeSheets();
-  if(CPH){ if(phPut(id,CPH)) PH[id]=CPH; else { delete doc.photo; toast(tr('full')) } } else if(CPH===''&&old?.photo) phDel(id);
+  if(CPH===''&&old?.photo) phDel(id);
+  else if(doc.photo&&ORIG&&(CPH||JSON.stringify(old?.phPos||null)!==JSON.stringify(doc.phPos))){
+    try{ const cut=await bake(ORIG,doc.phPos); if(phPut(id,cut)&&phPut(id+'o',ORIG)){ PH[id]=cut; doc.photo=Date.now() } else { delete doc.photo; toast(tr('full')) } }catch(e){ toast(tr('phBad')) } }
   const bd=$('#cBuyD').value||today();
   const okC=await save('cars',id,doc,isNew?tr('carAdded'):tr('saved'));
   if(okC && !(isFinite(buy)&&buy>0) && !isNew){ for(const m of movesOf(m=>m.car===id&&m.type==='achat')) if(m.date!==bd){ const {id:mid,...rest}=m; await save('moves',mid,{...rest,date:bd}); } }
@@ -1056,8 +1058,19 @@ const NAT=window.CaisseNative||null;
 const PH={};
 function phGet(id){ try{ return NAT&&NAT.photo?(NAT.photo(id)||''):(localStorage.getItem('am31-ph-'+id)||'') }catch(e){ return '' } }
 function phPut(id,d){ try{ if(NAT&&NAT.savePhoto) return NAT.savePhoto(id,d); localStorage.setItem('am31-ph-'+id,d); return true }catch(e){ return false } }
-function phDel(id){ delete PH[id]; try{ if(NAT&&NAT.delPhoto) NAT.delPhoto(id); else localStorage.removeItem('am31-ph-'+id) }catch(e){} }
+function phDel(id){ delete PH[id]; try{ for(const k of [id,id+'o']){ if(NAT&&NAT.delPhoto) NAT.delPhoto(k); else localStorage.removeItem('am31-ph-'+k) } }catch(e){} }
 function phLoad(){ for(const [id,c] of Object.entries(STORE.cars||{})) if(c&&c.photo&&!PH[id]){ const d=phGet(id); if(d) PH[id]=d } }
+/* découpe la photo exactement comme le cadre (16:10) pour que la liste, la fiche et le plein écran montrent le même cadrage */
+async function bake(d,pos){
+  const im=await new Promise((ok,ko)=>{const i=new Image(); i.onload=()=>ok(i); i.onerror=ko; i.src=d});
+  const W=im.naturalWidth,H=im.naturalHeight,Fw=1024,Fh=640,[px,py,z]=pos,s0=Math.max(Fw/W,Fh/H);
+  const L=(Fw-W*s0)*px/100,T=(Fh-H*s0)*py/100,ox=Fw*px/100,oy=Fh*py/100;
+  const sx=((0-ox)/z+ox-L)/s0, sy=((0-oy)/z+oy-T)/s0, sw=Fw/z/s0, sh=Fh/z/s0;
+  const cv=document.createElement('canvas'); cv.width=Fw; cv.height=Fh;
+  cv.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,Fw,Fh);
+  let o=cv.toDataURL('image/webp',0.75); if(!o.startsWith('data:image/webp')) o=cv.toDataURL('image/jpeg',0.78);
+  return o;
+}
 async function shrink(file){
   let src; try{ src=await createImageBitmap(file,{imageOrientation:'from-image'}) }catch(e){ src=await new Promise((ok,ko)=>{const i=new Image(); i.onload=()=>ok(i); i.onerror=ko; i.src=URL.createObjectURL(file)}) }
   const W=src.width||src.naturalWidth, H=src.height||src.naturalHeight, k=Math.min(1,1024/Math.max(W,H));
