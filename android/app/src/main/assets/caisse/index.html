@@ -110,6 +110,8 @@ h2{font-size:19px;font-weight:600;letter-spacing:-.02em;margin:0}
 .pic svg{width:62px}
 .pic.ph{background:var(--soft);overflow:hidden}.pic.ph img{width:100%;height:100%;object-fit:cover;display:block}
 .lead .pic.ph{width:100%;height:auto;aspect-ratio:16/10;max-height:240px;border-radius:20px}
+.phv{position:fixed;inset:0;z-index:200;background:#000;display:flex;align-items:center;justify-content:center;touch-action:pinch-zoom}.phv[hidden]{display:none}.phv img{max-width:100%;max-height:100%;object-fit:contain}.phv button{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center}.phv button svg{width:22px;height:22px;stroke:#fff;stroke-width:2;fill:none}
+.lead .pic.ph{cursor:zoom-in}
 .phfr{position:relative;width:100%;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:var(--soft);touch-action:none;cursor:grab;margin-top:12px}.phfr img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none}.phfr .tip{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:5px 10px;border-radius:99px;white-space:nowrap;pointer-events:none}.phz{display:flex;align-items:center;gap:10px;padding:10px 2px 4px}.phz input{flex:1;accent-color:var(--y)}
 .phf{display:flex;align-items:center;gap:12px;padding:10px 0}.phf .pv{width:76px;height:58px;border-radius:14px;background:var(--soft);overflow:hidden;flex:none;display:grid;place-items:center;color:var(--mu);font-size:22px}.phf .pv img{width:100%;height:100%;object-fit:cover}.phf .bt{display:flex;gap:8px;flex-wrap:wrap}.phf button{min-height:44px;padding:0 14px;border-radius:12px;background:var(--soft);color:inherit;font-weight:600}
 .car .n{flex:1;font-weight:600;line-height:1.25}.car .n small{display:block;font-weight:400;margin-top:2px;display:flex;flex-wrap:wrap;gap:3px 6px;align-items:center}
@@ -381,6 +383,7 @@ nav a[aria-current=page]{color:var(--ink);font-weight:600}nav a[aria-current=pag
   <div class="hd"><span id="hiT" data-i="histT">Historique</span><button class="ib" type="button" data-close aria-label="Fermer" data-ia="close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="bd"><p class="mu" data-i="histHelp" style="margin:8px 2px 4px">Chaque ajout, modification ou suppression faite dans l’app, avec la date et l’heure.</p><div id="hiList"></div></div>
 </div>
+<div class="phv" id="phView" hidden role="dialog" aria-label="Photo"><img alt="" id="phViewImg"><button type="button" id="phViewX" aria-label="Fermer" data-ia="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script>
@@ -910,6 +913,12 @@ let CPOS=[50,50,1];
 function phApply(){ const st=phSt(CPOS); $('#cPhImg').setAttribute('style',st); const pv=$('#cPhPv img'); if(pv) pv.setAttribute('style',st); $('#cPhZ').value=CPOS[2]; }
 function phUI(d){ $('#cPhPv').innerHTML=d?'<img alt="" src="'+d+'">':'＋'; $('#cPhCrop').hidden=!d; if(d) $('#cPhImg').src=d; phApply(); $('#cPhBtn').textContent=tr(d?'phChange':'phPick'); $('#cPhDel').hidden=!d; }
 $('#cPhBtn').onclick=()=>$('#cPhFile').click();
+/* photo en plein écran : toucher la photo de la fiche */
+function phOpen(d){ $('#phViewImg').src=d; $('#phView').hidden=false; try{history.pushState({ph:1},'')}catch(e){} }
+function phClose(){ if($('#phView').hidden) return; $('#phView').hidden=true; $('#phViewImg').removeAttribute('src'); }
+$('#phView').onclick=()=>{ if(history.state&&history.state.ph) history.back(); else phClose(); };
+addEventListener('popstate',()=>{ if(!(history.state&&history.state.ph)) phClose(); });
+$('#cvPic').addEventListener('click',()=>{ const c=S.cars.get(S.openId); if(c&&c.photo&&PH[c.id]) phOpen(PH[c.id]); });
 (()=>{ const fr=$('#cPhFr'); let st=null;
   fr.addEventListener('pointerdown',e=>{ st={x:e.clientX,y:e.clientY,p:[...CPOS]}; fr.setPointerCapture(e.pointerId); fr.style.cursor='grabbing'; });
   fr.addEventListener('pointermove',e=>{ if(!st) return; const r=fr.getBoundingClientRect(), k=150/CPOS[2];
