@@ -110,6 +110,7 @@ h2{font-size:19px;font-weight:600;letter-spacing:-.02em;margin:0}
 .pic svg{width:62px}
 .pic.ph{background:var(--soft);overflow:hidden}.pic.ph img{width:100%;height:100%;object-fit:cover;display:block}
 .lead .pic.ph{width:100%;height:auto;aspect-ratio:16/10;max-height:240px;border-radius:20px}
+.phfr{position:relative;width:100%;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:var(--soft);touch-action:none;cursor:grab;margin-top:12px}.phfr img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none}.phfr .tip{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:5px 10px;border-radius:99px;white-space:nowrap;pointer-events:none}.phz{display:flex;align-items:center;gap:10px;padding:10px 2px 4px}.phz input{flex:1;accent-color:var(--y)}
 .phf{display:flex;align-items:center;gap:12px;padding:10px 0}.phf .pv{width:76px;height:58px;border-radius:14px;background:var(--soft);overflow:hidden;flex:none;display:grid;place-items:center;color:var(--mu);font-size:22px}.phf .pv img{width:100%;height:100%;object-fit:cover}.phf .bt{display:flex;gap:8px;flex-wrap:wrap}.phf button{min-height:44px;padding:0 14px;border-radius:12px;background:var(--soft);color:inherit;font-weight:600}
 .car .n{flex:1;font-weight:600;line-height:1.25}.car .n small{display:block;font-weight:400;margin-top:2px;display:flex;flex-wrap:wrap;gap:3px 6px;align-items:center}
 .car .m{text-align:end;font-weight:600;font-size:20px;letter-spacing:-.03em;white-space:nowrap;line-height:1.2}.car .m small{display:block;font-weight:400}
@@ -281,7 +282,7 @@ nav a[aria-current=page]{color:var(--ink);font-weight:600}nav a[aria-current=pag
   <div class="hd"><span id="cTitle"></span><button class="ib" type="button" data-close aria-label="Fermer" data-ia="close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="bd">
     <input class="ti" id="cName" autocomplete="off" aria-label="Voiture" data-ia="carL" placeholder="Kia Picanto">
-    <div class="crd"><div class="phf"><span class="pv" id="cPhPv" aria-hidden="true">＋</span><div class="bt"><button type="button" id="cPhBtn" data-i="phPick">Ajouter une photo</button><button type="button" id="cPhDel" data-i="phDel" hidden>Retirer</button></div><input type="file" id="cPhFile" accept="image/*" hidden></div></div>
+    <div class="crd"><div class="phf"><span class="pv" id="cPhPv" aria-hidden="true">＋</span><div class="bt"><button type="button" id="cPhBtn" data-i="phPick">Ajouter une photo</button><button type="button" id="cPhDel" data-i="phDel" hidden>Retirer</button></div><input type="file" id="cPhFile" accept="image/*" hidden></div><div id="cPhCrop" hidden><div class="phfr" id="cPhFr"><img alt="" id="cPhImg"><span class="tip" data-i="phTip">Glisse pour cadrer</span></div><label class="phz"><span aria-hidden="true">−</span><input type="range" id="cPhZ" min="1" max="3" step="0.05" value="1" aria-label="Zoom" data-ia="phZoom"><span aria-hidden="true">+</span></label></div></div>
     <div class="crd">
     <label class="f"><span data-i="yearL">Année</span><input id="cYear" inputmode="numeric" placeholder="2013"></label>
     <label class="f"><span data-i="kmL">Kilométrage</span><input id="cKm" inputmode="numeric" placeholder="375000"></label>
@@ -457,10 +458,10 @@ ar:{setT:'الإعدادات',capL:'رأس المال',toCount:'للعدّ',coun
  adjBtn:'تصحيح الصندوق',adjT:'تصحيح الصندوق',adjHelp:'احسب النقود التي لديك فعلاً اليوم. التطبيق يضبط الرصيد الأولي ليكون الصندوق صحيحاً.',adjL:'النقود اليوم (مليون)',adjInfo:x=>'الرصيد الأولي المحسوب: '+x,negNote:'الصندوق سالب: ينقص الرصيد الأولي. اضغط «تصحيح».',
  upToDate:n=>'في هذا الهاتف · '+n+' عملية',backupH:'النسخ الاحتياطي',bkExp:'تصدير',bkImp:'استيراد',bkNever:'حساباتك محفوظة في هذا الهاتف. صدّر نسخة احتياطية كل أسبوع (واتساب، درايف…) حتى لا تضيع.',bkLast:d=>'آخر نسخة احتياطية: '+d+'. أعد نسخة كل أسبوع.',bkDone:'تم إنشاء النسخة',bkBad:'ملف نسخة غير صالح',bkImported:n=>'تم استيراد '+n+' عنصر',loading:'جارٍ التحميل…',offline:'غير متصل',slow:'الحسابات لا تستجيب بعد. تحقق من الاتصال؛ ستظهر فور وصولها.',signIn:'افتح هذه الصفحة وأنت متصل بحسابك في Claude لرؤية حساباتك وحفظها.',lost:'انقطع الاتصال بالحسابات. أعد التحميل لاحقاً.',langA:'Français',themeA:'الوضع الفاتح / الداكن',loc:'ar-DZ-u-nu-latn'}
 };
-Object.assign(I18N.fr,{phPick:'Ajouter une photo',phChange:'Changer la photo',phDel:'Retirer',phBad:'Photo illisible',appSub:'Mon business',histT:'Historique',histHelp:'Chaque ajout, modification ou suppression faite dans l’app, avec la date et l’heure.',histEmpty:'Rien pour l’instant. Les prochaines actions apparaîtront ici.',histN:n=>n+' action'+(n>1?'s':'')+' enregistrée'+(n>1?'s':''),histMore:'Voir plus',
+Object.assign(I18N.fr,{phTip:'Glisse pour cadrer',phZoom:'Zoom',phPick:'Ajouter une photo',phChange:'Changer la photo',phDel:'Retirer',phBad:'Photo illisible',appSub:'Mon business',histT:'Historique',histHelp:'Chaque ajout, modification ou suppression faite dans l’app, avec la date et l’heure.',histEmpty:'Rien pour l’instant. Les prochaines actions apparaîtront ici.',histN:n=>n+' action'+(n>1?'s':'')+' enregistrée'+(n>1?'s':''),histMore:'Voir plus',
  hAdd:'Ajouté',hEdit:'Modifié',hDel:'Supprimé',hCar:'Voiture',hPer:'Personne',hImp:'Sauvegarde importée',hExp:'Sauvegarde exportée',hSal:'Réglage du salaire automatique',hCount:'Caisse comptée',hAuto:'automatique',hItems:n=>n+' éléments',
  fAmt:'montant',fDate:'date',fNote:'détail',fCar:'voiture',fPer:'personne',fType:'type',fName:'nom',fAsk:'prix affiché',fYear:'année',fKm:'km',fRent:'location',fTotal:'prix total',fParts:'parts',fPartners:'associés',fOn:'activé',fPhoto:'photo',fDay:'jour',on:'oui',off:'non'});
-Object.assign(I18N.ar,{phPick:'إضافة صورة',phChange:'تغيير الصورة',phDel:'حذف',phBad:'صورة غير صالحة',appSub:'أعمالي',histT:'السجلّ',histHelp:'كل إضافة أو تعديل أو حذف داخل التطبيق، مع التاريخ والساعة.',histEmpty:'لا شيء حالياً. ستظهر العمليات القادمة هنا.',histN:n=>n+' عملية مسجّلة',histMore:'عرض المزيد',
+Object.assign(I18N.ar,{phTip:'اسحب لضبط الإطار',phZoom:'تكبير',phPick:'إضافة صورة',phChange:'تغيير الصورة',phDel:'حذف',phBad:'صورة غير صالحة',appSub:'أعمالي',histT:'السجلّ',histHelp:'كل إضافة أو تعديل أو حذف داخل التطبيق، مع التاريخ والساعة.',histEmpty:'لا شيء حالياً. ستظهر العمليات القادمة هنا.',histN:n=>n+' عملية مسجّلة',histMore:'عرض المزيد',
  hAdd:'إضافة',hEdit:'تعديل',hDel:'حذف',hCar:'سيارة',hPer:'شخص',hImp:'استيراد نسخة احتياطية',hExp:'تصدير نسخة احتياطية',hSal:'إعداد الراتب التلقائي',hCount:'عدّ الصندوق',hAuto:'تلقائي',hItems:n=>n+' عنصر',
  fAmt:'المبلغ',fDate:'التاريخ',fNote:'التفاصيل',fCar:'السيارة',fPer:'الشخص',fType:'النوع',fName:'الاسم',fAsk:'السعر المعروض',fYear:'السنة',fKm:'كم',fRent:'الكراء',fTotal:'السعر الإجمالي',fParts:'الحصص',fPartners:'الشركاء',fOn:'مفعّل',fPhoto:'الصورة',fDay:'اليوم',on:'نعم',off:'لا'});
 const tr=(k,...a)=>{let v=I18N[S.lang][k]; if(v===undefined) v=I18N.fr[k]; return typeof v==='function'?v(...a):v};
@@ -483,7 +484,8 @@ const QUICK=[['vente','qVente','pos'],['location','qLoc','pos'],['depense','qDep
 const TINT=['#3563E9','#E0533D','#1E9E6A','#8B5CF6','#E08A00','#0E97B5','#64748B'];
 const tint=id=>{let n=0; for(const ch of String(id)) n=(n*31+ch.charCodeAt(0))>>>0; return TINT[n%TINT.length]};
 const VAN=/master|doblo|kangoo|berlingo|partner|trafic|transit|ducato|jumper|boxer|expert|caddy|sprinter|express|scudo|h1|hiace/i;
-const pic=c=>(c.photo&&PH[c.id])?'<span class="pic ph"><img alt="" src="'+PH[c.id]+'"></span>':'<span class="pic" style="--c:'+tint(c.id)+'"><svg viewBox="0 0 96 46" aria-hidden="true"><use href="#p-'+(VAN.test(c.name)?'van':'hatch')+'"/></svg></span>';
+const phSt=p=>{p=Array.isArray(p)?p:[50,50,1]; return 'object-position:'+p[0]+'% '+p[1]+'%;transform:scale('+p[2]+');transform-origin:'+p[0]+'% '+p[1]+'%'};
+const pic=c=>(c.photo&&PH[c.id])?'<span class="pic ph"><img alt="" style="'+phSt(c.phPos)+'" src="'+PH[c.id]+'"></span>':'<span class="pic" style="--c:'+tint(c.id)+'"><svg viewBox="0 0 96 46" aria-hidden="true"><use href="#p-'+(VAN.test(c.name)?'van':'hatch')+'"/></svg></span>';
 const ava=p=>'<span class="av" style="--c:'+tint(p.id)+'">'+esc((p.name||'?').slice(0,1).toUpperCase())+'</span>';
 const dirOf=t=>DIRS.find(d=>d[2].includes(t))[0];
 const opts=(list,attr,cur)=>list.map(([k,l])=>'<button type="button" data-'+attr+'="'+esc(k)+'" aria-pressed="'+(k===cur)+'">'+esc(l)+'</button>').join('');
@@ -895,7 +897,7 @@ function openCar(id){
   if(c){ const ach=movesOf(m=>m.car===c.id&&m.type==='achat'); const tot=ach.reduce((a,m)=>a+m.amt,0);
     if(tot) $('#cBuy').value=String(Math.round(tot/M*100)/100).replace('.',',');
     const d=ach.map(m=>m.date).filter(Boolean).sort()[0]; if(d) $('#cBuyD').value=d; }
-  CPH=undefined; phUI(c&&c.photo?PH[c.id]:'');
+  CPH=undefined; CPOS=Array.isArray(c?.phPos)?[...c.phPos]:[50,50,1]; phUI(c&&c.photo?PH[c.id]:'');
   $('#cBuyF').hidden=false; $('#cBuyDF').hidden=false;
   $('#cRent').value=c?.rent?'1':'0'; $('#cNote').value=c?.note||'';
   $('#cShared').value=c?.shared?'1':'0'; $('#cTotal').value=c?.total?String(c.total/M).replace('.',','):''; $('#cParts').value=c?.parts||''; $('#cPartners').value=c?.partners||'';
@@ -904,11 +906,21 @@ function openCar(id){
   openSheet('sCar'); setTimeout(()=>{try{if(!CV) $('#cName').focus({preventScroll:true})}catch(e){}},260);
 }
 let CPH; // undefined = inchangée, '' = retirée, data: = nouvelle
-function phUI(d){ $('#cPhPv').innerHTML=d?'<img alt="" src="'+d+'">':'＋'; $('#cPhBtn').textContent=tr(d?'phChange':'phPick'); $('#cPhDel').hidden=!d; }
+let CPOS=[50,50,1];
+function phApply(){ const st=phSt(CPOS); $('#cPhImg').setAttribute('style',st); const pv=$('#cPhPv img'); if(pv) pv.setAttribute('style',st); $('#cPhZ').value=CPOS[2]; }
+function phUI(d){ $('#cPhPv').innerHTML=d?'<img alt="" src="'+d+'">':'＋'; $('#cPhCrop').hidden=!d; if(d) $('#cPhImg').src=d; phApply(); $('#cPhBtn').textContent=tr(d?'phChange':'phPick'); $('#cPhDel').hidden=!d; }
 $('#cPhBtn').onclick=()=>$('#cPhFile').click();
+(()=>{ const fr=$('#cPhFr'); let st=null;
+  fr.addEventListener('pointerdown',e=>{ st={x:e.clientX,y:e.clientY,p:[...CPOS]}; fr.setPointerCapture(e.pointerId); fr.style.cursor='grabbing'; });
+  fr.addEventListener('pointermove',e=>{ if(!st) return; const r=fr.getBoundingClientRect(), k=150/CPOS[2];
+    const cl=v=>Math.max(0,Math.min(100,Math.round(v*10)/10));
+    CPOS[0]=cl(st.p[0]-(e.clientX-st.x)/r.width*k); CPOS[1]=cl(st.p[1]-(e.clientY-st.y)/r.height*k); phApply(); });
+  const end=()=>{ st=null; fr.style.cursor=''; }; fr.addEventListener('pointerup',end); fr.addEventListener('pointercancel',end);
+  $('#cPhZ').addEventListener('input',e=>{ CPOS[2]=+e.target.value; phApply(); });
+})();
 $('#cPhDel').onclick=()=>{ CPH=''; phUI(''); };
 $('#cPhFile').onchange=async e=>{ const f=e.target.files&&e.target.files[0]; e.target.value=''; if(!f) return;
-  try{ CPH=await shrink(f); phUI(CPH) }catch(err){ toast(tr('phBad')) } };
+  try{ CPH=await shrink(f); CPOS=[50,50,1]; phUI(CPH) }catch(err){ toast(tr('phBad')) } };
 function shareUI(){const on=$('#cShared').value==='1'; $('#cShareF').hidden=!on; $('#cPartnersF').hidden=!on; $('#cBuyF').querySelector('span').textContent=on?tr('myShareL'):tr('buyL');}
 $('#cShared').addEventListener('change',shareUI);
 $('#addCar').onclick=()=>openCar();
@@ -919,6 +931,7 @@ $('#sCar').onsubmit=async e=>{e.preventDefault();
   const doc={name,year:$('#cYear').value.trim(),km:$('#cKm').value.trim(),ask:isFinite(ask)?Math.round(ask*M):0,rent:$('#cRent').value==='1',note:$('#cNote').value.trim(),buyDate:$('#cBuyD').value||old?.buyDate||today(),created:old?.created||Date.now()};
   if(CPH===undefined){ if(old?.photo) doc.photo=old.photo }
   else if(CPH){ doc.photo=Date.now() }
+  if(doc.photo) doc.phPos=[...CPOS];
   if($('#cShared').value==='1'){ const tot=parseNum($('#cTotal').value), pp=parseInt($('#cParts').value,10); doc.shared=true; doc.total=isFinite(tot)?Math.round(tot*M):0; doc.parts=isFinite(pp)&&pp>1?pp:0; doc.partners=$('#cPartners').value.trim(); }
   const id=CV||('c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
   const isNew=!CV; closeSheets();
