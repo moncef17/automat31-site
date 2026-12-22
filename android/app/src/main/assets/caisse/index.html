@@ -521,6 +521,7 @@ function carStats(id){
     else if(m.type==='location') rent+=m.amt;
     else if(m.type==='part') part+=m.amt;
   }
+  if(!buyDate){const c=S.cars.get(id); if(c&&c.buyDate) buyDate=c.buyDate;}
   const sold=sale>0;
   const end=sold?saleDate:today();
   const days=buyDate&&end?Math.max(0,Math.round((pdate(end)-pdate(buyDate))/864e5)):null;
@@ -886,7 +887,7 @@ function openCar(id){
   const c=id?S.cars.get(id):null; CV=c?c.id:null;
   $('#cTitle').textContent=c?tr('editCar'):tr('newCar');
   $('#cName').value=c?.name||''; $('#cYear').value=c?.year||''; $('#cKm').value=c?.km||'';
-  $('#cAsk').value=c?.ask?String(c.ask/M).replace('.',','):''; $('#cBuy').value=''; $('#cBuyD').value=today();
+  $('#cAsk').value=c?.ask?String(c.ask/M).replace('.',','):''; $('#cBuy').value=''; $('#cBuyD').value=c?.buyDate||today();
   if(c){ const ach=movesOf(m=>m.car===c.id&&m.type==='achat'); const tot=ach.reduce((a,m)=>a+m.amt,0);
     if(tot) $('#cBuy').value=String(Math.round(tot/M*100)/100).replace('.',',');
     const d=ach.map(m=>m.date).filter(Boolean).sort()[0]; if(d) $('#cBuyD').value=d; }
@@ -904,12 +905,14 @@ $('#sCar').onsubmit=async e=>{e.preventDefault();
   const name=$('#cName').value.trim(); if(!name){toast(tr('carName'));return}
   const ask=parseNum($('#cAsk').value), buy=parseNum($('#cBuy').value);
   const old=CV?S.cars.get(CV):null;
-  const doc={name,year:$('#cYear').value.trim(),km:$('#cKm').value.trim(),ask:isFinite(ask)?Math.round(ask*M):0,rent:$('#cRent').value==='1',note:$('#cNote').value.trim(),created:old?.created||Date.now()};
+  const doc={name,year:$('#cYear').value.trim(),km:$('#cKm').value.trim(),ask:isFinite(ask)?Math.round(ask*M):0,rent:$('#cRent').value==='1',note:$('#cNote').value.trim(),buyDate:$('#cBuyD').value||old?.buyDate||today(),created:old?.created||Date.now()};
   if($('#cShared').value==='1'){ const tot=parseNum($('#cTotal').value), pp=parseInt($('#cParts').value,10); doc.shared=true; doc.total=isFinite(tot)?Math.round(tot*M):0; doc.parts=isFinite(pp)&&pp>1?pp:0; doc.partners=$('#cPartners').value.trim(); }
   const id=CV||('c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
   const isNew=!CV; closeSheets();
   const bd=$('#cBuyD').value||today();
-  if(await save('cars',id,doc,isNew?tr('carAdded'):tr('saved')) && isFinite(buy) && buy>0){
+  const okC=await save('cars',id,doc,isNew?tr('carAdded'):tr('saved'));
+  if(okC && !(isFinite(buy)&&buy>0) && !isNew){ for(const m of movesOf(m=>m.car===id&&m.type==='achat')) if(m.date!==bd){ const {id:mid,...rest}=m; await save('moves',mid,{...rest,date:bd}); } }
+  if(okC && isFinite(buy) && buy>0){
     const amt=Math.round(buy*M), ach=isNew?[]:movesOf(m=>m.car===id&&m.type==='achat');
     if(!ach.length) await save('moves','m'+Date.now().toString(36)+'a',{type:'achat',amt,cur:'DA',date:bd,note:'',car:id,per:'',created:Date.now()});
     else if(ach.length===1&&(ach[0].amt!==amt||ach[0].date!==bd)){ const {id:mid,...rest}=ach[0]; await save('moves',mid,{...rest,amt,date:bd}); }
@@ -1052,7 +1055,7 @@ bkInfo();
 
 /* ---- écran Historique ---- */
 const HF={moves:[['type','fType'],['amt','fAmt'],['date','fDate'],['car','fCar'],['per','fPer'],['note','fNote']],
-  cars:[['name','fName'],['year','fYear'],['km','fKm'],['ask','fAsk'],['rent','fRent'],['total','fTotal'],['parts','fParts'],['partners','fPartners'],['note','fNote']],
+  cars:[['name','fName'],['buyDate','fDate'],['year','fYear'],['km','fKm'],['ask','fAsk'],['rent','fRent'],['total','fTotal'],['parts','fParts'],['partners','fPartners'],['note','fNote']],
   people:[['name','fName'],['note','fNote']]};
 let hiN=100;
 function hVal(c,k,v){ if(v==null||v==='') return '—';
