@@ -108,6 +108,9 @@ h2{font-size:19px;font-weight:600;letter-spacing:-.02em;margin:0}
 .car .a{display:flex;align-items:center;gap:13px}
 .pic{width:76px;height:58px;border-radius:16px;display:grid;place-items:center;flex:none;background:var(--soft);background:color-mix(in srgb,var(--c) 15%,var(--card))}
 .pic svg{width:62px}
+.pic.ph{background:var(--soft);overflow:hidden}.pic.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.lead .pic.ph{width:100%;height:auto;aspect-ratio:16/10;max-height:240px;border-radius:20px}
+.phf{display:flex;align-items:center;gap:12px;padding:10px 0}.phf .pv{width:76px;height:58px;border-radius:14px;background:var(--soft);overflow:hidden;flex:none;display:grid;place-items:center;color:var(--mu);font-size:22px}.phf .pv img{width:100%;height:100%;object-fit:cover}.phf .bt{display:flex;gap:8px;flex-wrap:wrap}.phf button{min-height:44px;padding:0 14px;border-radius:12px;background:var(--soft);color:inherit;font-weight:600}
 .car .n{flex:1;font-weight:600;line-height:1.25}.car .n small{display:block;font-weight:400;margin-top:2px;display:flex;flex-wrap:wrap;gap:3px 6px;align-items:center}
 .car .m{text-align:end;font-weight:600;font-size:20px;letter-spacing:-.03em;white-space:nowrap;line-height:1.2}.car .m small{display:block;font-weight:400}
 .tags{display:inline-block;background:var(--yb);color:var(--yt);font-size:13px;font-weight:500;border-radius:8px;padding:1px 7px}
@@ -278,6 +281,7 @@ nav a[aria-current=page]{color:var(--ink);font-weight:600}nav a[aria-current=pag
   <div class="hd"><span id="cTitle"></span><button class="ib" type="button" data-close aria-label="Fermer" data-ia="close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="bd">
     <input class="ti" id="cName" autocomplete="off" aria-label="Voiture" data-ia="carL" placeholder="Kia Picanto">
+    <div class="crd"><div class="phf"><span class="pv" id="cPhPv" aria-hidden="true">＋</span><div class="bt"><button type="button" id="cPhBtn" data-i="phPick">Ajouter une photo</button><button type="button" id="cPhDel" data-i="phDel" hidden>Retirer</button></div><input type="file" id="cPhFile" accept="image/*" hidden></div></div>
     <div class="crd">
     <label class="f"><span data-i="yearL">Année</span><input id="cYear" inputmode="numeric" placeholder="2013"></label>
     <label class="f"><span data-i="kmL">Kilométrage</span><input id="cKm" inputmode="numeric" placeholder="375000"></label>
@@ -453,12 +457,12 @@ ar:{setT:'الإعدادات',capL:'رأس المال',toCount:'للعدّ',coun
  adjBtn:'تصحيح الصندوق',adjT:'تصحيح الصندوق',adjHelp:'احسب النقود التي لديك فعلاً اليوم. التطبيق يضبط الرصيد الأولي ليكون الصندوق صحيحاً.',adjL:'النقود اليوم (مليون)',adjInfo:x=>'الرصيد الأولي المحسوب: '+x,negNote:'الصندوق سالب: ينقص الرصيد الأولي. اضغط «تصحيح».',
  upToDate:n=>'في هذا الهاتف · '+n+' عملية',backupH:'النسخ الاحتياطي',bkExp:'تصدير',bkImp:'استيراد',bkNever:'حساباتك محفوظة في هذا الهاتف. صدّر نسخة احتياطية كل أسبوع (واتساب، درايف…) حتى لا تضيع.',bkLast:d=>'آخر نسخة احتياطية: '+d+'. أعد نسخة كل أسبوع.',bkDone:'تم إنشاء النسخة',bkBad:'ملف نسخة غير صالح',bkImported:n=>'تم استيراد '+n+' عنصر',loading:'جارٍ التحميل…',offline:'غير متصل',slow:'الحسابات لا تستجيب بعد. تحقق من الاتصال؛ ستظهر فور وصولها.',signIn:'افتح هذه الصفحة وأنت متصل بحسابك في Claude لرؤية حساباتك وحفظها.',lost:'انقطع الاتصال بالحسابات. أعد التحميل لاحقاً.',langA:'Français',themeA:'الوضع الفاتح / الداكن',loc:'ar-DZ-u-nu-latn'}
 };
-Object.assign(I18N.fr,{appSub:'Mon business',histT:'Historique',histHelp:'Chaque ajout, modification ou suppression faite dans l’app, avec la date et l’heure.',histEmpty:'Rien pour l’instant. Les prochaines actions apparaîtront ici.',histN:n=>n+' action'+(n>1?'s':'')+' enregistrée'+(n>1?'s':''),histMore:'Voir plus',
+Object.assign(I18N.fr,{phPick:'Ajouter une photo',phChange:'Changer la photo',phDel:'Retirer',phBad:'Photo illisible',appSub:'Mon business',histT:'Historique',histHelp:'Chaque ajout, modification ou suppression faite dans l’app, avec la date et l’heure.',histEmpty:'Rien pour l’instant. Les prochaines actions apparaîtront ici.',histN:n=>n+' action'+(n>1?'s':'')+' enregistrée'+(n>1?'s':''),histMore:'Voir plus',
  hAdd:'Ajouté',hEdit:'Modifié',hDel:'Supprimé',hCar:'Voiture',hPer:'Personne',hImp:'Sauvegarde importée',hExp:'Sauvegarde exportée',hSal:'Réglage du salaire automatique',hCount:'Caisse comptée',hAuto:'automatique',hItems:n=>n+' éléments',
- fAmt:'montant',fDate:'date',fNote:'détail',fCar:'voiture',fPer:'personne',fType:'type',fName:'nom',fAsk:'prix affiché',fYear:'année',fKm:'km',fRent:'location',fTotal:'prix total',fParts:'parts',fPartners:'associés',fOn:'activé',fDay:'jour',on:'oui',off:'non'});
-Object.assign(I18N.ar,{appSub:'أعمالي',histT:'السجلّ',histHelp:'كل إضافة أو تعديل أو حذف داخل التطبيق، مع التاريخ والساعة.',histEmpty:'لا شيء حالياً. ستظهر العمليات القادمة هنا.',histN:n=>n+' عملية مسجّلة',histMore:'عرض المزيد',
+ fAmt:'montant',fDate:'date',fNote:'détail',fCar:'voiture',fPer:'personne',fType:'type',fName:'nom',fAsk:'prix affiché',fYear:'année',fKm:'km',fRent:'location',fTotal:'prix total',fParts:'parts',fPartners:'associés',fOn:'activé',fPhoto:'photo',fDay:'jour',on:'oui',off:'non'});
+Object.assign(I18N.ar,{phPick:'إضافة صورة',phChange:'تغيير الصورة',phDel:'حذف',phBad:'صورة غير صالحة',appSub:'أعمالي',histT:'السجلّ',histHelp:'كل إضافة أو تعديل أو حذف داخل التطبيق، مع التاريخ والساعة.',histEmpty:'لا شيء حالياً. ستظهر العمليات القادمة هنا.',histN:n=>n+' عملية مسجّلة',histMore:'عرض المزيد',
  hAdd:'إضافة',hEdit:'تعديل',hDel:'حذف',hCar:'سيارة',hPer:'شخص',hImp:'استيراد نسخة احتياطية',hExp:'تصدير نسخة احتياطية',hSal:'إعداد الراتب التلقائي',hCount:'عدّ الصندوق',hAuto:'تلقائي',hItems:n=>n+' عنصر',
- fAmt:'المبلغ',fDate:'التاريخ',fNote:'التفاصيل',fCar:'السيارة',fPer:'الشخص',fType:'النوع',fName:'الاسم',fAsk:'السعر المعروض',fYear:'السنة',fKm:'كم',fRent:'الكراء',fTotal:'السعر الإجمالي',fParts:'الحصص',fPartners:'الشركاء',fOn:'مفعّل',fDay:'اليوم',on:'نعم',off:'لا'});
+ fAmt:'المبلغ',fDate:'التاريخ',fNote:'التفاصيل',fCar:'السيارة',fPer:'الشخص',fType:'النوع',fName:'الاسم',fAsk:'السعر المعروض',fYear:'السنة',fKm:'كم',fRent:'الكراء',fTotal:'السعر الإجمالي',fParts:'الحصص',fPartners:'الشركاء',fOn:'مفعّل',fPhoto:'الصورة',fDay:'اليوم',on:'نعم',off:'لا'});
 const tr=(k,...a)=>{let v=I18N[S.lang][k]; if(v===undefined) v=I18N.fr[k]; return typeof v==='function'?v(...a):v};
 const iso=x=>S.lang==='ar'?'\u2066'+x+'\u2069':x;
 var applyLang=function(){
@@ -479,7 +483,7 @@ const QUICK=[['vente','qVente','pos'],['location','qLoc','pos'],['depense','qDep
 const TINT=['#3563E9','#E0533D','#1E9E6A','#8B5CF6','#E08A00','#0E97B5','#64748B'];
 const tint=id=>{let n=0; for(const ch of String(id)) n=(n*31+ch.charCodeAt(0))>>>0; return TINT[n%TINT.length]};
 const VAN=/master|doblo|kangoo|berlingo|partner|trafic|transit|ducato|jumper|boxer|expert|caddy|sprinter|express|scudo|h1|hiace/i;
-const pic=c=>'<span class="pic" style="--c:'+tint(c.id)+'"><svg viewBox="0 0 96 46" aria-hidden="true"><use href="#p-'+(VAN.test(c.name)?'van':'hatch')+'"/></svg></span>';
+const pic=c=>(c.photo&&PH[c.id])?'<span class="pic ph"><img alt="" src="'+PH[c.id]+'"></span>':'<span class="pic" style="--c:'+tint(c.id)+'"><svg viewBox="0 0 96 46" aria-hidden="true"><use href="#p-'+(VAN.test(c.name)?'van':'hatch')+'"/></svg></span>';
 const ava=p=>'<span class="av" style="--c:'+tint(p.id)+'">'+esc((p.name||'?').slice(0,1).toUpperCase())+'</span>';
 const dirOf=t=>DIRS.find(d=>d[2].includes(t))[0];
 const opts=(list,attr,cur)=>list.map(([k,l])=>'<button type="button" data-'+attr+'="'+esc(k)+'" aria-pressed="'+(k===cur)+'">'+esc(l)+'</button>').join('');
@@ -891,6 +895,7 @@ function openCar(id){
   if(c){ const ach=movesOf(m=>m.car===c.id&&m.type==='achat'); const tot=ach.reduce((a,m)=>a+m.amt,0);
     if(tot) $('#cBuy').value=String(Math.round(tot/M*100)/100).replace('.',',');
     const d=ach.map(m=>m.date).filter(Boolean).sort()[0]; if(d) $('#cBuyD').value=d; }
+  CPH=undefined; phUI(c&&c.photo?PH[c.id]:'');
   $('#cBuyF').hidden=false; $('#cBuyDF').hidden=false;
   $('#cRent').value=c?.rent?'1':'0'; $('#cNote').value=c?.note||'';
   $('#cShared').value=c?.shared?'1':'0'; $('#cTotal').value=c?.total?String(c.total/M).replace('.',','):''; $('#cParts').value=c?.parts||''; $('#cPartners').value=c?.partners||'';
@@ -898,6 +903,12 @@ function openCar(id){
   $('#cDel').hidden=!c; $('#cDel').textContent=tr('del'); $('#cDel').dataset.arm='';
   openSheet('sCar'); setTimeout(()=>{try{if(!CV) $('#cName').focus({preventScroll:true})}catch(e){}},260);
 }
+let CPH; // undefined = inchangée, '' = retirée, data: = nouvelle
+function phUI(d){ $('#cPhPv').innerHTML=d?'<img alt="" src="'+d+'">':'＋'; $('#cPhBtn').textContent=tr(d?'phChange':'phPick'); $('#cPhDel').hidden=!d; }
+$('#cPhBtn').onclick=()=>$('#cPhFile').click();
+$('#cPhDel').onclick=()=>{ CPH=''; phUI(''); };
+$('#cPhFile').onchange=async e=>{ const f=e.target.files&&e.target.files[0]; e.target.value=''; if(!f) return;
+  try{ CPH=await shrink(f); phUI(CPH) }catch(err){ toast(tr('phBad')) } };
 function shareUI(){const on=$('#cShared').value==='1'; $('#cShareF').hidden=!on; $('#cPartnersF').hidden=!on; $('#cBuyF').querySelector('span').textContent=on?tr('myShareL'):tr('buyL');}
 $('#cShared').addEventListener('change',shareUI);
 $('#addCar').onclick=()=>openCar();
@@ -906,9 +917,12 @@ $('#sCar').onsubmit=async e=>{e.preventDefault();
   const ask=parseNum($('#cAsk').value), buy=parseNum($('#cBuy').value);
   const old=CV?S.cars.get(CV):null;
   const doc={name,year:$('#cYear').value.trim(),km:$('#cKm').value.trim(),ask:isFinite(ask)?Math.round(ask*M):0,rent:$('#cRent').value==='1',note:$('#cNote').value.trim(),buyDate:$('#cBuyD').value||old?.buyDate||today(),created:old?.created||Date.now()};
+  if(CPH===undefined){ if(old?.photo) doc.photo=old.photo }
+  else if(CPH){ doc.photo=Date.now() }
   if($('#cShared').value==='1'){ const tot=parseNum($('#cTotal').value), pp=parseInt($('#cParts').value,10); doc.shared=true; doc.total=isFinite(tot)?Math.round(tot*M):0; doc.parts=isFinite(pp)&&pp>1?pp:0; doc.partners=$('#cPartners').value.trim(); }
   const id=CV||('c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
   const isNew=!CV; closeSheets();
+  if(CPH){ if(phPut(id,CPH)) PH[id]=CPH; else { delete doc.photo; toast(tr('full')) } } else if(CPH===''&&old?.photo) phDel(id);
   const bd=$('#cBuyD').value||today();
   const okC=await save('cars',id,doc,isNew?tr('carAdded'):tr('saved'));
   if(okC && !(isFinite(buy)&&buy>0) && !isNew){ for(const m of movesOf(m=>m.car===id&&m.type==='achat')) if(m.date!==bd){ const {id:mid,...rest}=m; await save('moves',mid,{...rest,date:bd}); } }
@@ -919,7 +933,7 @@ $('#sCar').onsubmit=async e=>{e.preventDefault();
   }
 };
 $('#cDel').onclick=async()=>{const b=$('#cDel'); if(!b.dataset.arm){b.dataset.arm='1'; b.textContent=tr('confirmAll'); return}
-  const id=CV; closeSheets(); for(const m of movesOf(m=>m.car===id)) await del('moves',m.id,true); await del('cars',id)};
+  const id=CV; closeSheets(); for(const m of movesOf(m=>m.car===id)) await del('moves',m.id,true); await del('cars',id); phDel(id)};
 function openCarView(id,refresh){
   const c=S.cars.get(id); if(!c){if(refresh) closeSheets(); return}
   S.open='car'; S.openId=id; const st=carStats(id);
@@ -1015,7 +1029,21 @@ applyTheme(); applyLang(); route(); render();
 $('#langBtn').onclick=()=>{S.lang=S.lang==='ar'?'fr':'ar'; try{localStorage.setItem('am31w-lang',S.lang)}catch(e){} applyLang(); render(); requestAnimationFrame(()=>$('#v-'+S.view).scrollIntoView({block:'nearest',inline:'start'}));};
 $('#themeBtn').onclick=()=>{const cur=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'); S.theme=cur==='dark'?'light':'dark'; try{localStorage.setItem('am31w-theme',S.theme)}catch(e){} applyTheme(); setVals();};
 const KEY='am31-caisse-v1';
-const NAT=window.CaisseNative||null; // app Android : les comptes sont dans un fichier du téléphone
+const NAT=window.CaisseNative||null;
+/* photos des voitures : à part des comptes (fichiers séparés), réduites à ~1024 px en WebP */
+const PH={};
+function phGet(id){ try{ return NAT&&NAT.photo?(NAT.photo(id)||''):(localStorage.getItem('am31-ph-'+id)||'') }catch(e){ return '' } }
+function phPut(id,d){ try{ if(NAT&&NAT.savePhoto) return NAT.savePhoto(id,d); localStorage.setItem('am31-ph-'+id,d); return true }catch(e){ return false } }
+function phDel(id){ delete PH[id]; try{ if(NAT&&NAT.delPhoto) NAT.delPhoto(id); else localStorage.removeItem('am31-ph-'+id) }catch(e){} }
+function phLoad(){ for(const [id,c] of Object.entries(STORE.cars||{})) if(c&&c.photo&&!PH[id]){ const d=phGet(id); if(d) PH[id]=d } }
+async function shrink(file){
+  let src; try{ src=await createImageBitmap(file,{imageOrientation:'from-image'}) }catch(e){ src=await new Promise((ok,ko)=>{const i=new Image(); i.onload=()=>ok(i); i.onerror=ko; i.src=URL.createObjectURL(file)}) }
+  const W=src.width||src.naturalWidth, H=src.height||src.naturalHeight, k=Math.min(1,1024/Math.max(W,H));
+  const cv=document.createElement('canvas'); cv.width=Math.round(W*k); cv.height=Math.round(H*k);
+  cv.getContext('2d').drawImage(src,0,0,cv.width,cv.height);
+  let d=cv.toDataURL('image/webp',0.72); if(!d.startsWith('data:image/webp')) d=cv.toDataURL('image/jpeg',0.75);
+  return d;
+} // app Android : les comptes sont dans un fichier du téléphone
 let STORE={cars:{},moves:{},people:{},conf:{},hist:[]};
 try{const raw=NAT?NAT.load():localStorage.getItem(KEY); if(raw){const o=JSON.parse(raw); for(const c of ['cars','moves','people','conf']) if(o[c]&&typeof o[c]==='object') STORE[c]=o[c]; if(Array.isArray(o.hist)) STORE.hist=o.hist;}}catch(e){}
 /* historique : chaque changement est gardé (3000 derniers) */
@@ -1023,6 +1051,7 @@ const cp=v=>v==null?null:JSON.parse(JSON.stringify(v));
 function logH(e){ e.t=Date.now(); STORE.hist.push(e); if(STORE.hist.length>3000) STORE.hist.splice(0,STORE.hist.length-3000); }
 const SUBS={cars:[],moves:[],people:[]};
 const snapOf=c=>({docs:Object.entries(STORE[c]).map(([id,v])=>({id,exists:true,data:()=>v,metadata:{fromCache:false}})),metadata:{fromCache:false,hasPendingWrites:false}});
+phLoad();
 function persist(){ const s=JSON.stringify(STORE); if(NAT){ if(!NAT.save(s)) throw new Error('save') } else localStorage.setItem(KEY,s); }
 const emit=c=>SUBS[c].forEach(f=>f(snapOf(c)));
 const LOCAL={
@@ -1035,7 +1064,7 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
 function bkInfo(){ let d=''; try{d=localStorage.getItem('am31-caisse-lastbk')||''}catch(e){} $('#bkInfo').textContent=d?tr('bkLast',fd(d)):tr('bkNever'); $('#setBtn').classList.toggle('dot',!d||(pdate(today())-pdate(d))/864e5>7); }
 $('#bkExp').onclick=async()=>{
   const day=today(), name='caisse-am31-'+day+'.json';
-  const blob=new Blob([JSON.stringify({app:'am31-caisse',v:1,date:day,data:STORE},null,1)],{type:'application/json'});
+  const blob=new Blob([JSON.stringify({app:'am31-caisse',v:1,date:day,data:STORE,photos:(phLoad(),PH)},null,1)],{type:'application/json'});
   if(NAT){ NAT.exportFile(name,await blob.text()); return }
   let done=false;
   try{ const f=new File([blob],name,{type:'application/json'}); if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f],title:name}); done=true; } }catch(e){ if(e&&e.name==='AbortError') return; }
@@ -1048,6 +1077,7 @@ $('#bkFile').onchange=async e=>{
   try{ const o=JSON.parse(await f.text()); const d=o&&o.data; if(!d||typeof d!=='object') throw 0;
     let n=0; for(const c of ['cars','moves','people']) if(d[c]&&typeof d[c]==='object') for(const [id,v] of Object.entries(d[c])) if(v&&typeof v==='object'){STORE[c][id]=v;n++}
     if(d.conf&&typeof d.conf==='object') Object.assign(STORE.conf,d.conf);
+    if(o.photos&&typeof o.photos==='object') for(const [id,v] of Object.entries(o.photos)) if(typeof v==='string'&&v.startsWith('data:image/')){ if(phPut(id,v)) PH[id]=v }
     if(Array.isArray(d.hist)&&!STORE.hist.length) STORE.hist=d.hist; logH({c:'app',op:'imp',n}); persist(); ['cars','moves','people'].forEach(emit); toast(tr('bkImported',n)); salAuto();
   }catch(err){ toast(tr('bkBad')) }
 };
@@ -1055,10 +1085,10 @@ bkInfo();
 
 /* ---- écran Historique ---- */
 const HF={moves:[['type','fType'],['amt','fAmt'],['date','fDate'],['car','fCar'],['per','fPer'],['note','fNote']],
-  cars:[['name','fName'],['buyDate','fDate'],['year','fYear'],['km','fKm'],['ask','fAsk'],['rent','fRent'],['total','fTotal'],['parts','fParts'],['partners','fPartners'],['note','fNote']],
+  cars:[['name','fName'],['buyDate','fDate'],['photo','fPhoto'],['year','fYear'],['km','fKm'],['ask','fAsk'],['rent','fRent'],['total','fTotal'],['parts','fParts'],['partners','fPartners'],['note','fNote']],
   people:[['name','fName'],['note','fNote']]};
 let hiN=100;
-function hVal(c,k,v){ if(v==null||v==='') return '—';
+function hVal(c,k,v){ if(k==='photo') return v?'✓':'—'; if(v==null||v==='') return '—';
   if(k==='amt'||k==='ask'||k==='total') return fm(v); if(k==='date') return fd(v); if(k==='type') return tr('t_'+v);
   if(k==='car') return usr(S.cars.get(v)?.name||'?'); if(k==='per') return usr(S.people.get(v)?.name||'?');
   if(typeof v==='boolean') return tr(v?'on':'off'); return usr(String(v)); }

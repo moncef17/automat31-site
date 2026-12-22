@@ -68,7 +68,8 @@ class MainActivity : ComponentActivity() {
             override fun onShowFileChooser(view: WebView, cb: ValueCallback<Array<Uri>>, params: FileChooserParams): Boolean {
                 pickCb?.onReceiveValue(null)
                 pickCb = cb
-                return try { pickL.launch(arrayOf("application/json", "text/plain", "*/*")); true } catch (_: Exception) { pickCb = null; false }
+                val img = params.acceptTypes.any { it.startsWith("image") }
+                return try { pickL.launch(if (img) arrayOf("image/*") else arrayOf("application/json", "text/plain", "*/*")); true } catch (_: Exception) { pickCb = null; false }
             }
         }
         setContentView(web)
@@ -106,6 +107,12 @@ class MainActivity : ComponentActivity() {
             tmp.outputStream().use { it.write(json.toByteArray()); it.fd.sync() }
             tmp.renameTo(data)
         } catch (_: Exception) { false }
+
+        /** Photos des voitures : un petit fichier par voiture, à part des comptes. */
+        private fun photoFile(id: String) = File(File(filesDir, "photos").apply { mkdirs() }, id.filter { it.isLetterOrDigit() } + ".txt")
+        @JavascriptInterface fun photo(id: String): String = try { photoFile(id).let { if (it.exists()) it.readText() else "" } } catch (_: Exception) { "" }
+        @JavascriptInterface fun savePhoto(id: String, d: String): Boolean = try { photoFile(id).writeText(d); true } catch (_: Exception) { false }
+        @JavascriptInterface fun delPhoto(id: String) { try { photoFile(id).delete() } catch (_: Exception) { } }
 
         @JavascriptInterface fun pref(k: String): String = getSharedPreferences("caisse", MODE_PRIVATE).getString(k, "") ?: ""
 
